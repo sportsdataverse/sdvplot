@@ -105,15 +105,15 @@ fbs.sort("school").head()
 
 <div class="sdv-output">
 
-**Season to date:** the 2026 season through week 10.
+**Season to date:** the 2026 season through week 13.
 
-| team_id | school    | conference    | w | l | record |
-|---------|-----------|---------------|---|---|--------|
-| 2005    | Air Force | Mountain West | 7 | 2 | 7-2    |
-| 2006    | Akron     | Mid-American  | 1 | 8 | 1-8    |
-| 333     | Alabama   | SEC           | 7 | 2 | 7-2    |
-| 2026    | App State | Sun Belt      | 5 | 4 | 5-4    |
-| 12      | Arizona   | Big 12        | 7 | 2 | 7-2    |
+| team_id | school    | conference    | w | l  | record |
+|---------|-----------|---------------|---|----|--------|
+| 2005    | Air Force | Mountain West | 9 | 3  | 9-3    |
+| 2006    | Akron     | Mid-American  | 2 | 10 | 2-10   |
+| 333     | Alabama   | SEC           | 9 | 3  | 9-3    |
+| 2026    | App State | Sun Belt      | 7 | 5  | 7-5    |
+| 12      | Arizona   | Big 12        | 9 | 3  | 9-3    |
 
 </div>
 
@@ -171,13 +171,13 @@ top25.head()
 
 <div class="sdv-output">
 
-| rank | team_id | school     | conference       | record | off      | dfn       | net      |
-|------|---------|------------|------------------|--------|----------|-----------|----------|
-| 1    | 87      | Notre Dame | FBS Independents | 8-1    | 0.238394 | -0.145524 | 0.383918 |
-| 2    | 99      | LSU        | SEC              | 6-3    | 0.187327 | -0.136684 | 0.324011 |
-| 3    | 61      | Georgia    | SEC              | 8-1    | 0.182103 | -0.135555 | 0.317658 |
-| 4    | 2390    | Miami      | ACC              | 8-1    | 0.313606 | 0.00248   | 0.311126 |
-| 5    | 333     | Alabama    | SEC              | 7-2    | 0.218271 | -0.0814   | 0.299671 |
+| rank | team_id | school      | conference       | record | off      | dfn       | net      |
+|------|---------|-------------|------------------|--------|----------|-----------|----------|
+| 1    | 87      | Notre Dame  | FBS Independents | 11-1   | 0.26658  | -0.198667 | 0.465247 |
+| 2    | 154     | Wake Forest | ACC              | 11-1   | 0.274129 | -0.11538  | 0.389509 |
+| 3    | 61      | Georgia     | SEC              | 11-1   | 0.234939 | -0.143537 | 0.378475 |
+| 4    | 2390    | Miami       | ACC              | 11-1   | 0.32305  | -0.013071 | 0.336121 |
+| 5    | 254     | Utah        | Big 12           | 12-0   | 0.229731 | -0.098884 | 0.328615 |
 
 </div>
 
