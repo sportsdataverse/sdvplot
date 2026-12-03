@@ -92,7 +92,7 @@ def _color(value: str, arg: str) -> str:
 
 def _shape(gt: GT) -> tuple[list[str], int]:
     """The data's column names and row count."""
-    data = nw.from_native(gt._tbl_data, eager_only=True)
+    data: Any = nw.from_native(gt._tbl_data, eager_only=True)
     return list(data.columns), len(data)
 
 

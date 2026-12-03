@@ -449,7 +449,7 @@ def gt_merge_stack_team_color(
         https://sdvplotR.sportsdataverse.org/reference/gt_merge_stack_team_color.html
     """
     _check_gt(gt)
-    frame = nw.from_native(gt._tbl_data, eager_only=True)  # the GT's own data, positional (spec T4)
+    frame: Any = nw.from_native(gt._tbl_data, eager_only=True)  # the GT's own data, positional (spec T4)
     for name in (col1, col2, team_col):
         if name not in frame.columns:
             raise ValueError(f"{name!r} is not a column of the table's data; columns are {frame.columns}")
