@@ -49,10 +49,10 @@ The marks table lists every mark with the seasons it is valid for. Sorted by `va
 | OAK               | default                       | logo      | 1960       | 2019     | espn     |
 | Oakland Raiders   | squared                       | logo      | 1960       | 2019     | nflverse |
 | Oakland Raiders   | default                       | wordmark  | 1960       | 2019     | nflverse |
-| Las Vegas Raiders | primary_logo_on_white_color   | logo      | null       | null     | espn     |
-| Las Vegas Raiders | secondary_logo_on_white_color | logo      | null       | null     | espn     |
-| Las Vegas Raiders | primary_logo_white            | logo      | null       | null     | espn     |
-| Las Vegas Raiders | secondary_logo_white          | logo      | null       | null     | espn     |
+| Las Vegas Raiders | primary_logo_on_white_color   | logo      | 2020       | null     | espn     |
+| Las Vegas Raiders | secondary_logo_on_white_color | logo      | 2020       | null     | espn     |
+| Las Vegas Raiders | primary_logo_white            | logo      | 2020       | null     | espn     |
+| Las Vegas Raiders | secondary_logo_white          | logo      | 2020       | null     | espn     |
 
 </div>
 
