@@ -1706,7 +1706,7 @@ def gt_snake(
         Ported from sdvplotR ``gt_snake()``: https://sdvplotR.sportsdataverse.org/reference/gt_snake.html
     """
     _check_gt(gt)
-    data = gt._tbl_data
+    data: Any = gt._tbl_data  # great-tables >=1.2 types this as a pandas|polars|pyarrow union
     n = len(_frame(gt))
     blocks, per = _snake_shape(n, n_cols, rows_per_col)
     if blocks < 2 or n == 0:
