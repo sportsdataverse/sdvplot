@@ -214,6 +214,10 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ### Changed
 
+- `[surfaces]` (and so `[all]`) installs sportypy from PyPI, which now has 1.2.6 and later, so the development
+  lock and CI test the sportypy that `pip install "sdvplot[surfaces]"` gets. The git pin of sportypy v1.2.6 is
+  gone, and the docs and the `surface()` / `surface_layer()` error no longer say to install sportypy from GitHub.
+
 - The team index grows from 49 to 70 leagues: the archive's 2026-11-25 capture adds 848 teams, each with its logo
   and colors measured from it, in 21 international basketball and European hockey leagues: `euroleague`, `acb`,
   `feb`, `bbl`, `dbbl`, `bnxt`, `aba`, `ibba`, `kzs`, `lkl`, `dbl`, `vtb`, `bleague`, `kbl`, `wjbl`, `nbl_au`,

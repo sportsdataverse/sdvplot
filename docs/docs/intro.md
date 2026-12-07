@@ -53,8 +53,7 @@ is for `surface()` (the fields, courts, rinks and sheets of ten sports, from foo
 `sdvplot.pydeck` builds deck.gl layers (team logos, team-colored arcs, sportypy surfaces) for pydeck, and
 `sdvplot.perspective` Perspective viewer configs in team colors and a logo column.
 
-`surface()` and `surface_layer()` need sportypy 1.2.5 or newer. While PyPI has only sportypy 1.0, install it from GitHub:
-`pip install -U "sportypy @ git+https://github.com/sportsdataverse/sportypy@v1.2.5"`.
+`surface()` and `surface_layer()` need sportypy 1.2.5 or newer: `pip install -U "sportypy>=1.2.5"`.
 
 ## Quick example
 

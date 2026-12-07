@@ -97,12 +97,8 @@ _DRAW_KWARGS = ("display_range", "xlim", "ylim", "rotation")
 DIAMONDS = ("baseball", "softball")  # origin at home plate: the center logo goes in shallow center field
 FIELD_LOGO_FRACTION = 0.15  # a diamond's logo is this fraction of the center-field distance across (as sdvplotR)
 _NUMBER_FONT = "Clarendon-Regular"  # sportypy's football yard-line number font (data/surface_dimensions.json)
-# Upgrade sportypy alone: re-installing "sdvplot[surfaces]" from an index without sportypy 1.2 makes pip backtrack to
-# an older sdvplot whose extra accepts the sportypy it has.
-SPORTYPY_HINT = (
-    'needs sportypy 1.2.5 or newer: pip install -U "sportypy>=1.2.5" (while PyPI has only sportypy 1.0, install it '
-    'from GitHub: pip install -U "sportypy @ git+https://github.com/sportsdataverse/sportypy@v1.2.5")'
-)
+# Upgrade sportypy alone: re-installing "sdvplot[surfaces]" can make pip settle on an older sdvplot instead.
+SPORTYPY_HINT = 'needs sportypy 1.2.5 or newer: pip install -U "sportypy>=1.2.5"'
 
 
 def _has_font(family: str) -> bool:
