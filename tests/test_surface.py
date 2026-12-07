@@ -1,4 +1,7 @@
 import importlib
+import importlib.metadata
+import re
+from pathlib import Path
 
 import pytest
 
@@ -202,6 +205,54 @@ def test_a_missing_or_old_sportypy_names_the_extra(monkeypatch):
     monkeypatch.setattr(_surface.importlib, "import_module", lambda name: object())  # sportypy 1.0: no PWHLRink
     with pytest.raises(OptionalDependencyError, match=r"sportypy 1\.2\.6 or newer"):
         sdvplot.surface("pwhl")
+
+
+def _installed_sportypy(monkeypatch, version):
+    """importlib.metadata reports ``version`` for sportypy (every other distribution as installed)."""
+    real = importlib.metadata.version
+    monkeypatch.setattr(importlib.metadata, "version", lambda name: version if name == "sportypy" else real(name))
+
+
+def test_a_sportypy_older_than_the_floor_names_the_fix(monkeypatch):
+    # PyPI's sportypy 1.0.0 has most modules and classes (1.2.0-1.2.5 all): only its version tells it is too old
+    _installed_sportypy(monkeypatch, "1.2.5")
+    with pytest.raises(
+        OptionalDependencyError,
+        match=r'surface\(\) needs sportypy 1\.2\.6 or newer: pip install -U "sportypy>=1\.2\.6" \(found 1\.2\.5\)',
+    ):
+        sdvplot.surface("nfl")
+
+
+def test_no_sportypy_distribution_leaves_the_hint_to_the_import(monkeypatch):
+    real = importlib.metadata.version
+
+    def version(name):
+        if name == "sportypy":
+            raise importlib.metadata.PackageNotFoundError(name)
+        return real(name)
+
+    def gone(name, *a, **k):
+        raise ModuleNotFoundError(name, name="sportypy")
+
+    monkeypatch.setattr(importlib.metadata, "version", version)
+    monkeypatch.setattr(_surface.importlib, "import_module", gone)
+    with pytest.raises(OptionalDependencyError, match=r"needs sportypy 1\.2\.6 or newer") as e:
+        sdvplot.surface("nfl")
+    assert "found" not in str(e.value)  # the version gate stood aside; the import named the fix
+
+
+def test_the_hint_names_the_surfaces_extras_floor():
+    text = (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+    (floor,) = re.findall(r'^surfaces = \["sportypy>=([\d.]+)"', text, re.M)
+    assert floor == _surface._FLOOR == "1.2.6"
+
+
+@pytest.mark.parametrize("version", ["1.2.6", "1.2.6rc1", "1.10.0", "2.0", "unknown"])
+def test_sportypy_at_or_past_the_floor_passes_the_gate(monkeypatch, version):
+    _installed_sportypy(monkeypatch, version)
+    _surface._check_sportypy("sdvplot.surface()")  # 1.10 is newer than 1.2 (numbers, not strings); no number: no gate
+    if version == "1.2.6":  # one real draw through the gate: the floor itself is let through
+        plt.close(sdvplot.surface("nfl").figure)
 
 
 def test_a_library_sportypy_imports_raises_its_own_error(monkeypatch):

@@ -1,6 +1,7 @@
 """sdvplot.pydeck: layer props for pydeck (tests/test_pydeck_shared.py holds them to sdvplot-js's ./deckgl)."""
 
 import functools
+import importlib.metadata
 import math
 import re
 from pathlib import Path
@@ -382,6 +383,18 @@ def test_a_missing_sportypy_or_sportypy_surface_gives_the_install_hint(monkeypat
     monkeypatch.setattr(sdeck.importlib, "import_module", gone)
     with pytest.raises(sdvplot.OptionalDependencyError, match=r"surface_layer\(\) needs sportypy 1\.2\.6 or newer"):
         sdeck.surface_layer("lacrosse", "nll")
+
+
+@pytest.mark.parametrize(("version", "raises"), [("1.2.5", True), ("1.2.0", True), ("1.2.6", False)])
+def test_surface_layer_refuses_a_sportypy_older_than_the_floor(monkeypatch, version, raises):
+    pytest.importorskip("sportypy")
+    real = importlib.metadata.version
+    monkeypatch.setattr(importlib.metadata, "version", lambda name: version if name == "sportypy" else real(name))
+    if raises:
+        with pytest.raises(sdvplot.OptionalDependencyError, match=rf"needs sportypy 1\.2\.6 or newer.*found {version}"):
+            sdeck.surface_layer("hockey", "nhl")
+    else:
+        assert sdeck.surface_layer("hockey", "nhl")["data"]
 
 
 def test_a_library_sportypy_imports_raises_its_own_error_through_surface_layer(monkeypatch):
