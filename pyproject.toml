@@ -87,6 +87,9 @@ dev = [{ include-group = "test" }, { include-group = "compat" }, { include-group
 
 [tool.uv]
 default-groups = ["dev"]
+# Every patched filelock (4.2.1 to 4.3.0) needs Python 3.11; on 3.10, 4.1.0 adds four advisories that 4.0.12
+# lacks. Drop this once requires-python is >=3.11.
+constraint-dependencies = ["filelock<4.1; python_full_version < '3.11'"]
 
 # sportypy 1.2 (sportyR 2.4.5 parity, PWHLRink) is not on PyPI yet (it serves 1.0.0): drop this source once 1.2.5 is
 [tool.uv.sources]
