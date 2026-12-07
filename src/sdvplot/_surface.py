@@ -97,12 +97,7 @@ _DRAW_KWARGS = ("display_range", "xlim", "ylim", "rotation")
 DIAMONDS = ("baseball", "softball")  # origin at home plate: the center logo goes in shallow center field
 FIELD_LOGO_FRACTION = 0.15  # a diamond's logo is this fraction of the center-field distance across (as sdvplotR)
 _NUMBER_FONT = "Clarendon-Regular"  # sportypy's football yard-line number font (data/surface_dimensions.json)
-# Upgrade sportypy alone: re-installing "sdvplot[surfaces]" from an index without sportypy 1.2 makes pip backtrack to
-# an older sdvplot whose extra accepts the sportypy it has.
-SPORTYPY_HINT = (
-    'needs sportypy 1.2.5 or newer: pip install -U "sportypy>=1.2.5" (while PyPI has only sportypy 1.0, install it '
-    'from GitHub: pip install -U "sportypy @ git+https://github.com/sportsdataverse/sportypy@v1.2.5")'
-)
+SPORTYPY_HINT = 'needs sportypy 1.2.6 or newer: pip install -U "sportypy>=1.2.6"'
 
 
 def _has_font(family: str) -> bool:
@@ -266,7 +261,7 @@ def surface(
             team identities; and, when ``team`` is given, if
             ``season`` is not a year or is outside the seasons sdvplot knows for the league, or ``center_logo`` is a
             height outside (0, 1]. Without ``team``, ``season`` and ``center_logo`` are not used.
-        OptionalDependencyError: If the surfaces extra (sportypy 1.2 or newer) is not installed, or ``team`` and
+        OptionalDependencyError: If the surfaces extra (sportypy 1.2.6 or newer) is not installed, or ``team`` and
             ``center_logo`` are set and the team's logo is an SVG without the ``svg`` extra.
         OfflineError: If ``team`` and ``center_logo`` are set and the logo manifest or the team's logo is neither
             cached nor downloadable (a DownloadError, also an OSError, when the CDN answers with an error status; an

@@ -380,7 +380,7 @@ def test_a_missing_sportypy_or_sportypy_surface_gives_the_install_hint(monkeypat
         raise ModuleNotFoundError(f"No module named {missing!r}", name=missing)
 
     monkeypatch.setattr(sdeck.importlib, "import_module", gone)
-    with pytest.raises(sdvplot.OptionalDependencyError, match=r"surface_layer\(\) needs sportypy 1\.2\.5 or newer"):
+    with pytest.raises(sdvplot.OptionalDependencyError, match=r"surface_layer\(\) needs sportypy 1\.2\.6 or newer"):
         sdeck.surface_layer("lacrosse", "nll")
 
 

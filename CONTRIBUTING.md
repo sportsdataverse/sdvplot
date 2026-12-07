@@ -247,8 +247,8 @@ npx yarn@1.22.22 build    # what CI runs: it must finish with no new broken link
    refuses a README that still installs from GitHub, a CHANGELOG without a dated `## [X.Y.Z] - YYYY-MM-DD` heading,
    entries left under `[Unreleased]`, or a `CITATION.cff` that does not cite the tag with that date) and the index
    drift check, builds the sdist and wheel from a fresh checkout, installs the wheel bare to run its core, and
-   dry-runs `[all]` against the wheel from PyPI alone, so an extra whose floor only a git source meets (as
-   `[tool.uv.sources]` does for sportypy 1.2) stops the release. Then `publish-pypi` uploads with Trusted Publishing (OIDC, no stored
+   dry-runs `[all]` against the wheel from PyPI alone, so an extra whose floor only a git source meets (as a
+   `[tool.uv.sources]` git pin of sportypy 1.2 did while PyPI had only 1.0) stops the release. Then `publish-pypi` uploads with Trusted Publishing (OIDC, no stored
    token) from the `pypi` environment, the only job holding `id-token: write`. A manual run of the workflow builds and
    keeps the artifacts but never publishes. The one-time setup is a pending Trusted Publisher on pypi.org for project
    `sdvplot` (owner `sportsdataverse`, repo `sdvplot`, workflow `release.yml`, environment `pypi`).
