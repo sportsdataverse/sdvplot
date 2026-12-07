@@ -30,7 +30,7 @@ with requires_extra("pydeck"):
 from sdvplot._normalize import norm_value
 from sdvplot._placement import _missing, check_alpha, place
 from sdvplot._resolve import resolve
-from sdvplot._surface import SPORTYPY_HINT
+from sdvplot._surface import SPORTYPY_HINT, _check_sportypy
 from sdvplot._team_palette import _round, team_palette
 from sdvplot._web import aspect
 
@@ -582,6 +582,7 @@ def surface_layer(
         raise InputError(f"no sportypy surface for sport {sport!r}; supported: {sorted(_SPORTS)}")
     if tolerance is not None and not (_real(tolerance) and tolerance >= 0):
         raise InputError(f"tolerance is a distance in the surface's units, 0 or more, got {tolerance!r}")
+    _check_sportypy("sdvplot.pydeck.surface_layer()")
     try:
         module = importlib.import_module(f"sportypy.surfaces.{sport}")
     except ModuleNotFoundError as e:

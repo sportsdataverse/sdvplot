@@ -4,7 +4,9 @@ from __future__ import annotations
 
 import contextlib
 import importlib
+import importlib.metadata
 import math
+import re
 from collections.abc import Iterator
 from typing import Any
 
@@ -97,7 +99,29 @@ _DRAW_KWARGS = ("display_range", "xlim", "ylim", "rotation")
 DIAMONDS = ("baseball", "softball")  # origin at home plate: the center logo goes in shallow center field
 FIELD_LOGO_FRACTION = 0.15  # a diamond's logo is this fraction of the center-field distance across (as sdvplotR)
 _NUMBER_FONT = "Clarendon-Regular"  # sportypy's football yard-line number font (data/surface_dimensions.json)
-SPORTYPY_HINT = 'needs sportypy 1.2.6 or newer: pip install -U "sportypy>=1.2.6"'
+SPORTYPY_MIN = (1, 2, 6)  # the surfaces extra's floor (pyproject.toml)
+_FLOOR = ".".join(map(str, SPORTYPY_MIN))
+SPORTYPY_HINT = f'needs sportypy {_FLOOR} or newer: pip install -U "sportypy>={_FLOOR}"'
+
+
+def _release(version: str) -> tuple[int, ...] | None:
+    """A version's leading release numbers ("1.2.6rc1" -> (1, 2, 6)); None when it starts with none."""
+    # ponytail: a pre-release of the floor counts as the floor; use packaging.version if sdvplot ever depends on it
+    match = re.match(r"\d+(?:\.\d+)*", version)
+    return tuple(map(int, match.group().split("."))) if match else None
+
+
+def _check_sportypy(caller: str) -> None:
+    """Refuse an installed sportypy older than ``SPORTYPY_MIN`` with ``SPORTYPY_HINT``: one from 1.2.0 to 1.2.5 has
+    every module and class the surface tables name, so only its version tells. A sportypy that is not installed is
+    left to the import that follows, which raises the same hint."""
+    try:
+        installed = importlib.metadata.version("sportypy")
+    except importlib.metadata.PackageNotFoundError:
+        return
+    release = _release(installed)
+    if release is not None and release < SPORTYPY_MIN:
+        raise OptionalDependencyError(f"{caller} {SPORTYPY_HINT} (found {installed})", name="sportypy")
 
 
 def _has_font(family: str) -> bool:
@@ -189,6 +213,7 @@ def color_updates(sport: str, primary: str, secondary: str | None) -> dict[str, 
 def _drawing(league: str, **sportypy_kwargs: Any) -> Any:
     """The sportypy surface object for an SDV surface key, before it is drawn."""
     sport, cls_name = SURFACES[league]
+    _check_sportypy("sdvplot.surface()")
     try:
         surface_class = getattr(importlib.import_module(f"sportypy.surfaces.{sport}"), cls_name)
     except (ModuleNotFoundError, AttributeError) as e:

@@ -3,14 +3,15 @@
 
 - [Changelog](#changelog)
   - [[Unreleased]](#unreleased)
+    - [Fixed](#fixed)
   - [[0.3.0] - 2026-12-07](#030---2026-12-07)
     - [Added](#added)
     - [Changed](#changed)
-    - [Fixed](#fixed)
+    - [Fixed](#fixed-1)
   - [[0.1.1] - 2026-10-26](#011---2026-10-26)
     - [Added](#added-1)
     - [Changed](#changed-1)
-    - [Fixed](#fixed-1)
+    - [Fixed](#fixed-2)
   - [[0.1.0] - 2026-10-05](#010---2026-10-05)
     - [Migrating from the git pre-release](#migrating-from-the-git-pre-release)
     - [Added](#added-2)
@@ -31,7 +32,7 @@
       - [Documentation](#documentation)
       - [Documentation — example notebooks by section, interactive outputs and the gallery](#documentation--example-notebooks-by-section-interactive-outputs-and-the-gallery)
       - [Release hardening](#release-hardening-1)
-    - [Fixed](#fixed-2)
+    - [Fixed](#fixed-3)
       - [Adapter contract follow-ups](#adapter-contract-follow-ups)
       - [Tables follow-ups](#tables-follow-ups)
       - [Content findings (team index, team tiers, surface)](#content-findings-team-index-team-tiers-surface)
@@ -45,6 +46,12 @@
 All notable changes to sdvplot are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Fixed
+
+- `surface()` and `sdvplot.pydeck.surface_layer()` raise `OptionalDependencyError` with the
+  `pip install -U "sportypy>=1.2.6"` hint when the installed sportypy is 1.2.0 to 1.2.5. Those versions have every
+  surface module and class, so they used to get no hint although `[surfaces]` needs sportypy 1.2.6 or newer.
 
 ## [0.3.0] - 2026-12-07
 
