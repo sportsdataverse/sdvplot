@@ -200,7 +200,7 @@ def test_a_missing_or_old_sportypy_names_the_extra(monkeypatch):
         sdvplot.surface("nfl")
     assert "sdvplot[" not in str(e.value)
     monkeypatch.setattr(_surface.importlib, "import_module", lambda name: object())  # sportypy 1.0: no PWHLRink
-    with pytest.raises(OptionalDependencyError, match=r"sportypy 1.2.6 or newer"):
+    with pytest.raises(OptionalDependencyError, match=r"sportypy 1\.2\.6 or newer"):
         sdvplot.surface("pwhl")
 
 
