@@ -223,6 +223,24 @@ def test_a_sportypy_older_than_the_floor_names_the_fix(monkeypatch):
         sdvplot.surface("nfl")
 
 
+def test_no_sportypy_distribution_leaves_the_hint_to_the_import(monkeypatch):
+    real = importlib.metadata.version
+
+    def version(name):
+        if name == "sportypy":
+            raise importlib.metadata.PackageNotFoundError(name)
+        return real(name)
+
+    def gone(name, *a, **k):
+        raise ModuleNotFoundError(name, name="sportypy")
+
+    monkeypatch.setattr(importlib.metadata, "version", version)
+    monkeypatch.setattr(_surface.importlib, "import_module", gone)
+    with pytest.raises(OptionalDependencyError, match=r"needs sportypy 1\.2\.6 or newer") as e:
+        sdvplot.surface("nfl")
+    assert "found" not in str(e.value)  # the version gate stood aside; the import named the fix
+
+
 def test_the_hint_names_the_surfaces_extras_floor():
     text = (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
     (floor,) = re.findall(r'^surfaces = \["sportypy>=([\d.]+)"', text, re.M)
