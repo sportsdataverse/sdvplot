@@ -219,9 +219,10 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ### Changed
 
-- `[surfaces]` (and so `[all]`) installs sportypy from PyPI, which now has 1.2.6 and later, so the development
-  lock and CI test the sportypy that `pip install "sdvplot[surfaces]"` gets. The git pin of sportypy v1.2.6 is
-  gone, and the docs and the `surface()` / `surface_layer()` error no longer say to install sportypy from GitHub.
+- `[surfaces]` (and so `[all]`) needs sportypy 1.2.6 or newer, from PyPI; the development lock and CI test sportypy
+  1.3.0, the version `pip install "sdvplot[surfaces]"` gets. Since sportypy 1.2.7, lacrosse surfaces draw their areas
+  under their markings (one basketball feature moves too), so `sdvplot.pydeck.surface_layer()` returns those surfaces'
+  rows in that drawing order.
 
 - The team index grows from 49 to 70 leagues: the archive's 2026-11-25 capture adds 848 teams, each with its logo
   and colors measured from it, in 21 international basketball and European hockey leagues: `euroleague`, `acb`,
@@ -263,22 +264,19 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   and volleyball join the seven it drew.
 - `surface()` names the fix when the installed sportypy is older than 1.2 (a key it has no module or class for), and
   a library sportypy itself imports raises its own `ModuleNotFoundError` instead of the surfaces-extra message.
-  `surface()` and `sdvplot.pydeck.surface_layer()` suggest `pip install -U "sportypy>=1.2"` (and the GitHub install
-  while PyPI has only sportypy 1.0), not re-installing `sdvplot[surfaces]`, which let pip backtrack to an older sdvplot.
+  `surface()` and `sdvplot.pydeck.surface_layer()` suggest `pip install -U "sportypy>=1.2.6"`, not re-installing `sdvplot[surfaces]`, which let pip backtrack to an older sdvplot.
 - Docs: the `surface()` reference lists all 59 surface keys (sport, sportypy class, team league or not), generated
   from the code; the README and the getting-started page list the `[itables]` extra, and the README links every
   league tutorial and cookbook; the root docs (main) carry an "unreleased" banner while their version is not yet
   released, and the newest release's snapshot no longer says it is unmaintained.
-- Surfaces follow sportypy 1.2.4 / sportyR 2.4.5: the surfaces extra needs sportypy 1.2.4 (from GitHub while PyPI has
-  only 1.0.0). `surface()` draws what sportypy 1.2.4 draws: a feature with no area and no visible outline is left out,
+- Surfaces follow sportypy 1.2.4 / sportyR 2.4.5: the surfaces extra needs sportypy 1.2.4. `surface()` draws what sportypy 1.2.4 draws: a feature with no area and no visible outline is left out,
   a hockey goaltender trapezoid is two strips and the nhl92 (OHL) crease its arc band and two L marks (each one patch
   with a sub-path per ring), and the lacrosse goal frame, net and bench outlines close on their first point.
   `sdvplot.pydeck.surface_layer()` draws each trapezoid's strips as two rows (an NHL rink has 4, was 6: each
   trapezoid crossed itself at a corner and was split) and the faceoff hash marks as 16 simple loops; the self-crossing
   split now only catches odd updates (a negative `faceoff_line_width`). The deck.gl fixture shared with sdvplot-js
   (`tests/fixtures/deckgl_shared.json`) is sdvplot-js's for sporty's sportyR 2.4.5 geometry (4 trapezoid rows).
-- Hockey surfaces follow sportypy 1.2.5 / sportyR 2.4.5: the surfaces extra needs sportypy 1.2.5 (from GitHub while
-  PyPI has only 1.0.0). `surface()` and `sdvplot.pydeck.surface_layer()` draw sportyR 2.4.5's goal frames, goal crease
+- Hockey surfaces follow sportypy 1.2.5 / sportyR 2.4.5: the surfaces extra needs sportypy 1.2.5. `surface()` and `sdvplot.pydeck.surface_layer()` draw sportyR 2.4.5's goal frames, goal crease
   fills and outlines, a single referee's crease, and penalty boxes anchored at `-rink_width / 2` (an NHL rink's
   penalty box outline now reaches y = -48.33 ft, so `deck()` centres it at y = 0.25). The shared deck.gl fixture is
   sdvplot-js's with the faceoff hash marks counted (`odzone_faceoff_lines`: 16 loops).
