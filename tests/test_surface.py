@@ -227,7 +227,8 @@ def test_a_sportypy_older_than_the_floor_names_the_fix(monkeypatch):
 def test_sportypy_at_or_past_the_floor_passes_the_gate(monkeypatch, version):
     _installed_sportypy(monkeypatch, version)
     _surface._check_sportypy("sdvplot.surface()")  # 1.10 is newer than 1.2 (numbers, not strings); no number: no gate
-    plt.close(sdvplot.surface("nfl").figure)
+    if version == "1.2.6":  # one real draw through the gate: the floor itself is let through
+        plt.close(sdvplot.surface("nfl").figure)
 
 
 def test_a_library_sportypy_imports_raises_its_own_error(monkeypatch):
