@@ -50,8 +50,9 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 ### Fixed
 
 - `surface()` and `sdvplot.pydeck.surface_layer()` raise `OptionalDependencyError` with the
-  `pip install -U "sportypy>=1.2.6"` hint when the installed sportypy is 1.2.0 to 1.2.5. Those versions have every
-  surface module and class, so they used to get no hint although `[surfaces]` needs sportypy 1.2.6 or newer.
+  `pip install -U "sportypy>=1.2.6"` hint when the installed sportypy is older than 1.2.6, which `[surfaces]` needs.
+  The hint used to name only a missing surface module or class, so PyPI's sportypy 1.0.0 (which has the football,
+  hockey, basketball, baseball, soccer, tennis and curling surfaces) and 1.2.0 to 1.2.5 got no hint.
 
 ## [0.3.0] - 2026-12-07
 

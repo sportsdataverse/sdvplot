@@ -1,5 +1,6 @@
 import importlib
 import importlib.metadata
+import re
 from pathlib import Path
 
 import pytest
@@ -213,14 +214,19 @@ def _installed_sportypy(monkeypatch, version):
 
 
 def test_a_sportypy_older_than_the_floor_names_the_fix(monkeypatch):
-    # sportypy 1.2.0-1.2.5 has every module and class: only the version tells it is older than the extra's floor
+    # PyPI's sportypy 1.0.0 has most modules and classes (1.2.0-1.2.5 all): only its version tells it is too old
     _installed_sportypy(monkeypatch, "1.2.5")
     with pytest.raises(
         OptionalDependencyError,
         match=r'surface\(\) needs sportypy 1\.2\.6 or newer: pip install -U "sportypy>=1\.2\.6" \(found 1\.2\.5\)',
     ):
         sdvplot.surface("nfl")
-    assert '"sportypy>=1.2.6"' in (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+
+
+def test_the_hint_names_the_surfaces_extras_floor():
+    text = (Path(__file__).parents[1] / "pyproject.toml").read_text(encoding="utf-8")
+    (floor,) = re.findall(r'^surfaces = \["sportypy>=([\d.]+)"', text, re.M)
+    assert floor == _surface._FLOOR == "1.2.6"
 
 
 @pytest.mark.parametrize("version", ["1.2.6", "1.2.6rc1", "1.10.0", "2.0", "unknown"])

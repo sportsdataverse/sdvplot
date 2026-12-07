@@ -106,15 +106,16 @@ SPORTYPY_HINT = f'needs sportypy {_FLOOR} or newer: pip install -U "sportypy>={_
 
 def _release(version: str) -> tuple[int, ...] | None:
     """A version's leading release numbers ("1.2.6rc1" -> (1, 2, 6)); None when it starts with none."""
-    # ponytail: a pre-release of the floor counts as the floor; use packaging.version if sdvplot ever depends on it
+    # ponytail: a pre- or dev release of the floor counts as the floor; packaging.version if sdvplot ever needs it
     match = re.match(r"\d+(?:\.\d+)*", version)
     return tuple(map(int, match.group().split("."))) if match else None
 
 
 def _check_sportypy(caller: str) -> None:
-    """Refuse an installed sportypy older than ``SPORTYPY_MIN`` with ``SPORTYPY_HINT``: one from 1.2.0 to 1.2.5 has
-    every module and class the surface tables name, so only its version tells. A sportypy that is not installed is
-    left to the import that follows, which raises the same hint."""
+    """Refuse an installed sportypy older than ``SPORTYPY_MIN`` with ``SPORTYPY_HINT``: PyPI's 1.0.0 has most of the
+    modules and classes the surface tables name (and 1.2.0-1.2.5 all of them), so only its version tells. A sportypy
+    that is not installed is left to the import that follows, which raises the same hint. The version is the installed
+    distribution's metadata, which ``pip install -U`` keeps in step with the code imported."""
     try:
         installed = importlib.metadata.version("sportypy")
     except importlib.metadata.PackageNotFoundError:
@@ -220,7 +221,7 @@ def _drawing(league: str, **sportypy_kwargs: Any) -> Any:
         # a transitive import sportypy needs is that library's error, not sportypy's
         if isinstance(e, ModuleNotFoundError) and (e.name or "").split(".")[0] != "sportypy":
             raise
-        # sportypy before 1.2 has no lacrosse, tennis, volleyball or curling module, and no PWHLRink
+        # no sportypy, or one before 1.2: no lacrosse, softball or volleyball module, and no PWHLRink
         raise OptionalDependencyError(f"sdvplot.surface() {SPORTYPY_HINT}", name="sportypy") from e
     return surface_class(**sportypy_kwargs)
 
