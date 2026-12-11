@@ -62,6 +62,10 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ### Fixed
 
+- The `tables` extra caps `great_tables<1.3`. great-tables 1.3.0 (2026-12-08) renders its CSS through custom properties
+  and `light-dark()` and passes `cols_label_with()` the current label instead of the column name, so on 1.3
+  `gt_538_caption()` picks the wrong rule color and `gt_sdv_cols_label()` names relabeled columns by their label. The
+  cap holds until sdvplot is ported to 1.3.
 - `surface()` and `sdvplot.pydeck.surface_layer()` raise `OptionalDependencyError` with the
   `pip install -U "sportypy>=1.2.6"` hint when the installed sportypy is older than 1.2.6, which `[surfaces]` needs.
   The hint used to name only a missing surface module or class, so PyPI's sportypy 1.0.0 (which has the football,
