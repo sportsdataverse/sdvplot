@@ -1,0 +1,26 @@
+<!doctype html>
+<html lang="en"><head><meta charset="utf-8">
+<link rel="stylesheet" crossorigin="anonymous" href="https://cdn.jsdelivr.net/npm/@perspective-dev/viewer@5.5.1/dist/css/themes.css">
+<style>body{margin:0} perspective-viewer{display:block;height:620px}</style>
+</head><body><perspective-viewer></perspective-viewer>
+<script type="module">
+import "https://cdn.jsdelivr.net/npm/@perspective-dev/viewer@5.5.1/dist/cdn/perspective-viewer.js";
+import "https://cdn.jsdelivr.net/npm/@perspective-dev/viewer-datagrid@5.5.1/dist/cdn/perspective-viewer-datagrid.js";
+import "https://cdn.jsdelivr.net/npm/@perspective-dev/viewer-charts@5.5.1/dist/cdn/perspective-viewer-charts.js";
+import perspective from "https://cdn.jsdelivr.net/npm/@perspective-dev/client@5.5.1/dist/cdn/perspective.js";
+const worker = await perspective.worker();
+await worker.table({"posteam": ["BAL", "BUF", "DET", "WAS", "TB", "PHI", "CIN", "GB", "KC", "ARI", "SF", "LAC", "ATL", "DEN", "MIN", "LA", "NYJ", "JAX", "SEA", "PIT", "NO", "MIA", "CAR", "IND", "HOU", "CHI", "NE", "NYG", "DAL", "TEN", "LV", "CLE"], "plays": [1039, 1005, 1099, 1091, 1084, 1093, 1069, 1022, 1069, 1031, 1014, 998, 1073, 1038, 1029, 1028, 1014, 991, 1018, 1066, 1026, 1076, 987, 1034, 1045, 1059, 1021, 1051, 1095, 1030, 1054, 1121], "epa_per_play": [0.19, 0.166, 0.161, 0.13, 0.116, 0.108, 0.084, 0.071, 0.068, 0.065, 0.065, 0.045, 0.037, 0.03, 0.027, 0.026, -0.004, -0.005, -0.01, -0.019, -0.025, -0.026, -0.029, -0.035, -0.035, -0.047, -0.057, -0.08, -0.082, -0.082, -0.099, -0.132], "success_rate": [0.517, 0.483, 0.512, 0.493, 0.514, 0.454, 0.488, 0.463, 0.502, 0.49, 0.474, 0.426, 0.487, 0.433, 0.464, 0.486, 0.438, 0.429, 0.45, 0.414, 0.413, 0.453, 0.422, 0.417, 0.391, 0.413, 0.437, 0.413, 0.416, 0.417, 0.402, 0.389], "def_epa_per_play": [-0.031, 0.004, -0.033, 0.022, 0.022, -0.066, 0.044, -0.038, 0.023, 0.052, 0.05, -0.034, 0.062, -0.083, -0.048, 0.049, 0.027, 0.115, -0.007, -0.01, 0.049, -0.007, 0.143, 0.016, -0.042, 0.012, 0.066, 0.059, 0.082, 0.039, 0.036, 0.03]}, {name: "sdv"});
+const viewer = document.querySelector("perspective-viewer");
+await viewer.load(worker);
+await viewer.restore({table: "sdv", settings: false, ...{"plugin": "X Bar", "theme": "Pro Light", "columns_config": {"posteam": {"palette": "linear-gradient(to right, #241773, #c60c30, #8d9296, #5a1414, #b85149, #53575f, #ff4a41, #203731, #bf880e, #97233f, #a71600, #006fce, #000000, #004c6e, #6d2482, #0043aa, #00472c, #0d6f7f, #59a222, #1e2d00, #82703f, #dc751d, #0085ca, #003876, #32202f, #e64100, #000940, #492e5b, #002244, #6d92b8, #2d0000, #311d00)"}, "plays": {"number_format": {"useGrouping": false, "maximumFractionDigits": 0}, "palette": "linear-gradient(to right, #97233f, #000000, #241773, #c60c30, #0085ca, #e64100, #ff4a41, #311d00, #002244, #004c6e, #8d9296, #203731, #32202f, #003876, #0d6f7f, #bf880e, #0043aa, #006fce, #2d0000, #dc751d, #6d2482, #000940, #82703f, #492e5b, #00472c, #53575f, #1e2d00, #59a222, #a71600, #b85149, #6d92b8, #5a1414)"}, "epa_per_play": {"number_format": {"minimumFractionDigits": 3, "maximumFractionDigits": 3}, "palette": "linear-gradient(to right, #97233f, #000000, #241773, #c60c30, #0085ca, #e64100, #ff4a41, #311d00, #002244, #004c6e, #8d9296, #203731, #32202f, #003876, #0d6f7f, #bf880e, #0043aa, #006fce, #2d0000, #dc751d, #6d2482, #000940, #82703f, #492e5b, #00472c, #53575f, #1e2d00, #59a222, #a71600, #b85149, #6d92b8, #5a1414)"}, "success_rate": {"number_format": {"minimumFractionDigits": 3, "maximumFractionDigits": 3}, "palette": "linear-gradient(to right, #97233f, #000000, #241773, #c60c30, #0085ca, #e64100, #ff4a41, #311d00, #002244, #004c6e, #8d9296, #203731, #32202f, #003876, #0d6f7f, #bf880e, #0043aa, #006fce, #2d0000, #dc751d, #6d2482, #000940, #82703f, #492e5b, #00472c, #53575f, #1e2d00, #59a222, #a71600, #b85149, #6d92b8, #5a1414)"}, "def_epa_per_play": {"number_format": {"minimumFractionDigits": 3, "maximumFractionDigits": 3}, "palette": "linear-gradient(to right, #97233f, #000000, #241773, #c60c30, #0085ca, #e64100, #ff4a41, #311d00, #002244, #004c6e, #8d9296, #203731, #32202f, #003876, #0d6f7f, #bf880e, #0043aa, #006fce, #2d0000, #dc751d, #6d2482, #000940, #82703f, #492e5b, #00472c, #53575f, #1e2d00, #59a222, #a71600, #b85149, #6d92b8, #5a1414)"}}, "group_by": ["posteam"], "split_by": ["posteam"], "columns": ["success_rate"], "sort": [["success_rate", "desc"]]}});
+</script><script>
+(function () {
+  function send() {
+    var h = Math.max(document.documentElement.getBoundingClientRect().height, document.body.scrollHeight);
+    parent.postMessage({sdvplotFrameHeight: Math.ceil(h)}, "*");
+  }
+  addEventListener("load", send);
+  addEventListener("message", function (e) { if (e.data === "sdvplot:height?") send(); });
+  if (window.ResizeObserver) new ResizeObserver(send).observe(document.body);
+})();
+</script></body></html>
