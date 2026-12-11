@@ -24,7 +24,7 @@ classifiers = [
 dependencies = [
   "narwhals>=2.0",
   "numpy>=1.26",
-  "polars>=1.24",
+  "polars>=2.0,<3",
   "Pillow>=12.3",
   "platformdirs>=4",
   "requests>=2.33",
@@ -82,7 +82,7 @@ lint = ["ruff==0.17.6", "mypy>=1.10", "types-requests", "pyyaml>=6"]
 docs = ["docstring_parser>=0.16", "nbclient>=0.10", "nbconvert>=7", "nbformat>=5", "ipykernel>=6", "jinja2>=3", "seaborn>=0.13"]
 # Real data for the example notebooks, cookbooks, recipes, leaderboards and the automation example (sdv-py's
 # loaders read SportsDataverse release files and ESPN): executed by tools/render_notebooks.py, never imported by sdvplot.
-examples = ["sportsdataverse>=0.1.4"]
+examples = ["sportsdataverse>=0.2.0b1"]  # 0.2.0b1 is the first sportsdataverse on polars 2
 dev = [{ include-group = "test" }, { include-group = "compat" }, { include-group = "lint" }, { include-group = "docs" }, { include-group = "examples" }, "pre-commit>=3.7", "nbstripout>=0.7"]
 
 [tool.uv]

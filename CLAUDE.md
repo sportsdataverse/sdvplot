@@ -215,7 +215,7 @@ page), and checks each submodule Example statically (syntax, undefined names). `
 them offline against a cache seeded with what they draw (`seeded_cache`: every NFL team's logo and wordmark, the
 examples' headshots and URL images), with a 20 s limit each; an example that needs more gets it seeded there, and one
 that needs a browser is listed in `TOLERATED` with a reason, which never excuses an `AssertionError` or `NameError`.
-Polars 1.x API only; ruff line length 120.
+Polars 2.x API (`polars>=2.0,<3`); ruff line length 120.
 
 ## Release
 

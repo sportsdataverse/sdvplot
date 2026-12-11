@@ -3,14 +3,15 @@
 
 - [Changelog](#changelog)
   - [[Unreleased]](#unreleased)
+    - [Changed](#changed)
     - [Fixed](#fixed)
   - [[0.3.0] - 2026-12-07](#030---2026-12-07)
     - [Added](#added)
-    - [Changed](#changed)
+    - [Changed](#changed-1)
     - [Fixed](#fixed-1)
   - [[0.1.1] - 2026-10-26](#011---2026-10-26)
     - [Added](#added-1)
-    - [Changed](#changed-1)
+    - [Changed](#changed-2)
     - [Fixed](#fixed-2)
   - [[0.1.0] - 2026-10-05](#010---2026-10-05)
     - [Migrating from the git pre-release](#migrating-from-the-git-pre-release)
@@ -28,7 +29,7 @@
       - [Parity extras (court coordinates, images by path, reference lines)](#parity-extras-court-coordinates-images-by-path-reference-lines)
       - [Parity extras (title images, team tiers)](#parity-extras-title-images-team-tiers)
       - [Release hardening](#release-hardening)
-    - [Changed](#changed-2)
+    - [Changed](#changed-3)
       - [Documentation](#documentation)
       - [Documentation — example notebooks by section, interactive outputs and the gallery](#documentation--example-notebooks-by-section-interactive-outputs-and-the-gallery)
       - [Release hardening](#release-hardening-1)
@@ -46,6 +47,13 @@
 All notable changes to sdvplot are documented here. The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), and the project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+### Changed
+
+- sdvplot now needs polars 2.x (`polars>=2.0,<3`, was `polars>=1.24`). The lock resolves polars 2.2.0 on Python 3.11+
+  and 2.0.0 on 3.10 (the last polars 2 release with 3.10 wheels), so every CI job now runs on polars 2 and the
+  separate polars 2 job is gone. The `examples` group's floor moves to `sportsdataverse>=0.2.0b1`, the first
+  sportsdataverse release on polars 2 (every 0.1.x release pins `polars<2`).
 
 ### Fixed
 
