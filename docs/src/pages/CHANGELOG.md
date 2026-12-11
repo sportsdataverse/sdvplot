@@ -8,14 +8,15 @@ description: Every sdvplot release and what it added, changed and fixed, newest 
 
 - [Changelog](#changelog)
   - [[Unreleased]](#unreleased)
+    - [Changed](#changed)
     - [Fixed](#fixed)
   - [[0.3.0] - 2026-12-07](#030---2026-12-07)
     - [Added](#added)
-    - [Changed](#changed)
+    - [Changed](#changed-1)
     - [Fixed](#fixed-1)
   - [[0.1.1] - 2026-10-26](#011---2026-10-26)
     - [Added](#added-1)
-    - [Changed](#changed-1)
+    - [Changed](#changed-2)
     - [Fixed](#fixed-2)
   - [[0.1.0] - 2026-10-05](#010---2026-10-05)
     - [Migrating from the git pre-release](#migrating-from-the-git-pre-release)
@@ -33,7 +34,7 @@ description: Every sdvplot release and what it added, changed and fixed, newest 
       - [Parity extras (court coordinates, images by path, reference lines)](#parity-extras-court-coordinates-images-by-path-reference-lines)
       - [Parity extras (title images, team tiers)](#parity-extras-title-images-team-tiers)
       - [Release hardening](#release-hardening)
-    - [Changed](#changed-2)
+    - [Changed](#changed-3)
       - [Documentation](#documentation)
       - [Documentation — example notebooks by section, interactive outputs and the gallery](#documentation--example-notebooks-by-section-interactive-outputs-and-the-gallery)
       - [Release hardening](#release-hardening-1)
@@ -52,8 +53,19 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Changed
+
+- sdvplot now needs polars 2.x (`polars>=2.0,<3`, was `polars>=1.24`). The lock resolves polars 2.2.0 on Python 3.11+
+  and 2.0.0 on 3.10 (the last polars 2 release with 3.10 wheels), so every CI job now runs on polars 2 and the
+  separate polars 2 job is gone. The `examples` group's floor moves to `sportsdataverse>=0.2.0b1`, the first
+  sportsdataverse release on polars 2 (every 0.1.x release pins `polars<2`).
+
 ### Fixed
 
+- The `tables` extra caps `great_tables<1.3`. great-tables 1.3.0 (2026-12-08) renders its CSS through custom properties
+  and `light-dark()` and passes `cols_label_with()` the current label instead of the column name, so on 1.3
+  `gt_538_caption()` picks the wrong rule color and `gt_sdv_cols_label()` names relabeled columns by their label. The
+  cap holds until sdvplot is ported to 1.3.
 - `surface()` and `sdvplot.pydeck.surface_layer()` raise `OptionalDependencyError` with the
   `pip install -U "sportypy>=1.2.6"` hint when the installed sportypy is older than 1.2.6, which `[surfaces]` needs.
   The hint used to name only a missing surface module or class, so PyPI's sportypy 1.0.0 (which has the football,
