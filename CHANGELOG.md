@@ -57,10 +57,17 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ### Fixed
 
-- The `tables` extra caps `great_tables<1.3`. great-tables 1.3.0 (2026-12-08) renders its CSS through custom properties
-  and `light-dark()` and passes `cols_label_with()` the current label instead of the column name, so on 1.3
-  `gt_538_caption()` picks the wrong rule color and `gt_sdv_cols_label()` names relabeled columns by their label. The
-  cap holds until sdvplot is ported to 1.3.
+- sdvplot works with great-tables 1.3, and the `tables` extra allows `great_tables>=1.0,<1.4`. great-tables 1.3.0
+  (2026-12-08) renders its CSS through custom properties and `light-dark()`, passes `cols_label_with()` the current
+  label instead of the column name, and lets a table that sets no background color follow a dark page (VS Code,
+  JupyterLab, Quarto). On 1.3 `gt_538_caption()` drew its rule in a fallback gray, `gt_sdv_cols_label()` resolved
+  relabeled columns by their label, and the athletic, kenpom, ncaa, pl and savant themes put light text on their
+  light fills in a dark host. `gt_538_caption()` now takes the table's text color as great_tables picks it (from
+  `table_font_color`, `table_font_color_light` and the background) instead of reading the rendered HTML,
+  `gt_sdv_cols_label()` resolves the column names itself (a column name the table lacks is now a `ValueError` on every
+  version, was great_tables' `AssertionError`), and the themes keep the table in light mode. An unthemed great-tables
+  1.3 table still follows a dark page, and the light fills of `gt_highlight_cells()`, `gt_group_stripes()` and
+  `gt_spotlight()` keep their colors there: call `opt_theme(mode="light")` on such a table.
 - `surface()` and `sdvplot.pydeck.surface_layer()` raise `OptionalDependencyError` with the
   `pip install -U "sportypy>=1.2.6"` hint when the installed sportypy is older than 1.2.6, which `[surfaces]` needs.
   The hint used to name only a missing surface module or class, so PyPI's sportypy 1.0.0 (which has the football,

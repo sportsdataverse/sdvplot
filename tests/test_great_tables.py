@@ -162,6 +162,8 @@ def test_cols_label_warns_for_columns_that_are_not_teams_and_keeps_their_labels(
         out = gt_sdv_cols_label(gt, league="nfl")
     assert [c[2] for c in sgt._drawn_cells(out)] == ["LV"]
     assert ">Rank</th>" in out.as_raw_html()
+    with pytest.raises(ValueError, match="not in the table"):
+        gt_sdv_cols_label(gt, ["LV", "NOPE"], league="nfl")
 
 
 def test_cols_label_wordmarks_and_headshots(manifest):
@@ -244,7 +246,7 @@ def _theme_css(html):
 @FRAMES
 def test_the_light_theme(kind):
     gt = GT(_frame(kind, {"team": ["LV"], "w": [1]})).tab_header("AFC West", "Standings").tab_source_note("ESPN")
-    html = gt_theme_sdv(gt).as_raw_html()
+    html = raw_html(gt_theme_sdv(gt))
     tid = re.search(r'<div id="([^"]+)"', html).group(1)
     assert f'#{tid} thead::after {{content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 4px; ' in html
     assert "background: linear-gradient(90deg, #3346F0, #7FE6DC);}" in html
@@ -271,7 +273,8 @@ def test_density_scales_type_and_padding():
     social = gt_theme_sdv(GT(pl.DataFrame({"w": [1]})).tab_header("T"), density="social").as_raw_html()
     assert "font-size: 28.8px" in social  # title 22px * 34/26
     compact = _theme_css(gt_theme_sdv(GT(pl.DataFrame({"w": [1]})), density="compact").as_raw_html())
-    assert "padding-top: 3.5px" in compact  # data rows 7px * 3/6
+    # data rows 7px * 3/6; great_tables >= 1.3 sets it through a CSS variable
+    assert re.search(r"(padding-top|--gt-data-row-padding): 3\.5px", compact)
     with pytest.raises(ValueError, match="density"):
         gt_theme_sdv(GT(pl.DataFrame({"w": [1]})), density="roomy")
     with pytest.raises(ValueError, match="style"):

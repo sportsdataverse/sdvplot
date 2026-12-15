@@ -10,6 +10,7 @@ from typing import Any
 import narwhals as nw
 from great_tables import GT, google_font, loc, px, random_id, style
 from great_tables import html as gt_html
+from great_tables._locations import resolve_cols_c
 from great_tables._tbl_data import get_column_names
 
 from sdvplot._colors import team_colors
@@ -348,13 +349,9 @@ def gt_sdv_cols_label(
         raise InputError(f"mark_type must be one of {list(KINDS)}, got {mark_type!r}")
     if id_system is None:
         id_system = "espn" if mark_type == "headshot" else "auto"
-    names: list[str] = []
-
-    def record(name: str) -> str:
-        names.append(name)
-        return name
-
-    gt.cols_label_with(columns=columns, fn=record)  # great_tables' own column selection; the result is discarded
+    _check_columns(gt, columns)
+    # column names, not labels: great_tables 1.3's cols_label_with() hands its fn the current label
+    names = resolve_cols_c(data=gt, expr=[columns] if isinstance(columns, str) else columns)
     imgs = mark_html(names, league=league, kind=mark_type, height=h, season=season, id_system=id_system,
                      strict=strict)  # fmt: skip
     cases: dict[str, Any] = {n: gt_html(img) for n, img in zip(names, imgs, strict=True) if img is not None}

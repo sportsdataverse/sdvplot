@@ -10,3 +10,8 @@ updates:
     schedule: { interval: weekly }
     groups:
       python-deps: { patterns: ["*"] }
+    ignore:
+      # The `pydeck` extra's floor is the locked version (tests/test_pydeck.py pins both), the newest pydeck at least
+      # two weeks old, and each release moves deck.gl (0.9.4: ~9.3 -> ~9.4). Dependabot bumps only the lock, so pydeck
+      # moves by hand with its floor.
+      - dependency-name: pydeck
