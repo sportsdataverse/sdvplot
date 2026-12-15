@@ -105,7 +105,7 @@ fbs.sort("school").head()
 
 <div class="sdv-output">
 
-**Season to date:** the 2026 season through week 14.
+**Season to date:** the 2026 season through week 15.
 
 | team_id | school    | conference    | w | l  | record |
 |---------|-----------|---------------|---|----|--------|
@@ -173,11 +173,11 @@ top25.head()
 
 | rank | team_id | school      | conference       | record | off      | dfn       | net      |
 |------|---------|-------------|------------------|--------|----------|-----------|----------|
-| 1    | 87      | Notre Dame  | FBS Independents | 11-1   | 0.261678 | -0.199973 | 0.461651 |
-| 2    | 154     | Wake Forest | ACC              | 12-1   | 0.272793 | -0.125369 | 0.398162 |
-| 3    | 61      | Georgia     | SEC              | 12-1   | 0.228907 | -0.140732 | 0.369639 |
-| 4    | 2390    | Miami       | ACC              | 11-2   | 0.330467 | -0.012081 | 0.342548 |
-| 5    | 254     | Utah        | Big 12           | 13-0   | 0.225341 | -0.100691 | 0.326032 |
+| 1    | 87      | Notre Dame  | FBS Independents | 11-1   | 0.260346 | -0.198151 | 0.458497 |
+| 2    | 154     | Wake Forest | ACC              | 12-1   | 0.268283 | -0.120703 | 0.388986 |
+| 3    | 61      | Georgia     | SEC              | 12-1   | 0.216719 | -0.135452 | 0.352171 |
+| 4    | 2390    | Miami       | ACC              | 11-2   | 0.3205   | -0.014068 | 0.334568 |
+| 5    | 254     | Utah        | Big 12           | 13-0   | 0.22661  | -0.09428  | 0.32089  |
 
 </div>
 
