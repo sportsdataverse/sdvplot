@@ -70,6 +70,13 @@ def test_538_caption_rule_follows_opt_theme_colors_and_mode():
     assert "border-bottom: 1px solid #E0E0E0;" in tfoot(dark)  # great_tables' dark-mode text
 
 
+def test_538_caption_rule_reads_the_options_without_opt_theme(monkeypatch):
+    # great_tables before 1.3 has no opt_theme(): the rule reads the table's own options (run here on any version)
+    monkeypatch.delattr(GT, "opt_theme", raising=False)
+    out = gt_538_caption(GT(frame("polars", CARS)).tab_options(table_font_color="#FAFAFA"), top_caption="Top")
+    assert "border-bottom: 1px solid #FAFAFA;" in tfoot(out)
+
+
 def test_538_caption_needs_a_caption():
     with pytest.raises(ValueError, match="nothing to caption"):
         gt_538_caption(GT(frame("polars", CARS)))
