@@ -84,6 +84,14 @@ IDENTITY_SOURCES = {
     "scb",  # bbl / dbbl SCB team id
     "infobasket",  # VTB United League Infobasket TeamID
     "wjbl",  # W League franchise team_id
+    # the leagues sdv-assets#29 held back (sdv-assets, 2026-12-15)
+    "cbaleague",  # CBA teamId
+    "pleague",  # P. LEAGUE+ (plg) club id
+    "nationalleague",  # National League clubs by SIHF team id, as rows of league nl and of league sihf
+    "liiga",  # Liiga team id (the number before the colon)
+    "penny-del",  # DEL eSports team id
+    "hokejovyzapis",  # ICE Hockey League (icehl) and Metal Ligaen (metal) eSports team ids
+    "eliteleague",  # EIHL eSports team id
 }
 # sources whose entity_id is a team's ESPN id but which name no team and add none: tools/build_index.py keys their marks
 # to the team (mark_aliases) and follows their conference marks' ESPN keys (conference_mark_aliases), while
