@@ -11,6 +11,7 @@ from great_tables import GT  # noqa: E402
 
 import sdvplot.great_tables as sgt  # noqa: E402
 from sdvplot.great_tables import _gt_shortcuts, _layout, _marks, _themes  # noqa: E402
+from tests.gt_html import normalize  # noqa: E402
 
 ROWS = {"conf": ["AFC West", "AFC West", "NFC West"], "team": ["LV", "KC", "LAR"], "w": [8, 15, 10], "l": [9, 2, 7]}
 # wave A's two themes are tested there; these are this module's
@@ -32,6 +33,7 @@ def table(data=None, **gt_kwargs):
 
 def rule(html, selector):
     """The declarations great_tables wrote for ``#tid <selector>``."""
+    html = normalize(html)
     m = re.search(rf"#tid {re.escape(selector)} \{{([^}}]*)\}}", html)
     assert m, f"no CSS rule for {selector}"
     return m.group(1)
@@ -39,6 +41,7 @@ def rule(html, selector):
 
 def cell(html, text):
     """The inline style of the cell whose text is ``text`` ("" when it has none)."""
+    html = normalize(html)
     m = re.search(rf"<t[dh]\b([^>]*)>\s*(?:<span[^>]*>)?{re.escape(text)}(?:</span>)?\s*</t[dh]>", html)
     assert m, f"no cell {text!r}"
     style = re.search(r'style="([^"]*)"', m.group(1))
@@ -53,6 +56,7 @@ def spanner(html, spanner_id="Record"):
 
 
 def table_font(html):
+    html = normalize(html)
     return re.search(r"#tid table \{\s*font-family: ([^;]*);", html).group(1)
 
 
@@ -167,6 +171,13 @@ def test_theme_css_is_scoped_to_the_tables_id(name):
     assert table_id and f"#{table_id} " in assigned.as_raw_html()
     # a second theme on top reuses the id rather than orphaning the first theme's CSS
     assert theme(assigned)._options.table_id.value == table_id
+
+
+@pytest.mark.parametrize("name", THEMES)
+def test_a_theme_stays_light_on_a_dark_page(name):
+    # great_tables >= 1.3 scopes a dark palette to dark hosts (VS Code, JupyterLab, Quarto) for a table that sets no
+    # background; a theme's fixed palette is for a light table
+    assert "vscode-dark" not in getattr(sgt, name)(table()).as_raw_html()
 
 
 @pytest.mark.parametrize("name", THEMES)

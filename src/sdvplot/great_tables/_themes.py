@@ -176,6 +176,12 @@ def _scale_output(gt: GT, density: str) -> GT:
     return gt.tab_options(**options)
 
 
+def _light(gt: GT) -> GT:
+    """Keep a themed table light. great_tables >= 1.3 lets a table that sets no background color follow a dark page
+    (VS Code, JupyterLab, Quarto), which would put light text on a theme's fixed light fills."""
+    return gt.opt_theme(mode="light") if hasattr(gt, "opt_theme") else gt
+
+
 def _adjust_luminance(color: str, steps: float) -> str:
     """``gt::adjust_luminance()``: shift a color's HCL luminance ``steps`` along a logistic curve (R's grDevices math).
 
@@ -1402,7 +1408,7 @@ def gt_theme_athletic(gt: GT, density: str = "comfortable", **options: Any) -> G
             )
         )
     )
-    return _scale_output(table, density).tab_options(**options)
+    return _light(_scale_output(table, density)).tab_options(**options)
 
 
 def gt_theme_gtutils(gt: GT, density: str = "comfortable", **options: Any) -> GT:
@@ -1495,7 +1501,7 @@ def gt_theme_gtutils(gt: GT, density: str = "comfortable", **options: Any) -> GT
             )
         )
     )
-    return _scale_output(table, density).tab_options(**options)
+    return _light(_scale_output(table, density)).tab_options(**options)
 
 
 # a body cell of a data row, the rows counted as drawn: row group headings and summary rows (whose cells, not rows,
@@ -1599,7 +1605,7 @@ def gt_theme_kenpom(gt: GT, density: str = "comfortable", **options: Any) -> GT:
             )
         )
     )
-    return _scale_output(table, density).tab_options(**options)
+    return _light(_scale_output(table, density)).tab_options(**options)
 
 
 def gt_theme_ncaa(gt: GT, density: str = "comfortable", **options: Any) -> GT:
@@ -1697,7 +1703,7 @@ def gt_theme_ncaa(gt: GT, density: str = "comfortable", **options: Any) -> GT:
             )
         )
     )
-    return _scale_output(table, density).tab_options(**options)
+    return _light(_scale_output(table, density)).tab_options(**options)
 
 
 def gt_theme_pl(gt: GT, density: str = "comfortable", **options: Any) -> GT:
@@ -1788,7 +1794,7 @@ def gt_theme_pl(gt: GT, density: str = "comfortable", **options: Any) -> GT:
             ]
         )
     )
-    return _scale_output(table, density).tab_options(**options)
+    return _light(_scale_output(table, density)).tab_options(**options)
 
 
 def gt_theme_savant(gt: GT, density: str = "comfortable", **options: Any) -> GT:
@@ -1874,7 +1880,7 @@ def gt_theme_savant(gt: GT, density: str = "comfortable", **options: Any) -> GT:
             )
         )
     )
-    return _scale_output(table, density).tab_options(**options)
+    return _light(_scale_output(table, density)).tab_options(**options)
 
 
 def gt_theme_sofa(gt: GT, style: str = "light", density: str = "comfortable", **options: Any) -> GT:
@@ -1965,7 +1971,7 @@ def gt_theme_sofa(gt: GT, style: str = "light", density: str = "comfortable", **
             )
         )
     )
-    return _scale_output(table, density).tab_options(**options)
+    return _light(_scale_output(table, density)).tab_options(**options)
 
 
 def gt_theme_tier(gt: GT, style: str = "dark", density: str = "comfortable", **options: Any) -> GT:
@@ -2052,7 +2058,7 @@ def gt_theme_tier(gt: GT, style: str = "dark", density: str = "comfortable", **o
             )
         )
     )
-    return _scale_output(table, density).tab_options(**options)
+    return _light(_scale_output(table, density)).tab_options(**options)
 
 
 def gt_theme_preview(

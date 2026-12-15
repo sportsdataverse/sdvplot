@@ -11,7 +11,6 @@ from __future__ import annotations
 import copy
 import inspect
 import math
-import re
 from collections.abc import Callable, Sequence
 from decimal import Decimal
 from html import escape
@@ -24,6 +23,7 @@ from great_tables import GT, google_font, html, loc, md, style, vals
 from great_tables._data_color.palettes import GradientPalette
 from great_tables._gt_data import Body, Boxhead, ColInfo
 from great_tables._locations import resolve_cols_c, resolve_rows_i
+from great_tables._scss import font_color
 from great_tables._text import _process_text
 
 from sdvplot._contrast import hex6, on_color, solid
@@ -494,14 +494,14 @@ def gt_538_caption(
 
     Both captions accept markdown (and raw HTML). great_tables renders source notes above footnotes, so both
     captions are source notes (sdvplotR makes the top one a footnote): the top one carries the rule and ``size``,
-    the bottom one is aligned by ``align``. Apply the theme first: the rule color is read off the rendered table.
+    the bottom one is aligned by ``align``. Apply the theme first: the rule takes the table's text color.
 
     Args:
         gt: The table.
         top_caption: Text above the rule; ``None`` leaves out the rule too.
         bottom_caption: Text below the rule.
-        rule_color: The rule's color; ``None`` takes the first text color in the rendered table (so it tracks a
-            dark theme; a ``background-color`` or ``border-*-color`` is never taken), else a neutral gray.
+        rule_color: The rule's color; ``None`` takes the table's text color, the one great_tables picks for its
+            background from ``table_font_color`` and ``table_font_color_light`` (so it tracks a dark theme).
         rule_width: The rule width in pixels.
         size: The top caption's font size in pixels.
         align: The bottom caption's alignment: ``"left"``, ``"center"`` or ``"right"``.
@@ -534,9 +534,15 @@ def gt_538_caption(
     if top_caption is None and bottom_caption is None:
         raise ValueError("nothing to caption: pass top_caption (above the rule), bottom_caption (below it), or both")
     _one_of("align", align, ("left", "center", "right"))
-    if rule_color is None:  # a bare `color:` declaration, not the tail of `background-color:` or `border-*-color:`
-        found = re.search(r"(?<![\w-])color:\s(#[0-9A-Fa-f]{6})", gt.as_raw_html())
-        rule_color = found.group(1) if found else "#8A8A8A"
+    if rule_color is None:  # great_tables' own pick (1.3 renders it as a CSS variable, so it is not scraped)
+        o = gt._options
+        if hasattr(gt, "opt_theme"):  # great_tables >= 1.3 keeps opt_theme() colors and its mode out of _options
+            from great_tables._theme import render_mode, resolve_options
+
+            o = resolve_options(gt, render_mode(gt))
+        rule_color = font_color(
+            o.table_background_color.value, o.table_font_color.value, o.table_font_color_light.value
+        )
     out = gt
     if top_caption is not None:
         rule = f"border-bottom: {rule_width}px solid {rule_color}; font-size: {size}px;"

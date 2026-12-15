@@ -13,6 +13,9 @@ from sdvplot.great_tables import (  # noqa: E402
     gt_border_bars_top,
     gt_border_grid,
     gt_cutline,
+    gt_theme_midnight,
+    gt_theme_sdv,
+    gt_theme_terminal,
 )
 from sdvplot.great_tables._cells import _cutline_svg  # noqa: E402
 from tests.gt_html import body_rows, frame  # noqa: E402
@@ -56,18 +59,34 @@ def test_538_caption_rule_tracks_the_theme_and_accepts_raw_html(lib):
     assert "border-bottom" not in foot and '<div style="text-align: left;">Only</div>' in foot
 
 
+def test_538_caption_rule_follows_opt_theme_colors_and_mode():
+    if not hasattr(GT, "opt_theme"):
+        pytest.skip("opt_theme() is new in great_tables 1.3")
+    from great_tables import Theme
+
+    red = GT(frame("polars", CARS)).opt_theme(Theme(foreground="#CC0000"), mode="light")
+    assert "border-bottom: 1px solid #CC0000;" in tfoot(gt_538_caption(red, top_caption="Top"))
+    dark = gt_538_caption(GT(frame("polars", CARS)).opt_theme(mode="dark"), top_caption="Top")
+    assert "border-bottom: 1px solid #E0E0E0;" in tfoot(dark)  # great_tables' dark-mode text
+
+
+def test_538_caption_rule_reads_the_options_without_opt_theme(monkeypatch):
+    # great_tables before 1.3 has no opt_theme(): the rule reads the table's own options (run here on any version)
+    monkeypatch.delattr(GT, "opt_theme", raising=False)
+    out = gt_538_caption(GT(frame("polars", CARS)).tab_options(table_font_color="#FAFAFA"), top_caption="Top")
+    assert "border-bottom: 1px solid #FAFAFA;" in tfoot(out)
+
+
 def test_538_caption_needs_a_caption():
     with pytest.raises(ValueError, match="nothing to caption"):
         gt_538_caption(GT(frame("polars", CARS)))
 
 
-def test_538_caption_rule_color_skips_background_colors(monkeypatch):
-    # a render whose first hex color is a background: the rule takes the text color, not the fill
-    rendered = "<style>.x { background-color: #ABCDEF; border-top-color: #00FF00; } .y { color: #123456; }</style>"
-    monkeypatch.setattr(GT, "as_raw_html", lambda self, **_: rendered)
-    out = gt_538_caption(GT(frame("polars", CARS)), top_caption="Top")
-    monkeypatch.undo()
-    assert "border-bottom: 1px solid #123456;" in tfoot(out)
+@pytest.mark.parametrize("theme", [lambda gt: gt_theme_sdv(gt, style="dark"), gt_theme_midnight, gt_theme_terminal])
+def test_538_caption_rule_takes_a_dark_themes_text_color_not_its_fill(theme):
+    # great_tables sets white text on a dark table whatever table_font_color says, and the rule follows it
+    out = gt_538_caption(theme(GT(frame("polars", CARS))), top_caption="Top")
+    assert "border-bottom: 1px solid #FFFFFF;" in tfoot(out)
 
 
 def test_538_caption_rejects_an_unknown_align():

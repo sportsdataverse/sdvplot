@@ -384,7 +384,7 @@ Add a FiveThirtyEight-style caption under the table: a top caption over a rule, 
 
 Both captions accept markdown (and raw HTML). great_tables renders source notes above footnotes, so both
 captions are source notes (sdvplotR makes the top one a footnote): the top one carries the rule and ``size``,
-the bottom one is aligned by ``align``. Apply the theme first: the rule color is read off the rendered table.
+the bottom one is aligned by ``align``. Apply the theme first: the rule takes the table's text color.
 
 ### Arguments
 
@@ -393,7 +393,7 @@ the bottom one is aligned by ``align``. Apply the theme first: the rule color is
 | `gt` | `great_tables.gt.GT` | The table. |
 | `top_caption` | `str \| None` | Text above the rule; ``None`` leaves out the rule too. |
 | `bottom_caption` | `str \| None` | Text below the rule. |
-| `rule_color` | `str \| None` | The rule's color; ``None`` takes the first text color in the rendered table (so it tracks a dark theme; a ``background-color`` or ``border-*-color`` is never taken), else a neutral gray. |
+| `rule_color` | `str \| None` | The rule's color; ``None`` takes the table's text color, the one great_tables picks for its background from ``table_font_color`` and ``table_font_color_light`` (so it tracks a dark theme). |
 | `rule_width` | `float` | The rule width in pixels. |
 | `size` | `float` | The top caption's font size in pixels. |
 | `align` | `str` | The bottom caption's alignment: ``"left"``, ``"center"`` or ``"right"``. |
