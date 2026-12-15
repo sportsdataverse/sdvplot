@@ -536,6 +536,10 @@ def gt_538_caption(
     _one_of("align", align, ("left", "center", "right"))
     if rule_color is None:  # great_tables' own pick (1.3 renders it as a CSS variable, so it is not scraped)
         o = gt._options
+        if hasattr(gt, "opt_theme"):  # great_tables >= 1.3 keeps opt_theme() colors and its mode out of _options
+            from great_tables._theme import render_mode, resolve_options
+
+            o = resolve_options(gt, render_mode(gt))
         rule_color = font_color(
             o.table_background_color.value, o.table_font_color.value, o.table_font_color_light.value
         )

@@ -59,6 +59,17 @@ def test_538_caption_rule_tracks_the_theme_and_accepts_raw_html(lib):
     assert "border-bottom" not in foot and '<div style="text-align: left;">Only</div>' in foot
 
 
+def test_538_caption_rule_follows_opt_theme_colors_and_mode():
+    if not hasattr(GT, "opt_theme"):
+        pytest.skip("opt_theme() is new in great_tables 1.3")
+    from great_tables import Theme
+
+    red = GT(frame("polars", CARS)).opt_theme(Theme(foreground="#CC0000"), mode="light")
+    assert "border-bottom: 1px solid #CC0000;" in tfoot(gt_538_caption(red, top_caption="Top"))
+    dark = gt_538_caption(GT(frame("polars", CARS)).opt_theme(mode="dark"), top_caption="Top")
+    assert "border-bottom: 1px solid #E0E0E0;" in tfoot(dark)  # great_tables' dark-mode text
+
+
 def test_538_caption_needs_a_caption():
     with pytest.raises(ValueError, match="nothing to caption"):
         gt_538_caption(GT(frame("polars", CARS)))
