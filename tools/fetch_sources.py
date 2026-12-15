@@ -92,6 +92,7 @@ IDENTITY_SOURCES = {
     "penny-del",  # DEL eSports team id
     "hokejovyzapis",  # ICE Hockey League (icehl) and Metal Ligaen (metal) eSports team ids
     "eliteleague",  # EIHL eSports team id
+    "tpbl",  # TPBL team id (sdv-assets#36)
 }
 # sources whose entity_id is a team's ESPN id but which name no team and add none: tools/build_index.py keys their marks
 # to the team (mark_aliases) and follows their conference marks' ESPN keys (conference_mark_aliases), while
