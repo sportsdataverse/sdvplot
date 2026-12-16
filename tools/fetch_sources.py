@@ -92,6 +92,7 @@ IDENTITY_SOURCES = {
     "penny-del",  # DEL eSports team id
     "hokejovyzapis",  # ICE Hockey League (icehl) and Metal Ligaen (metal) eSports team ids
     "eliteleague",  # EIHL eSports team id
+    "tpbl",  # TPBL team id (sdv-assets#36)
 }
 # sources whose entity_id is a team's ESPN id but which name no team and add none: tools/build_index.py keys their marks
 # to the team (mark_aliases) and follows their conference marks' ESPN keys (conference_mark_aliases), while
@@ -552,11 +553,13 @@ def fetch_logo_colors(teams: list[tuple[str, str]]) -> list[dict]:
     from concurrent.futures import ThreadPoolExecutor
 
     from sdvplot._images import load_mark_image
+    from sdvplot._index import _leagues, data_dir
     from sdvplot._marks import select_mark
 
+    known = _leagues(str(data_dir()))  # a league the bundled index lacks would raise: it waits for the next run too
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # a team with no logo: a warning and None
-        chosen = {key: select_mark(key[1], key[0]) for key in teams}
+        chosen = {key: select_mark(key[1], key[0]) for key in teams if key[0] in known}
     marks = {row["sha256"]: row for row in chosen.values() if row}
 
     # one decode per mark, never two threads on one file (teams share marks; Windows refuses replacing an open file)

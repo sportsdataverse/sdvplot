@@ -680,3 +680,8 @@ def test_team_alias_rows_keep_ids_and_kenpom_names_and_span_the_windows():
         ("fox", "team", "32", "30", 2015, 2027),
         ("kenpom", "name", "Boston College", "103", 2002, 2026),
     ]
+
+
+def test_logo_colors_skip_a_league_the_bundled_index_does_not_have_yet():
+    # the first refresh after sdv-assets adds a league (tpbl, cba, ...) must not raise unknown-league and lose the run
+    assert fs.fetch_logo_colors([("tpbl", "2")]) == []
