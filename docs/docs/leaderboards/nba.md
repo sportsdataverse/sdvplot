@@ -76,7 +76,7 @@ display(Markdown(status))
 
 <div class="sdv-output">
 
-**Season to date:** the 2026-27 season through December 6.
+**Season to date:** the 2026-27 season through December 13.
 
 </div>
 
@@ -122,11 +122,11 @@ ratings.head()
 
 | team | w  | l | l10 | ortg       | drtg       | pct      | net       | abbr | name         | conference         |
 |------|----|---|-----|------------|------------|----------|-----------|------|--------------|--------------------|
-| 24   | 19 | 5 | 7   | 116.24082  | 106.002418 | 0.791667 | 10.238403 | SA   | Spurs        | Western Conference |
-| 10   | 18 | 5 | 8   | 119.173706 | 109.851635 | 0.782609 | 9.322071  | HOU  | Rockets      | Western Conference |
-| 13   | 18 | 5 | 7   | 115.301476 | 109.747866 | 0.782609 | 5.553609  | LAL  | Lakers       | Western Conference |
-| 16   | 18 | 6 | 8   | 112.434666 | 103.399376 | 0.75     | 9.03529   | MIN  | Timberwolves | Western Conference |
-| 20   | 18 | 6 | 7   | 112.279481 | 110.66365  | 0.75     | 1.61583   | PHI  | 76ers        | Eastern Conference |
+| 24   | 21 | 5 | 8   | 115.422788 | 105.119211 | 0.807692 | 10.303577 | SA   | Spurs        | Western Conference |
+| 10   | 19 | 6 | 8   | 118.70544  | 109.913932 | 0.76     | 8.791509  | HOU  | Rockets      | Western Conference |
+| 13   | 18 | 6 | 6   | 115.076772 | 109.808886 | 0.75     | 5.267886  | LAL  | Lakers       | Western Conference |
+| 16   | 19 | 7 | 8   | 112.874092 | 104.179939 | 0.730769 | 8.694153  | MIN  | Timberwolves | Western Conference |
+| 20   | 18 | 8 | 5   | 111.228611 | 111.07535  | 0.692308 | 0.15326   | PHI  | 76ers        | Eastern Conference |
 
 </div>
 
