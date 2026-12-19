@@ -14,8 +14,6 @@ the game results that [sportsdataverse-py](https://py.sportsdataverse.org/)'s `e
 (women) wrappers return.
 
 ```python
-import warnings
-
 import matplotlib.pyplot as plt
 import polars as pl
 import sportsdataverse as sdv
@@ -383,31 +381,22 @@ plt.show()
 
 </div>
 
-## 8. Women's ratings: a team with no logo yet
+## 8. Women's ratings and team logos
 
-The same pipeline for the women. Every team id on ESPN's women's scoreboard resolves, the two its teams list lacks
-included: Minnesota State's women's id (24059), which the index keeps as the school's second ESPN id, and Delaware
-(48). The logo archive has no Delaware mark yet, so `logo_url` gives `None` with one warning and the logo charts
-leave Delaware out instead of drawing a stand-in.
+Every team id on the women's scoreboard resolves. Minnesota State uses a second ESPN id (24059) for its
+women's team. Check that both Minnesota State and Delaware (48) have logos for the 2025-26 season.
 
 ```python
 names = {c["team"]["id"]: c["team"]["displayName"] for e in women for c in e["competitions"][0]["competitors"]}
 keys = pl.DataFrame({"team_id": list(names), "key": sdvplot.resolve(list(names), "ncaa_whockey")})
 assert keys["key"].null_count() == 0  # every scoreboard id resolves
-with warnings.catch_warnings(record=True) as caught:
-    warnings.simplefilter("always")
-    print(sdvplot.logo_url("48", "ncaa_whockey", season=SEASON))
-print(caught[0].message)
+for team_id in ("24059", "48"):
+    assert sdvplot.logo_url(team_id, "ncaa_whockey", season=SEASON) is not None
 women_ratings = college_hockey_ratings(women, league="wch").filter(pl.col("games") >= 10).join(keys, on="team_id")
 women_ratings.filter(pl.col("team_id").is_in(["24059", "48"])).select("team_id", "key", "adj_net", "games")
 ```
 
 <div class="sdv-output">
-
-```text
-None
-no logo archived for '48' (ncaa_whockey)
-```
 
 | team_id | key  | adj_net  | games |
 |---------|------|----------|-------|

@@ -11,51 +11,97 @@
 @import url('https://fonts.googleapis.com/css2?family=Barlow+Condensed:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 @import url('https://fonts.googleapis.com/css2?family=Barlow:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap');
 #sdv_15_0_0 table {
-          font-family: Barlow, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', -apple-system, BlinkMacSystemFont, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans';
+          font-family: var(--gt-font-family, -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans', Arial, sans-serif);
           -webkit-font-smoothing: antialiased;
           -moz-osx-font-smoothing: grayscale;
         }
 
-#sdv_15_0_0 thead, tbody, tfoot, tr, td, th { border-style: none; }
- tr { background-color: transparent; }
+#sdv_15_0_0 {
+  color-scheme: light;
+  --_gt-background: var(--gt-table-background-color, var(--gt-color-background, #FFFFFF));
+  --_gt-border: var(--gt-color-border, #D3D3D3);
+  --_gt-border-strong: var(--gt-color-border-strong, #A8A8A8);
+  --_gt-stripe: var(--gt-color-stripe, #F4F4F4);
+  --_gt-text-dark: var(--gt-table-font-color, var(--gt-color-foreground, #333333));
+  --_gt-text-light: var(--gt-table-font-color-light, #FFFFFF);
+  --_gt-font-color-table: var(--_gt-text-dark);
+  --_gt-font-color-heading: var(--_gt-text-dark);
+  --_gt-font-color-column-labels: var(--_gt-text-light);
+  --_gt-font-color-row-group: var(--_gt-text-dark);
+  --_gt-font-color-stub: var(--_gt-text-dark);
+  --_gt-font-color-stub-row-group: var(--_gt-text-dark);
+  --_gt-font-color-summary-row: var(--_gt-text-dark);
+  --_gt-font-color-grand-summary-row: var(--_gt-text-dark);
+  --_gt-font-color-footnotes: var(--_gt-text-dark);
+  --_gt-font-color-source-notes: var(--_gt-text-dark);
+  --_gt-font-color-row-striping: var(--_gt-text-dark);
+  --gt-font-family: Barlow, system-ui, 'Segoe UI', Roboto, Helvetica, Arial, sans-serif, 'Apple Color Emoji', 'Segoe UI Emoji', 'Segoe UI Symbol', 'Noto Color Emoji', -apple-system, BlinkMacSystemFont, Oxygen, Ubuntu, Cantarell, 'Helvetica Neue', 'Fira Sans', 'Droid Sans';
+  --gt-table-background-color: #FFFFFF;
+  --gt-table-font-size: 12px;
+  --gt-table-border-top-style: none;
+  --gt-table-border-bottom-style: none;
+  --gt-heading-align: left;
+  --gt-heading-padding: 4px;
+  --gt-heading-border-bottom-style: none;
+  --gt-column-labels-background-color: #0e1621;
+  --gt-column-labels-padding: 5px;
+  --gt-column-labels-border-top-style: none;
+  --gt-column-labels-border-bottom-style: none;
+  --gt-row-group-padding: 3px;
+  --gt-row-group-border-top-style: none;
+  --gt-row-group-border-bottom-style: none;
+  --gt-table-body-hlines-width: 1px;
+  --gt-table-body-hlines-color: #E6E9ED;
+  --gt-table-body-border-top-style: none;
+  --gt-table-body-border-bottom-style: solid;
+  --gt-table-body-border-bottom-width: 2px;
+  --gt-table-body-border-bottom-color: #0e1621;
+  --gt-data-row-padding: 3px;
+  --gt-source-notes-padding: 5px;
+  --gt-source-notes-border-bottom-style: none;
+  --gt-source-notes-border-lr-style: none;
+}
+
+#sdv_15_0_0 thead, #sdv_15_0_0 tbody, #sdv_15_0_0 tfoot, #sdv_15_0_0 tr, #sdv_15_0_0 td, #sdv_15_0_0 th { border-style: none; }
+#sdv_15_0_0 tr { background-color: transparent; }
 #sdv_15_0_0 p { margin: 0; padding: 0; }
- #sdv_15_0_0 .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: auto; margin-right: auto; color: #333333; font-size: 12px; font-weight: normal; font-style: normal; background-color: #FFFFFF; width: auto; border-top-style: none; border-top-width: 2px; border-top-color: #A8A8A8; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #A8A8A8; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; }
+ #sdv_15_0_0 .gt_table { display: table; border-collapse: collapse; line-height: normal; margin-left: var(--gt-table-margin-left, auto); margin-right: var(--gt-table-margin-right, auto); color: var(--_gt-font-color-table); font-size: var(--gt-table-font-size, var(--gt-font-size, 16px)); font-weight: var(--gt-table-font-weight, normal); font-style: var(--gt-table-font-style, normal); background-color: var(--_gt-background); width: var(--gt-table-width, auto); border-top-style: var(--gt-table-border-top-style, solid); border-top-width: var(--gt-table-border-top-width, 2px); border-top-color: var(--gt-table-border-top-color, var(--_gt-border-strong)); border-right-style: var(--gt-table-border-right-style, none); border-right-width: var(--gt-table-border-right-width, 2px); border-right-color: var(--gt-table-border-right-color, var(--_gt-border)); border-bottom-style: var(--gt-table-border-bottom-style, solid); border-bottom-width: var(--gt-table-border-bottom-width, 2px); border-bottom-color: var(--gt-table-border-bottom-color, var(--_gt-border-strong)); border-left-style: var(--gt-table-border-left-style, none); border-left-width: var(--gt-table-border-left-width, 2px); border-left-color: var(--gt-table-border-left-color, var(--_gt-border)); }
  #sdv_15_0_0 .gt_caption { padding-top: 4px; padding-bottom: 4px; }
- #sdv_15_0_0 .gt_title { color: #333333; font-size: 125%; font-weight: initial; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; border-bottom-color: #FFFFFF; border-bottom-width: 0; }
- #sdv_15_0_0 .gt_subtitle { color: #333333; font-size: 85%; font-weight: initial; padding-top: 3px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; border-top-color: #FFFFFF; border-top-width: 0; }
- #sdv_15_0_0 .gt_heading { background-color: #FFFFFF; text-align: left; border-bottom-color: #FFFFFF; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #sdv_15_0_0 .gt_bottom_border { border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #sdv_15_0_0 .gt_col_headings { border-top-style: none; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; }
- #sdv_15_0_0 .gt_col_heading { color: #FFFFFF; background-color: #0e1621; font-size: 100%; font-weight: normal; text-transform: inherit; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; overflow-x: hidden; }
- #sdv_15_0_0 .gt_column_spanner_outer { color: #FFFFFF; background-color: #0e1621; font-size: 100%; font-weight: normal; text-transform: inherit; padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
+ #sdv_15_0_0 .gt_title { color: var(--_gt-font-color-heading); font-size: var(--gt-heading-title-font-size, 125%); font-weight: var(--gt-heading-title-font-weight, initial); padding-top: var(--gt-heading-padding, 4px); padding-bottom: var(--gt-heading-padding, 4px); padding-left: var(--gt-heading-padding-horizontal, 5px); padding-right: var(--gt-heading-padding-horizontal, 5px); border-bottom-color: var(--_gt-background); border-bottom-width: 0; }
+ #sdv_15_0_0 .gt_subtitle { color: var(--_gt-font-color-heading); font-size: var(--gt-heading-subtitle-font-size, 85%); font-weight: var(--gt-heading-subtitle-font-weight, initial); padding-top: calc(var(--gt-heading-padding, 4px) - 1px); padding-bottom: calc(var(--gt-heading-padding, 4px) + 1px); padding-left: var(--gt-heading-padding-horizontal, 5px); padding-right: var(--gt-heading-padding-horizontal, 5px); border-top-color: var(--_gt-background); border-top-width: 0; }
+ #sdv_15_0_0 .gt_heading { background-color: var(--gt-heading-background-color, var(--_gt-background)); text-align: var(--gt-heading-align, center); border-bottom-color: var(--_gt-background); border-left-style: var(--gt-heading-border-lr-style, none); border-left-width: var(--gt-heading-border-lr-width, 1px); border-left-color: var(--gt-heading-border-lr-color, var(--_gt-border)); border-right-style: var(--gt-heading-border-lr-style, none); border-right-width: var(--gt-heading-border-lr-width, 1px); border-right-color: var(--gt-heading-border-lr-color, var(--_gt-border)); }
+ #sdv_15_0_0 .gt_bottom_border { border-bottom-style: var(--gt-heading-border-bottom-style, solid); border-bottom-width: var(--gt-heading-border-bottom-width, 2px); border-bottom-color: var(--gt-heading-border-bottom-color, var(--_gt-border)); }
+ #sdv_15_0_0 .gt_col_headings { border-top-style: var(--gt-column-labels-border-top-style, solid); border-top-width: var(--gt-column-labels-border-top-width, 2px); border-top-color: var(--gt-column-labels-border-top-color, var(--_gt-border)); border-bottom-style: var(--gt-column-labels-border-bottom-style, solid); border-bottom-width: var(--gt-column-labels-border-bottom-width, 2px); border-bottom-color: var(--gt-column-labels-border-bottom-color, var(--_gt-border)); border-left-style: var(--gt-column-labels-border-lr-style, none); border-left-width: var(--gt-column-labels-border-lr-width, 1px); border-left-color: var(--gt-column-labels-border-lr-color, var(--_gt-border)); border-right-style: var(--gt-column-labels-border-lr-style, none); border-right-width: var(--gt-column-labels-border-lr-width, 1px); border-right-color: var(--gt-column-labels-border-lr-color, var(--_gt-border)); }
+ #sdv_15_0_0 .gt_col_heading { color: var(--_gt-font-color-column-labels); background-color: var(--gt-column-labels-background-color, var(--_gt-background)); font-size: var(--gt-column-labels-font-size, 100%); font-weight: var(--gt-column-labels-font-weight, normal); text-transform: var(--gt-column-labels-text-transform, inherit); border-left-style: var(--gt-column-labels-vlines-style, none); border-left-width: var(--gt-column-labels-vlines-width, 1px); border-left-color: var(--gt-column-labels-vlines-color, var(--_gt-border)); border-right-style: var(--gt-column-labels-vlines-style, none); border-right-width: var(--gt-column-labels-vlines-width, 1px); border-right-color: var(--gt-column-labels-vlines-color, var(--_gt-border)); vertical-align: bottom; padding-top: var(--gt-column-labels-padding, 5px); padding-bottom: calc(var(--gt-column-labels-padding, 5px) + 1px); padding-left: var(--gt-column-labels-padding-horizontal, 5px); padding-right: var(--gt-column-labels-padding-horizontal, 5px); overflow-x: hidden; }
+ #sdv_15_0_0 .gt_column_spanner_outer { color: var(--_gt-font-color-column-labels); background-color: var(--gt-column-labels-background-color, var(--_gt-background)); font-size: var(--gt-column-labels-font-size, 100%); font-weight: var(--gt-column-labels-font-weight, normal); text-transform: var(--gt-column-labels-text-transform, inherit); padding-top: 0; padding-bottom: 0; padding-left: 4px; padding-right: 4px; }
  #sdv_15_0_0 .gt_column_spanner_outer:first-child { padding-left: 0; }
  #sdv_15_0_0 .gt_column_spanner_outer:last-child { padding-right: 0; }
- #sdv_15_0_0 .gt_column_spanner { border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: bottom; padding-top: 5px; padding-bottom: 5px; overflow-x: hidden; display: inline-block; width: 100%; }
+ #sdv_15_0_0 .gt_column_spanner { border-bottom-style: var(--gt-column-labels-border-bottom-style, solid); border-bottom-width: var(--gt-column-labels-border-bottom-width, 2px); border-bottom-color: var(--gt-column-labels-border-bottom-color, var(--_gt-border)); vertical-align: bottom; padding-top: var(--gt-column-labels-padding, 5px); padding-bottom: var(--gt-column-labels-padding, 5px); overflow-x: hidden; display: inline-block; width: 100%; }
  #sdv_15_0_0 .gt_spanner_row { border-bottom-style: hidden; }
- #sdv_15_0_0 .gt_group_heading { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-top-style: none; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; text-align: left; }
- #sdv_15_0_0 .gt_empty_group_heading { padding: 0.5px; color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; border-top-style: none; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; vertical-align: middle; }
+ #sdv_15_0_0 .gt_group_heading { padding-top: var(--gt-row-group-padding, 8px); padding-bottom: var(--gt-row-group-padding, 8px); padding-left: var(--gt-row-group-padding-horizontal, 5px); padding-right: var(--gt-row-group-padding-horizontal, 5px); color: var(--_gt-font-color-row-group); background-color: var(--gt-row-group-background-color, var(--_gt-background)); font-size: var(--gt-row-group-font-size, 100%); font-weight: var(--gt-row-group-font-weight, initial); text-transform: var(--gt-row-group-text-transform, inherit); border-top-style: var(--gt-row-group-border-top-style, solid); border-top-width: var(--gt-row-group-border-top-width, 2px); border-top-color: var(--gt-row-group-border-top-color, var(--_gt-border)); border-bottom-style: var(--gt-row-group-border-bottom-style, solid); border-bottom-width: var(--gt-row-group-border-bottom-width, 2px); border-bottom-color: var(--gt-row-group-border-bottom-color, var(--_gt-border)); border-left-style: var(--gt-row-group-border-left-style, none); border-left-width: var(--gt-row-group-border-left-width, 1px); border-left-color: var(--gt-row-group-border-left-color, var(--_gt-border)); border-right-style: var(--gt-row-group-border-right-style, none); border-right-width: var(--gt-row-group-border-right-width, 1px); border-right-color: var(--gt-row-group-border-right-color, var(--_gt-border)); vertical-align: middle; text-align: left; }
+ #sdv_15_0_0 .gt_empty_group_heading { padding: 0.5px; color: var(--_gt-font-color-row-group); background-color: var(--gt-row-group-background-color, var(--_gt-background)); font-size: var(--gt-row-group-font-size, 100%); font-weight: var(--gt-row-group-font-weight, initial); border-top-style: var(--gt-row-group-border-top-style, solid); border-top-width: var(--gt-row-group-border-top-width, 2px); border-top-color: var(--gt-row-group-border-top-color, var(--_gt-border)); border-bottom-style: var(--gt-row-group-border-bottom-style, solid); border-bottom-width: var(--gt-row-group-border-bottom-width, 2px); border-bottom-color: var(--gt-row-group-border-bottom-color, var(--_gt-border)); vertical-align: middle; }
  #sdv_15_0_0 .gt_from_md> :first-child { margin-top: 0; }
  #sdv_15_0_0 .gt_from_md> :last-child { margin-bottom: 0; }
- #sdv_15_0_0 .gt_row { padding-top: 3px; padding-bottom: 3px; padding-left: 5px; padding-right: 5px; margin: 10px; border-top-style: solid; border-top-width: 1px; border-top-color: #E6E9ED; border-left-style: none; border-left-width: 1px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 1px; border-right-color: #D3D3D3; vertical-align: middle; overflow-x: hidden; }
- #sdv_15_0_0 .gt_stub { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; }
- #sdv_15_0_0 .gt_indent_1 { text-indent: 5px; }
- #sdv_15_0_0 .gt_indent_2 { text-indent: calc(5px * 2); }
- #sdv_15_0_0 .gt_indent_3 { text-indent: calc(5px * 3); }
- #sdv_15_0_0 .gt_indent_4 { text-indent: calc(5px * 4); }
- #sdv_15_0_0 .gt_indent_5 { text-indent: calc(5px * 5); }
- #sdv_15_0_0 .gt_stub_row_group { color: #333333; background-color: #FFFFFF; font-size: 100%; font-weight: initial; text-transform: inherit; border-right-style: solid; border-right-width: 2px; border-right-color: #D3D3D3; padding-left: 5px; padding-right: 5px; vertical-align: top; }
- #sdv_15_0_0 .gt_row_group_first td { border-top-width: 2px; }
- #sdv_15_0_0 .gt_row_group_first th { border-top-width: 2px; }
- #sdv_15_0_0 .gt_striped { color: #333333; background-color: #F4F4F4; }
- #sdv_15_0_0 .gt_table_body { border-top-style: none; border-top-width: 2px; border-top-color: #D3D3D3; border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #0e1621; }
- #sdv_15_0_0 .gt_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #sdv_15_0_0 .gt_first_summary_row { border-top-style: solid; border-top-width: 2px; border-top-color: #D3D3D3; }
- #sdv_15_0_0 .gt_last_summary_row_top { border-bottom-style: solid; border-bottom-width: 2px; border-bottom-color: #D3D3D3; }
- #sdv_15_0_0 .gt_grand_summary_row { color: #333333; background-color: #FFFFFF; text-transform: inherit; padding-top: 8px; padding-bottom: 8px; padding-left: 5px; padding-right: 5px; }
- #sdv_15_0_0 .gt_first_grand_summary_row_bottom { border-top-style: double; border-top-width: 6px; border-top-color: #D3D3D3; }
- #sdv_15_0_0 .gt_last_grand_summary_row_top { border-bottom-style: double; border-bottom-width: 6px; border-bottom-color: #D3D3D3; }
- #sdv_15_0_0 .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #sdv_15_0_0 .gt_sourcenote { font-size: 90%; padding-top: 5px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #sdv_15_0_0 .gt_row { padding-top: var(--gt-data-row-padding, 8px); padding-bottom: var(--gt-data-row-padding, 8px); padding-left: var(--gt-data-row-padding-horizontal, 5px); padding-right: var(--gt-data-row-padding-horizontal, 5px); margin: 10px; border-top-style: var(--gt-table-body-hlines-style, solid); border-top-width: var(--gt-table-body-hlines-width, 1px); border-top-color: var(--gt-table-body-hlines-color, var(--_gt-border)); border-left-style: var(--gt-table-body-vlines-style, none); border-left-width: var(--gt-table-body-vlines-width, 1px); border-left-color: var(--gt-table-body-vlines-color, var(--_gt-border)); border-right-style: var(--gt-table-body-vlines-style, none); border-right-width: var(--gt-table-body-vlines-width, 1px); border-right-color: var(--gt-table-body-vlines-color, var(--_gt-border)); vertical-align: middle; overflow-x: hidden; }
+ #sdv_15_0_0 .gt_stub { color: var(--_gt-font-color-stub); background-color: var(--gt-stub-background-color, var(--_gt-background)); font-size: var(--gt-stub-font-size, 100%); font-weight: var(--gt-stub-font-weight, initial); text-transform: var(--gt-stub-text-transform, inherit); border-right-style: var(--gt-stub-border-style, solid); border-right-width: var(--gt-stub-border-width, 2px); border-right-color: var(--gt-stub-border-color, var(--_gt-border)); padding-left: var(--gt-data-row-padding-horizontal, 5px); padding-right: var(--gt-data-row-padding-horizontal, 5px); }
+ #sdv_15_0_0 .gt_indent_1 { text-indent: var(--gt-stub-indent-length, 5px); }
+ #sdv_15_0_0 .gt_indent_2 { text-indent: calc(var(--gt-stub-indent-length, 5px) * 2); }
+ #sdv_15_0_0 .gt_indent_3 { text-indent: calc(var(--gt-stub-indent-length, 5px) * 3); }
+ #sdv_15_0_0 .gt_indent_4 { text-indent: calc(var(--gt-stub-indent-length, 5px) * 4); }
+ #sdv_15_0_0 .gt_indent_5 { text-indent: calc(var(--gt-stub-indent-length, 5px) * 5); }
+ #sdv_15_0_0 .gt_stub_row_group { color: var(--_gt-font-color-stub-row-group); background-color: var(--gt-stub-row-group-background-color, var(--_gt-background)); font-size: var(--gt-stub-row-group-font-size, 100%); font-weight: var(--gt-stub-row-group-font-weight, initial); text-transform: var(--gt-stub-row-group-text-transform, inherit); border-right-style: var(--gt-stub-row-group-border-style, solid); border-right-width: var(--gt-stub-row-group-border-width, 2px); border-right-color: var(--gt-stub-row-group-border-color, var(--_gt-border)); padding-left: var(--gt-row-group-padding-horizontal, 5px); padding-right: var(--gt-row-group-padding-horizontal, 5px); vertical-align: top; }
+ #sdv_15_0_0 .gt_row_group_first td { border-top-width: var(--gt-row-group-border-top-width, 2px); }
+ #sdv_15_0_0 .gt_row_group_first th { border-top-width: var(--gt-row-group-border-top-width, 2px); }
+ #sdv_15_0_0 .gt_striped { color: var(--_gt-font-color-row-striping); background-color: var(--gt-row-striping-background-color, var(--_gt-stripe)); }
+ #sdv_15_0_0 .gt_table_body { border-top-style: var(--gt-table-body-border-top-style, solid); border-top-width: var(--gt-table-body-border-top-width, 2px); border-top-color: var(--gt-table-body-border-top-color, var(--_gt-border)); border-bottom-style: var(--gt-table-body-border-bottom-style, solid); border-bottom-width: var(--gt-table-body-border-bottom-width, 2px); border-bottom-color: var(--gt-table-body-border-bottom-color, var(--_gt-border)); }
+ #sdv_15_0_0 .gt_summary_row { color: var(--_gt-font-color-summary-row); background-color: var(--gt-summary-row-background-color, var(--_gt-background)); text-transform: var(--gt-summary-row-text-transform, inherit); padding-top: var(--gt-summary-row-padding, 8px); padding-bottom: var(--gt-summary-row-padding, 8px); padding-left: var(--gt-summary-row-padding-horizontal, 5px); padding-right: var(--gt-summary-row-padding-horizontal, 5px); }
+ #sdv_15_0_0 .gt_first_summary_row { border-top-style: var(--gt-summary-row-border-style, solid); border-top-width: var(--gt-summary-row-border-width, 2px); border-top-color: var(--gt-summary-row-border-color, var(--_gt-border)); }
+ #sdv_15_0_0 .gt_last_summary_row_top { border-bottom-style: var(--gt-summary-row-border-style, solid); border-bottom-width: var(--gt-summary-row-border-width, 2px); border-bottom-color: var(--gt-summary-row-border-color, var(--_gt-border)); }
+ #sdv_15_0_0 .gt_grand_summary_row { color: var(--_gt-font-color-grand-summary-row); background-color: var(--gt-grand-summary-row-background-color, var(--_gt-background)); text-transform: var(--gt-grand-summary-row-text-transform, inherit); padding-top: var(--gt-grand-summary-row-padding, 8px); padding-bottom: var(--gt-grand-summary-row-padding, 8px); padding-left: var(--gt-grand-summary-row-padding-horizontal, 5px); padding-right: var(--gt-grand-summary-row-padding-horizontal, 5px); }
+ #sdv_15_0_0 .gt_first_grand_summary_row_bottom { border-top-style: var(--gt-grand-summary-row-border-style, double); border-top-width: var(--gt-grand-summary-row-border-width, 6px); border-top-color: var(--gt-grand-summary-row-border-color, var(--_gt-border)); }
+ #sdv_15_0_0 .gt_last_grand_summary_row_top { border-bottom-style: var(--gt-grand-summary-row-border-style, double); border-bottom-width: var(--gt-grand-summary-row-border-width, 6px); border-bottom-color: var(--gt-grand-summary-row-border-color, var(--_gt-border)); }
+ #sdv_15_0_0 .gt_sourcenotes { color: var(--_gt-font-color-source-notes); background-color: var(--gt-source-notes-background-color, var(--_gt-background)); border-bottom-style: var(--gt-source-notes-border-bottom-style, none); border-bottom-width: var(--gt-source-notes-border-bottom-width, 2px); border-bottom-color: var(--gt-source-notes-border-bottom-color, var(--_gt-border)); border-left-style: var(--gt-source-notes-border-lr-style, none); border-left-width: var(--gt-source-notes-border-lr-width, 2px); border-left-color: var(--gt-source-notes-border-lr-color, var(--_gt-border)); border-right-style: var(--gt-source-notes-border-lr-style, none); border-right-width: var(--gt-source-notes-border-lr-width, 2px); border-right-color: var(--gt-source-notes-border-lr-color, var(--_gt-border)); }
+ #sdv_15_0_0 .gt_sourcenote { font-size: var(--gt-source-notes-font-size, 90%); padding-top: var(--gt-source-notes-padding, 4px); padding-bottom: var(--gt-source-notes-padding, 4px); padding-left: var(--gt-source-notes-padding-horizontal, 5px); padding-right: var(--gt-source-notes-padding-horizontal, 5px); text-align: left; }
  #sdv_15_0_0 .gt_left { text-align: left; }
  #sdv_15_0_0 .gt_center { text-align: center; }
  #sdv_15_0_0 .gt_right { text-align: right; font-variant-numeric: tabular-nums; }
@@ -63,12 +109,13 @@
  #sdv_15_0_0 .gt_font_bold { font-weight: bold; }
  #sdv_15_0_0 .gt_font_italic { font-style: italic; }
  #sdv_15_0_0 .gt_super { font-size: 65%; }
- #sdv_15_0_0 .gt_footnotes { color: font-color(#FFFFFF); background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
+ #sdv_15_0_0 .gt_footnotes { color: var(--_gt-font-color-footnotes); background-color: var(--gt-footnotes-background-color, var(--_gt-background)); border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
  #sdv_15_0_0 .gt_footnote { margin: 0px; font-size: 90%; padding-top: 4px; padding-bottom: 4px; padding-left: 5px; padding-right: 5px; }
- #sdv_15_0_0 .gt_sourcenotes { color: #333333; background-color: #FFFFFF; border-bottom-style: none; border-bottom-width: 2px; border-bottom-color: #D3D3D3; border-left-style: none; border-left-width: 2px; border-left-color: #D3D3D3; border-right-style: none; border-right-width: 2px; border-right-color: #D3D3D3; }
- #sdv_15_0_0 .gt_sourcenote { font-size: 90%; padding-top: 5px; padding-bottom: 5px; padding-left: 5px; padding-right: 5px; text-align: left; }
+ #sdv_15_0_0 .gt_sourcenotes { color: var(--_gt-font-color-source-notes); background-color: var(--gt-source-notes-background-color, var(--_gt-background)); border-bottom-style: var(--gt-source-notes-border-bottom-style, none); border-bottom-width: var(--gt-source-notes-border-bottom-width, 2px); border-bottom-color: var(--gt-source-notes-border-bottom-color, var(--_gt-border)); border-left-style: var(--gt-source-notes-border-lr-style, none); border-left-width: var(--gt-source-notes-border-lr-width, 2px); border-left-color: var(--gt-source-notes-border-lr-color, var(--_gt-border)); border-right-style: var(--gt-source-notes-border-lr-style, none); border-right-width: var(--gt-source-notes-border-lr-width, 2px); border-right-color: var(--gt-source-notes-border-lr-color, var(--_gt-border)); }
+ #sdv_15_0_0 .gt_sourcenote { font-size: var(--gt-source-notes-font-size, 90%); padding-top: var(--gt-source-notes-padding, 4px); padding-bottom: var(--gt-source-notes-padding, 4px); padding-left: var(--gt-source-notes-padding-horizontal, 5px); padding-right: var(--gt-source-notes-padding-horizontal, 5px); text-align: left; }
  #sdv_15_0_0 .gt_footnote_marks { font-size: 75%; vertical-align: 0.4em; position: initial; }
  #sdv_15_0_0 .gt_asterisk { font-size: 100%; vertical-align: 0; }
+ #sdv_15_0_0 .gt_table a { color: inherit; font-weight: inherit; text-decoration: underline; text-underline-position: under; text-underline-offset: auto; }
 
 #sdv_15_0_0 td { font-variant-numeric: tabular-nums; }
 #sdv_15_0_0 tbody tr:last-child { border-bottom: 2px solid #FFFFFF; }
@@ -82,159 +129,159 @@
 <thead>
 
   <tr class="gt_heading">
-    <td colspan="7" class="gt_heading gt_title gt_font_normal" id="sdv_15_0_0-title" style="color: #141719;font-family: Barlow Condensed;font-size: 26px;font-weight: 700;text-transform: uppercase;">2026 NCAA men&#x27;s hockey tournament</td>
+    <td colspan="7" class="gt_heading gt_title gt_font_normal" id="sdv_15_0_0-title" style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-family: Barlow Condensed;font-size: 26px;font-weight: 700;text-transform: uppercase;">2026 NCAA men&#x27;s hockey tournament</td>
   </tr>
   <tr class="gt_heading">
-    <td colspan="7" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" id="sdv_15_0_0-subtitle" style="color: #5A6069;font-family: Barlow Condensed;font-size: 14px;font-weight: 500;">Every game, regionals to the national championship</td>
+    <td colspan="7" class="gt_heading gt_subtitle gt_font_normal gt_bottom_border" id="sdv_15_0_0-subtitle" style="color: #5A6069; color: light-dark(#5A6069, color-mix(in srgb, #5A6069 35%, currentcolor));font-family: Barlow Condensed;font-size: 14px;font-weight: 500;">Every game, regionals to the national championship</td>
   </tr>
 <tr class="gt_col_headings">
-  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff;font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-date">Date</th>
-  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff;font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-round">Round</th>
-  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff;font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-winner"></th>
-  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff;font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-winner_name">Winner</th>
-  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff;font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-score">Score</th>
-  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff;font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-loser"></th>
-  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff;font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-loser_name">Loser</th>
+  <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #ffffff; color: light-dark(#ffffff, color-mix(in srgb, #ffffff 35%, currentcolor));font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-date">Date</th>
+  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff; color: light-dark(#ffffff, color-mix(in srgb, #ffffff 35%, currentcolor));font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-round">Round</th>
+  <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #ffffff; color: light-dark(#ffffff, color-mix(in srgb, #ffffff 35%, currentcolor));font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-winner"></th>
+  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff; color: light-dark(#ffffff, color-mix(in srgb, #ffffff 35%, currentcolor));font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-winner_name">Winner</th>
+  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff; color: light-dark(#ffffff, color-mix(in srgb, #ffffff 35%, currentcolor));font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-score">Score</th>
+  <th class="gt_col_heading gt_columns_bottom_border gt_right" rowspan="1" colspan="1" style="color: #ffffff; color: light-dark(#ffffff, color-mix(in srgb, #ffffff 35%, currentcolor));font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-loser"></th>
+  <th class="gt_col_heading gt_columns_bottom_border gt_left" rowspan="1" colspan="1" style="color: #ffffff; color: light-dark(#ffffff, color-mix(in srgb, #ffffff 35%, currentcolor));font-family: Barlow Condensed;font-size: 11px;font-weight: 700;text-transform: uppercase;" scope="col" id="sdv_15_0_0-loser_name">Loser</th>
 </tr>
 </thead>
 <tbody class="gt_table_body">
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-26</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Worcester Regional Semifinal</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/9e/9e3005c55a99e3bfc69da7df2d7a66b4851c9710e33c2f328ed471bf37638474.png" style="height:22px;vertical-align:middle" alt="Michigan State Spartans" data-sdvplot-team="127"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Michigan State</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">2-1</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3f/3ff5b782c09c76a90568f2d8434ca70efbecc7a4f65ab0cb66d5c00b1e384ad2.png" style="height:22px;vertical-align:middle" alt="UConn Huskies" data-sdvplot-team="41"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">UConn</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-26</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Worcester Regional Semifinal</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/9e/9e3005c55a99e3bfc69da7df2d7a66b4851c9710e33c2f328ed471bf37638474.png" style="height:22px;vertical-align:middle" alt="Michigan State Spartans" data-sdvplot-team="127"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Michigan State</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">2-1</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/3f/3ff5b782c09c76a90568f2d8434ca70efbecc7a4f65ab0cb66d5c00b1e384ad2.png" style="height:22px;vertical-align:middle" alt="UConn Huskies" data-sdvplot-team="41"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">UConn</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-26</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Sioux Falls Regional Semifinal</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/05/05602aa11ffd7ebf21bf2830a6216475b512e6bcad6222b7db02a573accd43a0.png" style="height:22px;vertical-align:middle" alt="Quinnipiac Bobcats" data-sdvplot-team="2514"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Quinnipiac</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">5-2</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/46/46a87678b2132dfba03307d09c306e823465bb88aff1689dbe4b2e15349d382c.png" style="height:22px;vertical-align:middle" alt="Providence Friars" data-sdvplot-team="2507"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Providence</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-26</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Sioux Falls Regional Semifinal</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/05/05602aa11ffd7ebf21bf2830a6216475b512e6bcad6222b7db02a573accd43a0.png" style="height:22px;vertical-align:middle" alt="Quinnipiac Bobcats" data-sdvplot-team="2514"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Quinnipiac</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">5-2</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/46/46a87678b2132dfba03307d09c306e823465bb88aff1689dbe4b2e15349d382c.png" style="height:22px;vertical-align:middle" alt="Providence Friars" data-sdvplot-team="2507"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Providence</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-26</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Worcester Regional Semifinal</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/36/36a5c3e0fae73171c91f10ceb170ea820f4f46c4899ee8a66e900a60b597ee98.png" style="height:22px;vertical-align:middle" alt="Wisconsin Badgers" data-sdvplot-team="275"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Wisconsin</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">5-1</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/66/66a6b917e25b486a32a645f3973e86e0b8a9350ddfe6efb41f59b3e5f5f58372.png" style="height:22px;vertical-align:middle" alt="Dartmouth Big Green" data-sdvplot-team="159"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Dartmouth</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-26</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Worcester Regional Semifinal</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/36/36a5c3e0fae73171c91f10ceb170ea820f4f46c4899ee8a66e900a60b597ee98.png" style="height:22px;vertical-align:middle" alt="Wisconsin Badgers" data-sdvplot-team="275"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Wisconsin</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">5-1</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/66/66a6b917e25b486a32a645f3973e86e0b8a9350ddfe6efb41f59b3e5f5f58372.png" style="height:22px;vertical-align:middle" alt="Dartmouth Big Green" data-sdvplot-team="159"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Dartmouth</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-27</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Sioux Falls Regional Semifinal</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/aa/aa01210973a92384cd39a795dabfede0997369872207fb7c86293f9a2679b8de.png" style="height:22px;vertical-align:middle" alt="North Dakota Fighting Hawks" data-sdvplot-team="155"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">North Dakota</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">3-0</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/50/50145f8c623bddbaa1e5890b49a12dc4cdbf078467aa459e23c1be2afc517f3c.png" style="height:22px;vertical-align:middle" alt="Merrimack Warriors" data-sdvplot-team="2771"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Merrimack</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-27</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Sioux Falls Regional Semifinal</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/aa/aa01210973a92384cd39a795dabfede0997369872207fb7c86293f9a2679b8de.png" style="height:22px;vertical-align:middle" alt="North Dakota Fighting Hawks" data-sdvplot-team="155"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">North Dakota</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">3-0</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/50/50145f8c623bddbaa1e5890b49a12dc4cdbf078467aa459e23c1be2afc517f3c.png" style="height:22px;vertical-align:middle" alt="Merrimack Warriors" data-sdvplot-team="2771"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Merrimack</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-27</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Loveland Regional Semifinal</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/ef/ef109dce0c75f0e11715f9f08bc2b3bd8b5b60fce7d15b5bc19a1c8702f4ed2e.png" style="height:22px;vertical-align:middle" alt="Western Michigan Broncos" data-sdvplot-team="2711"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Western Michigan</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">3-1</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/41/410fd63d6498474eba6b7ee9f820000139a74840104c01097a39a8b12798e2ba.png" style="height:22px;vertical-align:middle" alt="Minnesota State Mavericks" data-sdvplot-team="2364"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Minnesota State</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-27</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Loveland Regional Semifinal</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/ef/ef109dce0c75f0e11715f9f08bc2b3bd8b5b60fce7d15b5bc19a1c8702f4ed2e.png" style="height:22px;vertical-align:middle" alt="Western Michigan Broncos" data-sdvplot-team="2711"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Western Michigan</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">3-1</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/41/410fd63d6498474eba6b7ee9f820000139a74840104c01097a39a8b12798e2ba.png" style="height:22px;vertical-align:middle" alt="Minnesota State Mavericks" data-sdvplot-team="2364"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Minnesota State</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-27</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Albany Regional Semifinal</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/91/910dbf467c9b442f1b493280bbc027ba5a1f91e2ce314fae099d637aade7d42b.png" style="height:22px;vertical-align:middle" alt="Michigan Wolverines" data-sdvplot-team="130"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Michigan</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">5-1</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/96/96a95da545d30dd57f377b71fff3b8c77d68204ed13a9be3c74cdfae68e5074f.png" style="height:22px;vertical-align:middle" alt="Bentley Falcons" data-sdvplot-team="2060"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Bentley</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-27</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Albany Regional Semifinal</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/91/910dbf467c9b442f1b493280bbc027ba5a1f91e2ce314fae099d637aade7d42b.png" style="height:22px;vertical-align:middle" alt="Michigan Wolverines" data-sdvplot-team="130"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Michigan</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">5-1</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/96/96a95da545d30dd57f377b71fff3b8c77d68204ed13a9be3c74cdfae68e5074f.png" style="height:22px;vertical-align:middle" alt="Bentley Falcons" data-sdvplot-team="2060"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Bentley</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-27</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Loveland Regional Semifinal</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/bb/bb04345a71b3ff31f55d35b4586dcaf7435a4ac07d1fb53cd58710ea5a070500.png" style="height:22px;vertical-align:middle" alt="Denver Pioneers" data-sdvplot-team="2172"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Denver</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">5-0</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/73/7388cfee9a0bbe5dfa237159b6a56a52869815edfa72a2878b9823709ff02a19.png" style="height:22px;vertical-align:middle" alt="Cornell Big Red" data-sdvplot-team="172"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Cornell</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-27</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Loveland Regional Semifinal</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/bb/bb04345a71b3ff31f55d35b4586dcaf7435a4ac07d1fb53cd58710ea5a070500.png" style="height:22px;vertical-align:middle" alt="Denver Pioneers" data-sdvplot-team="2172"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Denver</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">5-0</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/73/7388cfee9a0bbe5dfa237159b6a56a52869815edfa72a2878b9823709ff02a19.png" style="height:22px;vertical-align:middle" alt="Cornell Big Red" data-sdvplot-team="172"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Cornell</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-28</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Albany Regional Semifinal</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/6a/6ae885cb15b54556922f7123f1125da9da0545788659df81345084238f158133.png" style="height:22px;vertical-align:middle" alt="Minnesota Duluth Bulldogs" data-sdvplot-team="134"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Minnesota Duluth</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">3-1</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/0e/0efa003a56ec95d664b71d799fabe5e927d2ddd23cea90d5bab42df971abd080.png" style="height:22px;vertical-align:middle" alt="Penn State Nittany Lions" data-sdvplot-team="213"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Penn State</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-28</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Albany Regional Semifinal</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/6a/6ae885cb15b54556922f7123f1125da9da0545788659df81345084238f158133.png" style="height:22px;vertical-align:middle" alt="Minnesota Duluth Bulldogs" data-sdvplot-team="134"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Minnesota Duluth</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">3-1</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/0e/0efa003a56ec95d664b71d799fabe5e927d2ddd23cea90d5bab42df971abd080.png" style="height:22px;vertical-align:middle" alt="Penn State Nittany Lions" data-sdvplot-team="213"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Penn State</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-28</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Worcester Regional Final</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/36/36a5c3e0fae73171c91f10ceb170ea820f4f46c4899ee8a66e900a60b597ee98.png" style="height:22px;vertical-align:middle" alt="Wisconsin Badgers" data-sdvplot-team="275"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Wisconsin</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">4-3 (OT)</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/9e/9e3005c55a99e3bfc69da7df2d7a66b4851c9710e33c2f328ed471bf37638474.png" style="height:22px;vertical-align:middle" alt="Michigan State Spartans" data-sdvplot-team="127"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Michigan State</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-28</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Worcester Regional Final</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/36/36a5c3e0fae73171c91f10ceb170ea820f4f46c4899ee8a66e900a60b597ee98.png" style="height:22px;vertical-align:middle" alt="Wisconsin Badgers" data-sdvplot-team="275"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Wisconsin</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">4-3 (OT)</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/9e/9e3005c55a99e3bfc69da7df2d7a66b4851c9710e33c2f328ed471bf37638474.png" style="height:22px;vertical-align:middle" alt="Michigan State Spartans" data-sdvplot-team="127"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Michigan State</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-28</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Sioux Falls Regional Final</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/aa/aa01210973a92384cd39a795dabfede0997369872207fb7c86293f9a2679b8de.png" style="height:22px;vertical-align:middle" alt="North Dakota Fighting Hawks" data-sdvplot-team="155"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">North Dakota</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">5-0</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/05/05602aa11ffd7ebf21bf2830a6216475b512e6bcad6222b7db02a573accd43a0.png" style="height:22px;vertical-align:middle" alt="Quinnipiac Bobcats" data-sdvplot-team="2514"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Quinnipiac</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-28</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Sioux Falls Regional Final</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/aa/aa01210973a92384cd39a795dabfede0997369872207fb7c86293f9a2679b8de.png" style="height:22px;vertical-align:middle" alt="North Dakota Fighting Hawks" data-sdvplot-team="155"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">North Dakota</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">5-0</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/05/05602aa11ffd7ebf21bf2830a6216475b512e6bcad6222b7db02a573accd43a0.png" style="height:22px;vertical-align:middle" alt="Quinnipiac Bobcats" data-sdvplot-team="2514"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Quinnipiac</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-29</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Loveland Regional Final</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/bb/bb04345a71b3ff31f55d35b4586dcaf7435a4ac07d1fb53cd58710ea5a070500.png" style="height:22px;vertical-align:middle" alt="Denver Pioneers" data-sdvplot-team="2172"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Denver</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">6-2</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/ef/ef109dce0c75f0e11715f9f08bc2b3bd8b5b60fce7d15b5bc19a1c8702f4ed2e.png" style="height:22px;vertical-align:middle" alt="Western Michigan Broncos" data-sdvplot-team="2711"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Western Michigan</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-29</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Loveland Regional Final</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/bb/bb04345a71b3ff31f55d35b4586dcaf7435a4ac07d1fb53cd58710ea5a070500.png" style="height:22px;vertical-align:middle" alt="Denver Pioneers" data-sdvplot-team="2172"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Denver</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">6-2</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/ef/ef109dce0c75f0e11715f9f08bc2b3bd8b5b60fce7d15b5bc19a1c8702f4ed2e.png" style="height:22px;vertical-align:middle" alt="Western Michigan Broncos" data-sdvplot-team="2711"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Western Michigan</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-03-29</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Albany Regional Final</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/91/910dbf467c9b442f1b493280bbc027ba5a1f91e2ce314fae099d637aade7d42b.png" style="height:22px;vertical-align:middle" alt="Michigan Wolverines" data-sdvplot-team="130"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Michigan</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">4-3</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/6a/6ae885cb15b54556922f7123f1125da9da0545788659df81345084238f158133.png" style="height:22px;vertical-align:middle" alt="Minnesota Duluth Bulldogs" data-sdvplot-team="134"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Minnesota Duluth</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-03-29</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Albany Regional Final</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/91/910dbf467c9b442f1b493280bbc027ba5a1f91e2ce314fae099d637aade7d42b.png" style="height:22px;vertical-align:middle" alt="Michigan Wolverines" data-sdvplot-team="130"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Michigan</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">4-3</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/6a/6ae885cb15b54556922f7123f1125da9da0545788659df81345084238f158133.png" style="height:22px;vertical-align:middle" alt="Minnesota Duluth Bulldogs" data-sdvplot-team="134"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Minnesota Duluth</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-04-09</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Frozen Four</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/36/36a5c3e0fae73171c91f10ceb170ea820f4f46c4899ee8a66e900a60b597ee98.png" style="height:22px;vertical-align:middle" alt="Wisconsin Badgers" data-sdvplot-team="275"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Wisconsin</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">2-1</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/aa/aa01210973a92384cd39a795dabfede0997369872207fb7c86293f9a2679b8de.png" style="height:22px;vertical-align:middle" alt="North Dakota Fighting Hawks" data-sdvplot-team="155"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">North Dakota</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-04-09</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Frozen Four</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/36/36a5c3e0fae73171c91f10ceb170ea820f4f46c4899ee8a66e900a60b597ee98.png" style="height:22px;vertical-align:middle" alt="Wisconsin Badgers" data-sdvplot-team="275"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Wisconsin</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">2-1</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/aa/aa01210973a92384cd39a795dabfede0997369872207fb7c86293f9a2679b8de.png" style="height:22px;vertical-align:middle" alt="North Dakota Fighting Hawks" data-sdvplot-team="155"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">North Dakota</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-04-10</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Frozen Four</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/bb/bb04345a71b3ff31f55d35b4586dcaf7435a4ac07d1fb53cd58710ea5a070500.png" style="height:22px;vertical-align:middle" alt="Denver Pioneers" data-sdvplot-team="2172"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Denver</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">4-3 (OT)</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/91/910dbf467c9b442f1b493280bbc027ba5a1f91e2ce314fae099d637aade7d42b.png" style="height:22px;vertical-align:middle" alt="Michigan Wolverines" data-sdvplot-team="130"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Michigan</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-04-10</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">Frozen Four</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/bb/bb04345a71b3ff31f55d35b4586dcaf7435a4ac07d1fb53cd58710ea5a070500.png" style="height:22px;vertical-align:middle" alt="Denver Pioneers" data-sdvplot-team="2172"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Denver</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">4-3 (OT)</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/91/910dbf467c9b442f1b493280bbc027ba5a1f91e2ce314fae099d637aade7d42b.png" style="height:22px;vertical-align:middle" alt="Michigan Wolverines" data-sdvplot-team="130"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Michigan</td>
   </tr>
   <tr>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_left">2026-04-11</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">National Championship</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/bb/bb04345a71b3ff31f55d35b4586dcaf7435a4ac07d1fb53cd58710ea5a070500.png" style="height:22px;vertical-align:middle" alt="Denver Pioneers" data-sdvplot-team="2172"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Denver</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">2-1</td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_left"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/36/36a5c3e0fae73171c91f10ceb170ea820f4f46c4899ee8a66e900a60b597ee98.png" style="height:22px;vertical-align:middle" alt="Wisconsin Badgers" data-sdvplot-team="275"></td>
-    <td style="color: #141719;font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Wisconsin</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-date" class="gt_row gt_right">2026-04-11</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-round" class="gt_row gt_left">National Championship</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/bb/bb04345a71b3ff31f55d35b4586dcaf7435a4ac07d1fb53cd58710ea5a070500.png" style="height:22px;vertical-align:middle" alt="Denver Pioneers" data-sdvplot-team="2172"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-winner_name" class="gt_row gt_left">Denver</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-score" class="gt_row gt_left">2-1</td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser" class="gt_row gt_right"><img src="https://sdv.nyc3.cdn.digitaloceanspaces.com/assets/public/sha256/36/36a5c3e0fae73171c91f10ceb170ea820f4f46c4899ee8a66e900a60b597ee98.png" style="height:22px;vertical-align:middle" alt="Wisconsin Badgers" data-sdvplot-team="275"></td>
+    <td style="color: #141719; color: light-dark(#141719, color-mix(in srgb, #141719 35%, currentcolor));font-size: 12px;font-weight: 500;" headers="sdv_15_0_0-loser_name" class="gt_row gt_left">Wisconsin</td>
   </tr>
 </tbody>
-<tfoot><tr class="gt_sourcenotes"><td class="gt_sourcenote" colspan="7" style="color: #5A6069;font-size: 10px;"><span class="gt_from_md">Data: ESPN via sportsdataverse-py</span></td></tr></tfoot>
+<tfoot><tr class="gt_sourcenotes"><td class="gt_sourcenote" colspan="7" style="color: #5A6069; color: light-dark(#5A6069, color-mix(in srgb, #5A6069 35%, currentcolor));font-size: 10px;"><span class="gt_from_md">Data: ESPN via sportsdataverse-py</span></td></tr></tfoot>
 </table>
 
 </div>

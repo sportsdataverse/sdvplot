@@ -288,7 +288,9 @@ from plotnine import aes, ggplot, labs, scale_x_continuous, scale_y_reverse, the
 from sdvplot.plotnine import geom_mean_lines, geom_sdv_logos
 
 sec = sdv.espn_college_baseball_standings(season=SEASON, group=27).with_columns(
-    rs_g=pl.col("points_for") / pl.col("games_played"), ra_g=pl.col("points_against") / pl.col("games_played")
+    pl.col("team_id").cast(pl.String),
+    rs_g=pl.col("points_for") / pl.col("games_played"),
+    ra_g=pl.col("points_against") / pl.col("games_played"),
 )
 (
     ggplot(sec.to_pandas(), aes("rs_g", "ra_g", team="team_id", x0="rs_g", y0="ra_g"))
@@ -354,11 +356,12 @@ sdvplot.axis_logos(bars, "y", league="ncaa_baseball", height=0.055)
 The same school has a different ESPN id in each sport (Texas is 126 in college baseball and 538 in softball), so
 `ncaa_baseball` and `ncaa_softball` are separate leagues in sdvplot. To compare a school across sports, join the two
 standings on ESPN's abbreviation, which both sports share; 32 is the SEC's group in college softball. Vanderbilt has no
-softball team, so 15 schools match. The abbreviation also resolves in each sdvplot league, to that sport's id: ESPN's
+softball team, so 15 schools match. Cast the numeric standings ids to strings to compare them with the keys from
+`resolve` and to use them in the seaborn palette below. ESPN's
 baseball teams list calls Missouri `MIZZ` while its standings and scoreboards say `MIZ`, and the index carries both.
 
 ```python
-sec_sb = sdv.espn_college_softball_standings(season=SEASON, group=32)
+sec_sb = sdv.espn_college_softball_standings(season=SEASON, group=32).with_columns(pl.col("team_id").cast(pl.String))
 assert sec.schema["team_abbreviation"] == sec_sb.schema["team_abbreviation"]
 both = sec.select("team_abbreviation", "team_id", baseball="win_percent").join(
     sec_sb.select("team_abbreviation", softball_id="team_id", softball="win_percent"),
@@ -369,7 +372,8 @@ both = both.with_columns(
     baseball_key=sdvplot.resolve(both["team_abbreviation"], "ncaa_baseball", season=SEASON),
     softball_key=sdvplot.resolve(both["team_abbreviation"], "ncaa_softball", season=SEASON),
 )
-assert (both["baseball_key"] == both["team_id"]).all() and (both["softball_key"] == both["softball_id"]).all()
+assert both.height == 15
+assert both["baseball_key"].equals(both["team_id"]) and both["softball_key"].equals(both["softball_id"])
 both.filter(pl.col("team_abbreviation").is_in(["TEX", "OU", "MIZ"])).select(
     "team_abbreviation", "team_id", "baseball_key", "softball_id", "softball_key"
 )
