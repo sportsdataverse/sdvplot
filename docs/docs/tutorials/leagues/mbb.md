@@ -106,11 +106,11 @@ d1.select("d1_rank", "team_id", "short_name", "conference", "adj_o", "adj_d", "a
 
 | d1_rank | team_id | short_name | conference                | adj_o      | adj_d     | adj_em    | adj_tempo |
 |---------|---------|------------|---------------------------|------------|-----------|-----------|-----------|
-| 1       | 130     | Michigan   | Big Ten Conference        | 132.865514 | 85.512749 | 47.352765 | 71.749339 |
-| 2       | 150     | Duke       | Atlantic Coast Conference | 131.941151 | 86.52781  | 45.413341 | 66.292925 |
-| 3       | 12      | Arizona    | Big 12 Conference         | 130.221557 | 86.81705  | 43.404507 | 70.777362 |
-| 4       | 356     | Illinois   | Big Ten Conference        | 134.467074 | 93.68716  | 40.779914 | 66.999637 |
-| 5       | 57      | Florida    | Southeastern Conference   | 129.531633 | 89.168277 | 40.363356 | 70.644167 |
+| 1       | 130     | Michigan   | Big Ten Conference        | 132.865514 | 85.512749 | 47.352765 | 71.549947 |
+| 2       | 150     | Duke       | Atlantic Coast Conference | 131.941151 | 86.52781  | 45.413341 | 66.321028 |
+| 3       | 12      | Arizona    | Big 12 Conference         | 130.221557 | 86.81705  | 43.404507 | 70.497809 |
+| 4       | 356     | Illinois   | Big Ten Conference        | 134.467074 | 93.68716  | 40.779914 | 66.131835 |
+| 5       | 57      | Florida    | Southeastern Conference   | 129.531633 | 89.168277 | 40.363356 | 70.721959 |
 
 </div>
 
