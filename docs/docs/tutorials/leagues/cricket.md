@@ -14,7 +14,6 @@ tier list and an interactive run-rate chart. The data is ESPN's cricket feed (ES
 id: `8048` is the IPL and `8604` the men's T20 World Cup.
 
 ```python
-import datetime as dt
 import re
 import warnings
 
@@ -27,34 +26,36 @@ import sdvplot
 IPL, SEASON = "8048", 2026  # the 2026 IPL ran from 28 March to the final on 31 May
 ```
 
-Load the IPL season: the final league table, and every match from ESPN's scoreboard, one day at a time. Each match
+Pin the season on each scoreboard request. A date alone can return no matches once ESPN switches to the next
+edition. The 2026 standings also need the regular-season type (1), even after the final.
+
+Load the IPL season: the final league table and all 74 matches in one scoreboard response. Each match
 gives both teams' ids, scores and the colors ESPN uses for them, and a result line ("RCB won by 6 wkts (26b rem)").
 The winner comes from that line, because a tie settled by a Super Over marks neither side as the winner; a washout
 reads "No result" and is worth a point each. The points rebuilt that way match the official table.
 
 ```python
-table = cricket.espn_cricket_standings(IPL, season=SEASON).sort("rank")
+table = cricket.espn_cricket_standings(IPL, season=SEASON, params={"seasontype": 1}).sort("rank")
+raw = cricket.espn_cricket_scoreboard(IPL, dates=SEASON, params={"season": SEASON}, return_parsed=False)
 rows = []
-for day in pl.date_range(dt.date(2026, 3, 28), dt.date(2026, 5, 31), eager=True):
-    raw = cricket.espn_cricket_scoreboard(IPL, dates=day.strftime("%Y%m%d"), return_parsed=False)
-    for event in raw.get("events", []):
-        comp = event["competitions"][0]
-        result = comp["status"]["summary"]
-        won = re.search(r"(\w+) won", result)  # "RCB won by 5 wkts", "Match tied (KKR won the Super Over)"
-        for side in comp["competitors"]:
-            rows.append(
-                {
-                    "event_id": event["id"],
-                    "date": day,
-                    "stage": comp["description"],
-                    "result": result,
-                    "team_id": side["id"],
-                    "team": side["team"]["abbreviation"],
-                    "color": side["team"]["color"],
-                    "score": side["score"],
-                    "winner": won.group(1) if won else None,
-                }
-            )
+for event in raw["events"]:
+    comp = event["competitions"][0]
+    result = comp["status"]["summary"]
+    won = re.search(r"(\w+) won", result)  # "RCB won by 5 wkts", "Match tied (KKR won the Super Over)"
+    for side in comp["competitors"]:
+        rows.append(
+            {
+                "event_id": event["id"],
+                "date": event["date"],
+                "stage": comp["description"],
+                "result": result,
+                "team_id": side["id"],
+                "team": side["team"]["abbreviation"],
+                "color": side["team"]["color"],
+                "score": side["score"],
+                "winner": won.group(1) if won else None,
+            }
+        )
 matches = pl.DataFrame(rows).with_columns(
     pts=pl.when(pl.col("winner").is_null()).then(1).when(pl.col("winner") == pl.col("team")).then(2).otherwise(0)
 )
@@ -65,6 +66,8 @@ check = (
     .agg(pl.col("pts").sum())
     .join(table.select("team_id", "match_points"), on="team_id")
 )
+assert matches["event_id"].n_unique() == 74  # 70 league matches and four playoffs
+assert check.height == table.height == 10
 assert (check["pts"] == check["match_points"]).all()
 table.height, matches["event_id"].n_unique()
 ```
@@ -389,7 +392,7 @@ the top score for Gujarat.
 ## 8. The T20 World Cup as a tier list
 
 The 2026 men's T20 World Cup (ESPN league `8604`): twenty teams, four groups, two Super Eights groups, then semi-finals
-and a final. The standings give the groups; the knockout results come from three days of scoreboards. `team_tiers`
+and a final. The standings give the groups; the March scoreboard gives the knockout results. `team_tiers`
 puts each team in the row for how far it went. Italy, at its first World Cup, has no entry in the index yet: it
 warns once (caught and printed here) and its slot stays empty, rather than taking a guessed logo.
 
@@ -397,13 +400,15 @@ warns once (caught and printed here) and its slot stays empty, rather than takin
 from sdvplot.matplotlib import team_tiers
 
 T20WC = "8604"
-wc = cricket.espn_cricket_standings(T20WC)
+wc = cricket.espn_cricket_standings(T20WC, season=SEASON, params={"seasontype": 1})
+march = cricket.espn_cricket_scoreboard(T20WC, dates="202603", params={"season": SEASON}, return_parsed=False)
 won, lost = {}, {}
-for day in ("20260304", "20260305", "20260308"):  # the semi-finals and the final
-    for event in cricket.espn_cricket_scoreboard(T20WC, dates=day, return_parsed=False)["events"]:
-        comp = event["competitions"][0]
+for event in sorted(march["events"], key=lambda e: e["date"]):
+    comp = event["competitions"][0]
+    if comp["description"].endswith("Final"):  # two semi-finals and the final
         for side in comp["competitors"]:
             (won if side["winner"] == "true" else lost)[side["id"]] = comp["description"]
+assert len(lost) == 3 and "Final" in won.values()
 super8 = set(wc.filter(pl.col("group").str.starts_with("Super"))["team_id"])
 tiers = (
     wc.filter(pl.col("group").str.starts_with("Group"))
@@ -427,6 +432,7 @@ tiers = (
     )
     .sort("tier_no", maintain_order=True)
 )
+assert tiers.height == 20 and len(super8) == 8
 with warnings.catch_warnings(record=True) as caught:
     warnings.simplefilter("always")
     fig = team_tiers(

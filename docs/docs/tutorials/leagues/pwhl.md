@@ -41,11 +41,11 @@ sdvplot.resolve(teams["team_id"], "pwhl").to_list()
 <div class="sdv-output">
 
 ```text
-12 value(s) did not resolve to a pwhl team: 'BOS' (unknown), 'MIN' (unknown), 'MTL' (unknown), 'NY' (unknown), 'OTT' (unknown), 'DET' (unknown), 'HAM' (unknown), 'VGS' (unknown), 'SJ' (unknown), 'SEA' (unknown), 'TOR' (unknown), 'VAN' (unknown). Use sdvplot.suggest() for candidates, or strict=True to raise.
+12 value(s) did not resolve to a pwhl team: 'BOS' (unknown), 'DET' (unknown), 'HAM' (unknown), 'MIN' (unknown), 'MTL' (unknown), 'NY' (unknown), 'OTT' (unknown), 'SJ' (unknown), 'SEA' (unknown), 'TOR' (unknown), 'VAN' (unknown), 'VGS' (unknown). Use sdvplot.suggest() for candidates, or strict=True to raise.
 ```
 
 ```text
-['1', '2', '3', '4', '5', '10', '11', '12', '13', '8', '6', '9']
+['1', '10', '11', '2', '3', '4', '5', '13', '8', '6', '9', '12']
 ```
 
 </div>
@@ -153,7 +153,8 @@ Each team's line runs from goals allowed (open circle) to goals scored (filled);
 positive goal difference. `axis_logos` puts the logos on the y axis; the axis labels are team ids, which resolve.
 
 ```python
-d = standings.sort("gf")
+# Keep ids categorical so the axis follows goals scored and skips unused numbers.
+d = standings.sort("gf").with_columns(pl.col("team_id").cast(pl.String))
 fig, ax = plt.subplots(figsize=(8, 5))
 ax.hlines(d["team_id"], d["ga"], d["gf"], color="#bbbbbb", lw=3, zorder=1)
 ax.scatter(d["ga"], d["team_id"], s=70, facecolor="white", edgecolor="#444444", zorder=2, label="Goals against")
@@ -223,9 +224,7 @@ from plotnine import aes, element_blank, element_text, geom_tile, ggplot, labs, 
 
 pbp = pwhl.load_pwhl_pbp(seasons=[SEASON])
 dates = pbp.group_by("game_id", maintain_order=True).agg(pl.col("game_date").first())
-schedule = schedule.with_columns(
-    pl.col("game_id").cast(pl.Int64)
-)  # a string in the schedule, Int64 in the play-by-play
+schedule = schedule.with_columns(pl.col("game_id").cast(pl.Int64))
 assert schedule.schema["game_id"] == dates.schema["game_id"]
 regular = schedule.filter(pl.col("game_type") == "regular")
 sides = [
@@ -369,7 +368,9 @@ playoffs = schedule.filter(pl.col("game_type") == "playoffs").drop(
 )  # "Wed, May 20": no year, so use the ISO date
 last = playoffs.join(dates, on="game_id").sort("game_date").row(-1, named=True)
 game = pbp.filter((pl.col("game_id") == last["game_id"]) & pl.col("event").is_in(["shot", "goal"]))
-home_id, away_id = last["home_team_id"], last["away_team_id"]
+# The schedule uses numeric team ids and the play-by-play stores them as strings.
+home_id, away_id = str(last["home_team_id"]), str(last["away_team_id"])
+assert set(game["team_id"]) == {home_id, away_id}
 score = f"{last['away_team']} {last['away_score']}, {last['home_team']} {last['home_score']}"
 
 fig, ax = plt.subplots(figsize=(10, 5))
@@ -377,6 +378,7 @@ sdvplot.surface("pwhl", ax=ax)
 for tid, color in ((home_id, "#1f3b73"), (away_id, "#8c1d40")):
     side = game.filter(pl.col("team_id") == tid)
     shots, goals = side.filter(pl.col("event") == "shot"), side.filter(pl.col("event") == "goal")
+    assert goals.height == int(last["home_score" if tid == home_id else "away_score"])
     ax.scatter(shots["x_coord"], shots["y_coord"], s=28, color=color, alpha=0.45, zorder=20)
     ax.scatter(goals["x_coord"], goals["y_coord"], s=160, marker="*", color=color, edgecolor="white", zorder=21)
 sdvplot.add_logos(ax, [-50, 50], [0, 0], [home_id, away_id], league="pwhl", height=0.22, alpha=0.35, zorder=19)
