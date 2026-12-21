@@ -107,13 +107,13 @@ fbs.sort("school").head()
 
 **Season to date:** the 2026 season through week 15.
 
-| team_id | school    | conference    | w | l  | record |
-|---------|-----------|---------------|---|----|--------|
-| 2005    | Air Force | Mountain West | 9 | 3  | 9-3    |
-| 2006    | Akron     | Mid-American  | 2 | 10 | 2-10   |
-| 333     | Alabama   | SEC           | 9 | 3  | 9-3    |
-| 2026    | App State | Sun Belt      | 7 | 5  | 7-5    |
-| 12      | Arizona   | Big 12        | 9 | 3  | 9-3    |
+| team_id | school    | conference    | w  | l  | record |
+|---------|-----------|---------------|----|----|--------|
+| 2005    | Air Force | Mountain West | 9  | 3  | 9-3    |
+| 2006    | Akron     | Mid-American  | 2  | 10 | 2-10   |
+| 333     | Alabama   | SEC           | 10 | 3  | 10-3   |
+| 2026    | App State | Sun Belt      | 7  | 5  | 7-5    |
+| 12      | Arizona   | Big 12        | 9  | 3  | 9-3    |
 
 </div>
 
@@ -173,11 +173,11 @@ top25.head()
 
 | rank | team_id | school      | conference       | record | off      | dfn       | net      |
 |------|---------|-------------|------------------|--------|----------|-----------|----------|
-| 1    | 87      | Notre Dame  | FBS Independents | 11-1   | 0.260558 | -0.19794  | 0.458497 |
-| 2    | 154     | Wake Forest | ACC              | 12-1   | 0.268494 | -0.120492 | 0.388986 |
-| 3    | 61      | Georgia     | SEC              | 12-1   | 0.21693  | -0.135241 | 0.352171 |
-| 4    | 2390    | Miami       | ACC              | 11-2   | 0.320711 | -0.013857 | 0.334568 |
-| 5    | 254     | Utah        | Big 12           | 13-0   | 0.226821 | -0.094069 | 0.32089  |
+| 1    | 87      | Notre Dame  | FBS Independents | 11-1   | 0.26094  | -0.194087 | 0.455027 |
+| 2    | 154     | Wake Forest | ACC              | 12-1   | 0.27005  | -0.11415  | 0.3842   |
+| 3    | 61      | Georgia     | SEC              | 12-1   | 0.213879 | -0.136329 | 0.350208 |
+| 4    | 254     | Utah        | Big 12           | 13-0   | 0.226242 | -0.09353  | 0.319773 |
+| 5    | 2390    | Miami       | ACC              | 12-2   | 0.295168 | -0.019709 | 0.314877 |
 
 </div>
 
