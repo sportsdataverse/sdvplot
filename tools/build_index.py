@@ -1055,19 +1055,22 @@ def build_aliases(raw: Path, teams: pl.DataFrame, conf: pl.DataFrame) -> pl.Data
 
 
 def former_aliases(former: pl.DataFrame, a: pl.DataFrame) -> pl.DataFrame:
-    """The names and abbreviations ESPN gave a team before it changed them (data-raw/curated/former_aliases.csv), for
-    data written with the old one: college baseball's HPAC (now HPU), "PWHL Detroit" (now the Detroit Clutch). ESPN's
-    lists hold today's only. A value any team of the league has now, in the same id system, is left to that team."""
+    """The names and abbreviations a source gave a team before it changed them (data-raw/curated/former_aliases.csv),
+    for data written with the old one: ESPN's college baseball HPAC (now HPU), the archive's "PWHL Detroit" (now the
+    Detroit Clutch). The sources hold today's only. A value another team of the league has now, in any id system, is
+    left to that team ("auto" would try a former abbreviation before the other team's name)."""
     key = _norm(pl.col("value")).alias("_key")
-    taken = a.select("league", "id_system", key).unique()
-    return (
-        former.with_columns(key)
-        .join(taken, on=["league", "id_system", "_key"], how="anti")
-        .select(
-            "league", "id_system", "value", "team_id", pl.lit(None).alias("valid_from"), pl.lit(None).alias("valid_to")
-        )
-        .cast(ALIAS_SCHEMA)
+    now = a.select("league", "id_system", key, "team_id").unique()
+    gone = former.join(now, on=["league", "team_id"], how="anti")
+    assert gone.is_empty(), f"former_aliases.csv names teams the index lacks: {gone}"
+    f = former.with_columns(key)
+    other = f.join(now.rename({"team_id": "_other"}).drop("id_system"), on=["league", "_key"]).filter(
+        pl.col("_other") != pl.col("team_id")
     )
+    f = f.join(other, on=["league", "_key", "team_id"], how="anti")
+    f = f.join(now, on=["league", "id_system", "_key"], how="anti")  # the team's own value today
+    no = pl.lit(None, pl.Int32)
+    return f.select("league", "id_system", "value", "team_id", no.alias("valid_from"), no.alias("valid_to"))
 
 
 def provider_aliases(p: pl.DataFrame) -> pl.DataFrame:

@@ -114,7 +114,7 @@ Generated files are never hand-edited. Change the source, regenerate, and commit
 | Generated file | Regenerate with | Drift check |
 | --- | --- | --- |
 | `src/sdvplot/data/*` (the bundled index) | `uv run python tools/fetch_sources.py`, then `uv run python tools/build_index.py` | `uv run python tools/build_index.py --check` |
-| `data-raw/espn_colors.csv`, `data-raw/logo_colors.csv` (the ESPN per-team and logo-derived colors) | `uv run python tools/fetch_sources.py --colors-only` (network), then rebuild the index | `uv run python tools/build_index.py --check` |
+| `data-raw/espn_colors.csv`, `data-raw/logo_colors.csv` (the ESPN per-team and logo-derived colors) | `uv run python tools/fetch_sources.py --colors-only` (network; an image already measured keeps its colors, so delete `logo_colors.csv` first after changing `logo_colors()`), then rebuild the index | `uv run python tools/build_index.py --check` |
 | `docs/docs/reference/**` (API reference), `docs/src/data/reference_sidebar.json`, `docs/src/data/home.json` | `uv run python tools/gen_docs.py` | `uv run python tools/gen_docs.py --check` |
 | `docs/docs/{tutorials,cookbooks,recipes,leaderboards}/**` (pages, figures, `_category_.json`), `docs/docs/gallery.md`, `docs/static/outputs/**`, `docs/static/img/gallery/**`, `docs/src/data/gallery/*.json`, `docs/static/notebooks/**` | `uv run python tools/render_notebooks.py` (`--only leagues/nfl` for one notebook; `--gallery-only` rebuilds `gallery.md` after a merge) | `tests/test_notebooks.py` (refreshed weekly by `live-tests-cron`) |
 | `docs/static/img/home/*.png`, `docs/src/data/home_figures.json` | `uv run python tools/home_figures.py` (network) | `tests/test_home_figures.py` (refreshed weekly by `live-tests-cron`) |

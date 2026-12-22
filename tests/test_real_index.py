@@ -746,7 +746,7 @@ def test_a_team_espn_stopped_listing_keeps_its_identity():  # data-raw/curated/d
     assert sdvplot.palette("wnba")["CON"] == "#f05023"
 
 
-def test_names_and_codes_espn_replaced_still_resolve():  # data-raw/curated/former_aliases.csv
+def test_replaced_names_and_codes_still_resolve():  # data-raw/curated/former_aliases.csv
     for league, old, new, team in [
         ("ncaa_baseball", "EMPO", "EMP", "830"),
         ("cfb", "EORE", "EOU", "2202"),

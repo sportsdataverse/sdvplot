@@ -634,15 +634,22 @@ def test_a_departed_team_keeps_its_list_row_until_espn_lists_it_again(tmp_path):
 
 def test_a_former_alias_never_takes_a_value_a_team_has_now():
     a = pl.DataFrame(
-        [("cfb", "espn_abbr", "EOU", "2202"), ("cfb", "espn_abbr", "wt", "9")],
+        [("cfb", "espn_abbr", "EOU", "2202"), ("cfb", "name", "wt", "9"), ("cfb", "name", "West Texas A&M", "2704")],
         schema=["league", "id_system", "value", "team_id"], orient="row",
     )  # fmt: skip
     former = pl.DataFrame(
-        [("cfb", "espn_abbr", "EORE", "2202"), ("cfb", "espn_abbr", "WT", "2704"), ("cfb", "name", "WT", "2704")],
+        [
+            ("cfb", "espn_abbr", "EORE", "2202"),
+            ("cfb", "espn_abbr", "eou", "2202"),  # the team's own today
+            ("cfb", "espn_abbr", "WT", "2704"),  # another team's name: "auto" would give 2704 first
+            ("cfb", "name", "West Texas", "2704"),
+        ],
         schema=a.schema, orient="row",
     )  # fmt: skip
     got = bi.former_aliases(former, a).select("id_system", "value", "team_id").rows()
-    assert got == [("espn_abbr", "EORE", "2202"), ("name", "WT", "2704")]
+    assert sorted(got) == [("espn_abbr", "EORE", "2202"), ("name", "West Texas", "2704")]
+    with pytest.raises(AssertionError, match="names teams the index lacks"):
+        bi.former_aliases(former, a.filter(pl.col("team_id") != "2202"))
 
 
 # Colors beyond the teams list: ESPN's per-team endpoint, then logo-derived (data-raw/espn_colors.csv, logo_colors.csv)

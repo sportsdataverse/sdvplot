@@ -62,8 +62,11 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   and 2.0.0 on 3.10 (the last polars 2 release with 3.10 wheels), so every CI job now runs on polars 2 and the
   separate polars 2 job is gone. The `examples` group's floor moves to `sportsdataverse>=0.2.0b1`, the first
   sportsdataverse release on polars 2 (every 0.1.x release pins `polars<2`).
-- Team data as of 2026-12-22. ESPN renamed eight teams (the PWHL's Detroit Clutch, Hamilton Havoc, Vegas Vanguards and
-  San Jose Sea Lions among them) and gave 18 colleges a new abbreviation; the old names and codes still resolve. College
+- Team data as of 2026-12-22. Eight teams have new names (the PWHL's Detroit Clutch, Hamilton Havoc, Vegas Vanguards and
+  San Jose Sea Lions among them) and ESPN gave 18 colleges a new abbreviation; the old names and codes still resolve.
+  Colors changed for 19 teams whose archived logo was replaced or whose colors ESPN now publishes or changed: those four
+  PWHL teams, nine GOJHL teams, the CCHL's Pembroke Royals, the Scranton/Wilkes-Barre RailRiders, F1's HRT, São Bernardo,
+  Tenerife and Uzbekistan U23. College
   baseball's HPU, LUC and VAL are now two teams' codes, so they resolve to neither. Fifteen soccer names, such as
   "Tunisia" and "Tenerife", now belong to two ESPN teams and resolve to neither: use the ESPN id.
 - The Connecticut Sun keep their identity, codes and colors although ESPN's WNBA list no longer has them. Its Houston
