@@ -54,6 +54,7 @@ teams = pl.concat(
         for a, b in [("home", "away"), ("away", "home")]
     ]
 ).rename({"id": "team_id", "display_name": "name"})
+teams = teams.with_columns(pl.col("team_id").cast(pl.String))  # ids are labels: as numbers, a bar chart spaces them out
 records = teams.group_by("league", "season", "team_id", maintain_order=True).agg(
     name=pl.col("name").last(),
     W=(pl.col("score") > pl.col("allowed")).sum(),

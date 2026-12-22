@@ -352,10 +352,10 @@ with plt.rc_context():
 ## 9. Check where a color comes from, and supply your own
 
 `color_source` says where a team's colors come from. Most are published, by nflverse or ESPN. A team no source
-publishes colors for gets the two dominant colors of its current logo (`"logo"`), which approximate the team's
-own, and two men's college hockey teams with no archived logo get placeholders (`"fallback"`) that only keep teams
-apart. Check it before you call a color a team's own; for a published chart, put any color you know better in your
-own dict.
+publishes colors for gets the two dominant colors of its current logo (`"logo"`), which approximate the team's own,
+and two men's college hockey teams with no archived logo get placeholders (`"fallback"`) that only keep teams apart.
+The chart shows the leagues where only some teams' colors are published. Check `color_source` before you call a color
+a team's own; for a published chart, put any color you know better in your own dict.
 
 ```python
 share = (
@@ -364,13 +364,16 @@ share = (
     .agg(teams=pl.len(), derived=pl.col("color_source").is_in(["logo", "fallback"]).mean())
     .sort("derived", "league")
 )
-fig, ax = plt.subplots(figsize=(9, 6.5))
-ax.barh(share["league"], share["derived"], color=["#c84630" if f == 1 else "#4a6fa5" for f in share["derived"]])
+print(share.filter(pl.col("derived") == 0).height, "leagues have a published color for every team")
+print(share.filter(pl.col("derived") == 1).height, "leagues have none")
+
+mixed = share.filter(pl.col("derived").is_between(0, 1, closed="none"))
+fig, ax = plt.subplots(figsize=(9, 5))
+ax.barh(mixed["league"], mixed["derived"], color="#4a6fa5")
 ax.xaxis.set_major_formatter(lambda v, _: f"{v:.0%}")
 ax.set_xlabel("Share of the league's teams without published colors (read from the logo, or a placeholder)")
-ax.tick_params(axis="y", labelsize=8)
 ax.spines[["top", "right"]].set_visible(False)
-ax.set_title("Where sdvplot's colors are not published ones", loc="left", fontweight="bold")
+ax.set_title("Leagues where only some teams' colors are published", loc="left", fontweight="bold")
 fig.text(0.99, 0.01, f"sdvplot {sdvplot.__version__} team index", ha="right", fontsize=8, color="grey")
 plt.show()
 
@@ -381,7 +384,12 @@ print(sdvplot.palette("soccer", teams=["382"]) | {"382": "#6CABDD"})  # your own
 
 <div class="sdv-output">
 
-![png](colors-and-themes_files/colors-and-themes_19_0.png)
+```text
+7 leagues have a published color for every team
+61 leagues have none
+```
+
+![png](colors-and-themes_files/colors-and-themes_19_1.png)
 
 ```text
 ('Manchester City', '#99c5ea', 'espn')

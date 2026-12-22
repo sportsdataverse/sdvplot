@@ -43,6 +43,7 @@ cws = (
     .with_columns(
         pl.col("home_score").cast(pl.Int64),
         pl.col("away_score").cast(pl.Int64),
+        pl.col("home_id", "away_id").cast(pl.String),  # ids are labels: as numbers, a bar chart spaces them out
         local=pl.col("date")
         .str.strptime(pl.Datetime, "%Y-%m-%dT%H:%MZ")
         .dt.replace_time_zone("UTC")
