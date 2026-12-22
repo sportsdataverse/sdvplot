@@ -156,6 +156,18 @@ sdvplot.resolve("25", "cfb", id_system="fox")  # '194' (Fox id 25: Ohio State)
 sdvplot.resolve("ncaaf.t.1", "cfb")  # Yahoo's dotted ids resolve under "auto"
 ```
 
+## ESPN ids of college opponents
+
+The college leagues hold Division I programs, and their schedules also hold games against other schools. Under `"auto"`
+an ESPN id that is not in the index is tried as an NCAA id next, and some of those opponents' ESPN ids are a Division I
+school's NCAA id. So for a column of ESPN ids from college schedules, box scores or ratings, pass `id_system="team_id"`.
+The opponents then come back `None`, with one warning:
+
+```python
+sdvplot.resolve("513", "mbb")  # '87'  (NCAA id 513: Notre Dame)
+sdvplot.resolve("513", "mbb", id_system="team_id")  # None (ESPN id 513: Dakota Wesleyan, not in Division I)
+```
+
 ## Containers
 
 `resolve()` returns the shape it was given:
