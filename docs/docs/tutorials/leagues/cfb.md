@@ -292,13 +292,13 @@ print(str(caught[0].message)[:160], "...")
 <div class="sdv-output">
 
 ```text
-33 value(s) did not resolve to a cfb team: '15' (unknown), '2366' (unknown), '127991' (unknown), '110254' (unknown), '2395' (unknown), '2939' (unknown), '108358 ...
+32 value(s) did not resolve to a cfb team: '15' (unknown), '2366' (unknown), '127991' (unknown), '2395' (unknown), '2939' (unknown), '108358' (unknown), '3111'  ...
 ```
 
 | division | teams | in_sdvplot |
 |----------|-------|------------|
 | iii      | 240   | 237        |
-| ii       | 162   | 158        |
+| ii       | 162   | 159        |
 | fbs      | 136   | 136        |
 | fcs      | 129   | 129        |
 | null     | 32    | 6          |

@@ -87,7 +87,7 @@ display(Markdown(status))
 
 <div class="sdv-output">
 
-**Updated 2026-12-21:** the 2026-27 season, 34-39 games in per team (585 games played). Early-season tables move a lot from week to week.
+**Updated 2026-12-22:** the 2026-27 season, 34-39 games in per team (588 games played). Early-season tables move a lot from week to week.
 
 </div>
 

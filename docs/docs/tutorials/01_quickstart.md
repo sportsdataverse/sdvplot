@@ -139,7 +139,7 @@ sdvplot.versions()
 
 ```text
 {'sdvplot': '0.3.0',
- 'index': 'abd1a34c1550',
+ 'index': 'c2040e5f2334',
  'manifest_last_modified': 'Wed, 16 Dec 2026 00:04:32 GMT'}
 ```
 
