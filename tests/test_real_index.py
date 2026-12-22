@@ -157,6 +157,20 @@ def test_provider_crosswalk_ids():
     assert sdvplot.resolve([1611661319, "LVA"], "wnba") == ["17", "17"]
 
 
+def test_auto_never_reads_a_number_as_an_ncaa_id():
+    # ESPN's 513 is Dakota Wesleyan, outside the index; the NCAA's 513 is Notre Dame (87)
+    with pytest.warns(
+        sdvplot.SdvplotWarning, match=r"'513' \(unknown\); if they are NCAA ids, pass id_system=\"ncaa\""
+    ):
+        assert sdvplot.resolve(["513", "87"], "mbb") == [None, "87"]
+    assert sdvplot.resolve("513", "mbb", id_system="ncaa") == "87"
+    with pytest.raises(sdvplot.UnresolvedTeamError, match='id_system="ncaa"'):
+        sdvplot.resolve("513", "wbb", strict=True)
+    with pytest.warns(sdvplot.SdvplotWarning) as caught:
+        assert sdvplot.resolve("nobody", "mbb") is None
+    assert "NCAA" not in str(caught[0].message)
+
+
 def test_team_alias_ids():
     # data-raw/provider_ids.csv, from sdv-reference-data's {league}_team_aliases (the {league}_groups releases): one
     # alias per id and window

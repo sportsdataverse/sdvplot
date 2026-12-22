@@ -16,7 +16,7 @@ clean_names(
     column: str = 'location',
     keep_non_matches: bool = True,
     season: Any = None,
-    id_system: Literal['auto', 'team_id', 'espn', 'espn_abbr', 'nhl', 'nflverse', 'mlbstats', 'nba_api', 'hockeytech', 'ncaa', 'pff', 'cricinfo', 'cfbd', 'bref', 'sportsipy', 'fangraphs', 'yahoo', 'kenpom', 'torvik', 'sdvplotr', 'name', 'nhl_id', 'fox', 'cbs', 'sports247', 'on3'] = 'auto',
+    id_system: Literal['auto', 'team_id', 'espn', 'espn_abbr', 'nhl', 'nflverse', 'mlbstats', 'nba_api', 'hockeytech', 'pff', 'cricinfo', 'cfbd', 'bref', 'sportsipy', 'fangraphs', 'yahoo', 'kenpom', 'torvik', 'sdvplotr', 'name', 'nhl_id', 'ncaa', 'fox', 'cbs', 'sports247', 'on3'] = 'auto',
     strict: bool = False,
 ) -> Any
 ```
@@ -38,7 +38,7 @@ Every alias and id system ``resolve`` reads cleans to the same name, and a value
 | `column` | `str` | The ``teams`` column to return: "location" (the default; the school in college sports, the city in the pros, and closest to cfbplotR's names), "short_name", "name", "abbr" or "team_id". |
 | `keep_non_matches` | `bool` | True (the default) keeps a value that does not resolve as it is, quietly (an integral number as its digits, 14.0 as "14"). False makes it None, with one SdvplotWarning per call. |
 | `season` | `Any` | One season, or one per value, for values reused across eras. |
-| `id_system` | `Literal['auto', 'team_id', 'espn', 'espn_abbr', 'nhl', 'nflverse', 'mlbstats', 'nba_api', 'hockeytech', 'ncaa', 'pff', 'cricinfo', 'cfbd', 'bref', 'sportsipy', 'fangraphs', 'yahoo', 'kenpom', 'torvik', 'sdvplotr', 'name', 'nhl_id', 'fox', 'cbs', 'sports247', 'on3']` | The id system of ``values``, as in ``resolve``. |
+| `id_system` | `Literal['auto', 'team_id', 'espn', 'espn_abbr', 'nhl', 'nflverse', 'mlbstats', 'nba_api', 'hockeytech', 'pff', 'cricinfo', 'cfbd', 'bref', 'sportsipy', 'fangraphs', 'yahoo', 'kenpom', 'torvik', 'sdvplotr', 'name', 'nhl_id', 'ncaa', 'fox', 'cbs', 'sports247', 'on3']` | The id system of ``values``, as in ``resolve``. |
 | `strict` | `bool` | Raise UnresolvedTeamError when a value does not resolve, whatever ``keep_non_matches`` says. |
 
 ## Returns

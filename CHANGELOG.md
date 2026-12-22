@@ -69,6 +69,10 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   Tenerife and Uzbekistan U23. College
   baseball's HPU, LUC and VAL are now two teams' codes, so they resolve to neither. Fifteen soccer names, such as
   "Tunisia" and "Tenerife", now belong to two ESPN teams and resolve to neither: use the ESPN id.
+- **NCAA ids (stats.ncaa.org) resolve only with `id_system="ncaa"`.** `"auto"` used to try a number that is no team's ESPN
+  id as an NCAA id, so a college opponent outside the index could draw another school: ESPN's 513, Dakota Wesleyan, drew
+  Notre Dame. It now gives `None` with a warning. If you pass NCAA ids without an `id_system`, add it: the warning says
+  so when a value could be one. See the [team identity page](https://sdvplot.sportsdataverse.org/docs/concepts/identity).
 - The Connecticut Sun keep their identity, codes and colors although ESPN's WNBA list no longer has them. Its Houston
   Comets are not in the index yet: the archive has no logo for them.
 
@@ -95,8 +99,7 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 - Four charts in the docs' tutorials. The men's basketball chart drew Notre Dame, Miami and three other teams twice,
   because five non-Division I opponents' ESPN ids are those schools' NCAA ids. The spring football and college baseball
   bars had no room to show, because sportsdataverse now returns team ids as numbers. The color cookbook's last chart had
-  80 unreadable labels. The [team identity page](https://sdvplot.sportsdataverse.org/docs/concepts/identity) now says
-  to pass `id_system="team_id"` for ESPN ids from college schedules.
+  80 unreadable labels.
 
 ## [0.3.0] - 2026-12-07
 

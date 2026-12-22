@@ -29,7 +29,6 @@ PRIORITY: tuple[str, ...] = (
     "mlbstats",
     "nba_api",
     "hockeytech",
-    "ncaa",
     "pff",
     "cricinfo",
     "cfbd",
@@ -43,9 +42,10 @@ PRIORITY: tuple[str, ...] = (
     "name",
 )
 # Systems "auto" never tries, only an explicit id_system: their numbers are other teams' ESPN ids. NHL stats API ids
-# 1-28 (R49); Fox, CBS, 247Sports (team and institution ids) and On3 (org ids) ids, from sdv-reference-data's
-# team_aliases: Fox 25 is Ohio State, ESPN 25 California
-EXPLICIT_ONLY: tuple[str, ...] = ("nhl_id", "fox", "cbs", "sports247", "on3")
+# 1-28 (R49); stats.ncaa.org org ids (513 is Notre Dame, and ESPN's id of a school outside the index); Fox, CBS,
+# 247Sports (team and institution ids) and On3 (org ids) ids, from sdv-reference-data's team_aliases: Fox 25 is Ohio
+# State, ESPN 25 California
+EXPLICIT_ONLY: tuple[str, ...] = ("nhl_id", "ncaa", "fox", "cbs", "sports247", "on3")
 # The index's internal id systems: never an id_system= and never read by resolve(). "mark" keys archive rows to teams;
 # "conference" holds sdvplotR's other keys of the conference rows; "competition" lists the soccer competitions each
 # club was seen in, one slug naming many clubs (suggest() skips both)
@@ -195,6 +195,9 @@ def _report(unresolved: dict[str, str], league: str, strict: bool) -> None:
     if any(why.startswith("ambiguous") for why in unresolved.values()):
         # the candidates are listed: what picks one is a season (a reused code) or the id system the values come from
         msg += "; pass season= for a code reused across eras, or id_system= for the id system of the values"
+    ncaa = _lookup(league).get("ncaa", {})
+    if any(why == "unknown" and norm_value(v) in ncaa for v, why in unresolved.items()):  # read under "auto" to 0.3.0
+        msg += '; if they are NCAA ids, pass id_system="ncaa"'
     if strict:
         raise UnresolvedTeamError(msg)
     warn(msg + ". Use sdvplot.suggest() for candidates, or strict=True to raise.")
@@ -248,9 +251,9 @@ def resolve(values: Any, league: str, *, season: Any = None, id_system: IdSystem
 
     Args:
         values: A scalar, list/tuple, numpy array, or pandas/polars Series of team identifiers in any supported id
-            system. NHL stats API, Fox, CBS, 247Sports and On3 ids overlap ESPN's, so "auto" never reads a number as
-            one: pass ``id_system="nhl_id"`` (or "fox", "cbs", "sports247", "on3") for them (NHL tri-codes such as
-            "NJD" and Yahoo ids such as "nba.t.1" resolve under "auto").
+            system. NHL stats API, NCAA, Fox, CBS, 247Sports and On3 ids overlap ESPN's, so "auto" never reads a
+            number as one: pass ``id_system="nhl_id"`` (or "ncaa", "fox", "cbs", "sports247", "on3") for them (NHL
+            tri-codes such as "NJD" and Yahoo ids such as "nba.t.1" resolve under "auto").
         league: The SDV league key, e.g. "nfl", "cfb", "ohl". Required: the same abbreviation means different teams in
             different leagues.
         season: One season for all values, or one per value. Picks the right team for a reused code; without one,
