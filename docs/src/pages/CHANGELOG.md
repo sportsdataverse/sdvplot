@@ -97,6 +97,11 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 - The college football weekly leaderboard page says "regular season and finished bowls" once an FBS bowl is final, and
   "final" after the last one. It kept saying "through week 15" because ESPN never marks a few small-college games
   completed; the FBS bowls and playoff now decide the label.
+- Four charts in the docs' tutorials. The men's basketball chart drew Notre Dame, Miami and three other teams twice,
+  because five non-Division I opponents' ESPN ids are those schools' NCAA ids. The spring football and college baseball
+  bars had no room to show, because sportsdataverse now returns team ids as numbers. The color cookbook's last chart had
+  80 unreadable labels. The [team identity page](https://sdvplot.sportsdataverse.org/docs/concepts/identity) now says
+  to pass `id_system="team_id"` for ESPN ids from college schedules.
 
 ## [0.3.0] - 2026-12-07
 
