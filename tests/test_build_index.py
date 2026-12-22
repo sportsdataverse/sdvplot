@@ -617,6 +617,41 @@ def test_a_scoreboard_team_espn_lists_but_the_archive_lacks_joins_the_index(tmp_
     assert espn["team_id"].to_list() == ["126813"]
 
 
+def test_a_departed_team_keeps_its_list_row_until_espn_lists_it_again(tmp_path):
+    raw = _raw(tmp_path)
+    header = "league,team_id,abbreviation,display_name,short_display_name,location,nickname,color,alternate_color\n"
+    _add(raw, "manifest_teams.csv", "wnba,18,Connecticut Sun,pro")
+    (raw / bi.DEPARTED).parent.mkdir(exist_ok=True)
+    (raw / bi.DEPARTED).write_text(header + "wnba,18,CON,Connecticut Sun,Sun,Connecticut,Sun,f05023,0a2240\n")
+
+    def sun():
+        return bi.build(raw)[0].filter(pl.col("league") == "wnba").select("team_id", "abbr", "color_primary").rows()
+
+    assert sun() == [("18", "CON", "#f05023")]
+    _add(raw, "espn_teams.csv", "wnba,18,CONN,Connecticut Sun,Sun,Connecticut,Sun,ff0000,0a2240")
+    assert sun() == [("18", "CONN", "#ff0000")]  # listed again: the list's row
+
+
+def test_a_former_alias_never_takes_a_value_a_team_has_now():
+    a = pl.DataFrame(
+        [("cfb", "espn_abbr", "EOU", "2202"), ("cfb", "name", "wt", "9"), ("cfb", "name", "West Texas A&M", "2704")],
+        schema=["league", "id_system", "value", "team_id"], orient="row",
+    )  # fmt: skip
+    former = pl.DataFrame(
+        [
+            ("cfb", "espn_abbr", "EORE", "2202"),
+            ("cfb", "espn_abbr", "eou", "2202"),  # the team's own today
+            ("cfb", "espn_abbr", "WT", "2704"),  # another team's name: "auto" would give 2704 first
+            ("cfb", "name", "West Texas", "2704"),
+        ],
+        schema=a.schema, orient="row",
+    )  # fmt: skip
+    got = bi.former_aliases(former, a).select("id_system", "value", "team_id").rows()
+    assert sorted(got) == [("espn_abbr", "EORE", "2202"), ("name", "West Texas", "2704")]
+    with pytest.raises(AssertionError, match="names teams the index lacks"):
+        bi.former_aliases(former, a.filter(pl.col("team_id") != "2202"))
+
+
 # Colors beyond the teams list: ESPN's per-team endpoint, then logo-derived (data-raw/espn_colors.csv, logo_colors.csv)
 ESPN_COLORS = "league,team_id,espn_league,display_name,location,color,alternate_color\n"
 LOGO_COLORS = "league,team_id,primary,secondary,sha256\n"

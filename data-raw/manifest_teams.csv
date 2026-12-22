@@ -299,6 +299,26 @@ bnxt,6,RSW Liege Basket,pro
 bnxt,7,Donar Groningen,pro
 bnxt,8,PrismaWorx BAL,pro
 bnxt,9,Landstede Hammers,pro
+cba,100074683,宁波町渥,pro
+cba,29115,北京首钢,pro
+cba,29117,新疆广汇能源,pro
+cba,29118,江苏肯帝亚,pro
+cba,29124,广东东阳光,pro
+cba,29125,上海久事,pro
+cba,29127,四川锦城,pro
+cba,29128,浙江浙商证券,pro
+cba,29129,辽宁本钢,pro
+cba,29130,山东高速,pro
+cba,29131,深圳马可波罗,pro
+cba,29132,山西汾酒,pro
+cba,29133,南京同曦宙光,pro
+cba,29134,福建晋江文旅,pro
+cba,29135,青岛崂山啤酒,pro
+cba,29136,北京控股,pro
+cba,29137,长白山恩都里,pro
+cba,29138,天津先行者,pro
+cba,29139,广州智都集团,pro
+cba,29140,浙江稠州金租,pro
 cchl,1,Rockland Nationals,junior
 cchl,10,Ottawa Junior Senators,junior
 cchl,11,Kemptville 73's,junior
@@ -338,6 +358,7 @@ cfb,11,Colorado Mesa Mavericks,football
 cfb,110,Mass Maritime Buccaneers,football
 cfb,110242,West Florida Argonauts,football
 cfb,110243,UT Permian Basin Falcons,football
+cfb,110254,Davenport Panthers,football
 cfb,110438,Dean Bulldogs,football
 cfb,111610,St. Andrews Knights,football
 cfb,111674,Alvernia Golden Wolves,football
@@ -764,7 +785,7 @@ cfb,2700,McDaniel Green Terror,football
 cfb,2701,Montana Western Bulldogs,football
 cfb,2702,Western New England Golden Bears,football
 cfb,2703,Western New Mexico Mustangs,football
-cfb,2704,West Texas Buffaloes,football
+cfb,2704,West Texas A&M Buffaloes,football
 cfb,2706,WVU Tech Golden Bears,football
 cfb,2707,West Virginia State Yellow Jackets,football
 cfb,271,Wisconsin Oshkosh Titans,football
@@ -889,7 +910,7 @@ cfb,302,UC Davis Aggies,football
 cfb,304,Idaho State Bengals,football
 cfb,306,Illinois Wesleyan Titans,football
 cfb,3066,Concordia St. Paul Golden Bears,football
-cfb,3071,North Central College Cardinals,football
+cfb,3071,North Central (IL) Cardinals,football
 cfb,308,Ashland Eagles,football
 cfb,309,Louisiana Ragin' Cajuns,football
 cfb,3101,Utah Tech Trailblazers,football
@@ -1199,6 +1220,20 @@ dbl,22249,Horsens IC,pro
 dbl,22250,Randers Cimbria,pro
 dbl,22255,Team FOG Næstved,pro
 dbl,22256,Svendborg Rabbits,pro
+del,1,ERC Ingolstadt,pro
+del,11,Kölner Haie,pro
+del,12,EHC Red Bull München,pro
+del,13,Augsburger Panther,pro
+del,14,Nürnberg Ice Tigers,pro
+del,15,Schwenninger Wild Wings,pro
+del,2,Adler Mannheim,pro
+del,3,Eisbären Berlin,pro
+del,44,Löwen Frankfurt,pro
+del,5,Krefeld Pinguine,pro
+del,6,Straubing Tigers,pro
+del,7,Iserlohn Roosters,pro
+del,8,Grizzlys Wolfsburg,pro
+del,9,Pinguins Bremerhaven,pro
 easl,0548e9a7-99e0-11f0-9c0a-a1d6bfd6d57a,Alvark Tokyo,pro
 easl,27492b3f-5ada-11ef-86eb-61fb7e764dd2,Hong Kong Eastern,pro
 easl,6c173781-a6bf-11f1-a95a-31326737faaf,Macau Hou Chon,pro
@@ -1270,6 +1305,16 @@ echl,89,Newfoundland Growlers,pro
 echl,9,Fresno Falcons,pro
 echl,98,Iowa Heartlanders,pro
 echl,99,Trois-Rivières Lions,pro
+eihl,100,Sheffield Steelers,pro
+eihl,91,Belfast Giants,pro
+eihl,92,Cardiff Devils,pro
+eihl,93,Coventry Blaze,pro
+eihl,94,Dundee Stars,pro
+eihl,95,Fife Flyers,pro
+eihl,96,Glasgow Clan,pro
+eihl,97,Guildford Flames,pro
+eihl,98,Manchester Storm,pro
+eihl,99,Nottingham Panthers,pro
 elh,11,HC Oceláři Třinec,pro
 elh,12,HC DYNAMO PARDUBICE,pro
 elh,1711,"Mountfield HK, a.s.",pro
@@ -1867,6 +1912,20 @@ ibba,61,Hapoel Gilat Telecom Haemek,pro
 ibba,7,Hapoel Maoz Daniel Holon,pro
 ibba,8,Hapoel Midtown Jerusalem,pro
 ibba,9,Hapoel IBI Tel Aviv,pro
+icehl,1,EC iDM Wärmepumpen VSV,pro
+icehl,10,Olimpija Ljubljana,pro
+icehl,11,Pioneers Vorarlberg,pro
+icehl,12,Vienna Capitals,pro
+icehl,13,Steinbach Black Wings Linz,pro
+icehl,2,EC-KAC,pro
+icehl,3,EC Red Bull Salzburg,pro
+icehl,4,FTC-Telekom,pro
+icehl,5,HC Falkensteiner Pustertal,pro
+icehl,6,HC TIWAG Innsbruck - Die Haie,pro
+icehl,7,HCB Südtirol Alperia,pro
+icehl,8,Hydro Fehervar AV 19,pro
+icehl,85,Milano HC,pro
+icehl,9,Moser Medical Graz99ers,pro
 iihf,132244,FRANCE,national
 iihf,16,Canada,national
 iihf,21,CZECHIA,national
@@ -1951,6 +2010,23 @@ lba,61,Umana Reyer Venezia,pro
 lba,63,Tezenis Verona,pro
 lba,8,Germani Brescia,pro
 lba,82,Happy Casa Brindisi,pro
+liiga,1368624751,K-Espoo,pro
+liiga,168761288,HIFK,pro
+liiga,219244634,JYP,pro
+liiga,238306801,Jokerit,pro
+liiga,292293444,Jukurit,pro
+liiga,362185137,Tappara,pro
+liiga,461765763,KooKoo,pro
+liiga,495643563,Kärpät,pro
+liiga,55786244,HPK,pro
+liiga,624554857,Lukko,pro
+liiga,626537494,Sport,pro
+liiga,651304385,TPS,pro
+liiga,679171680,Ässät,pro
+liiga,859884935,KalPa,pro
+liiga,875886777,Pelicans,pro
+liiga,933686567,SaiPa,pro
+liiga,951626834,Ilves,pro
 lkl,10,Lietkabelis,pro
 lkl,11,Nevėžis-Paskolų klubas,pro
 lkl,12,Šiauliai,pro
@@ -2350,6 +2426,15 @@ mbb,96,Kentucky Wildcats,mens
 mbb,97,Louisville Cardinals,mens
 mbb,98,Western Kentucky Hilltoppers,mens
 mbb,99,LSU Tigers,mens
+metal,1,Rungsted Seier Capital,pro
+metal,2,Sønderjyske Ishockey,pro
+metal,3,Frederikshavn White Hawks,pro
+metal,4,Aalborg Pirates,pro
+metal,5,Esbjerg Energy,pro
+metal,6,Herning Blue Fox,pro
+metal,7,Herlev Eagles,pro
+metal,8,Rødovre Mighty Bulls,pro
+metal,9,Odense Bulldogs,pro
 mhl,1,Amherst Ramblers,junior
 mhl,10,Summerside Western Capitals,junior
 mhl,11,Fredericton Red Wings,junior
@@ -3847,6 +3932,20 @@ nhl,6,Edmonton Oilers,pro
 nhl,7,Carolina Hurricanes,pro
 nhl,8,Los Angeles Kings,pro
 nhl,9,Dallas Stars,pro
+nl,101060,SCRJ Lakers,pro
+nl,101139,ZSC Lions,pro
+nl,101144,EV Zug,pro
+nl,101149,EHC Kloten,pro
+nl,101150,HC Lugano,pro
+nl,101151,HC Davos,pro
+nl,101152,HC Ambri-Piotta,pro
+nl,102126,SC Bern,pro
+nl,102127,SCL Tigers,pro
+nl,102128,EHC Biel-Bienne,pro
+nl,103138,Fribourg-Gottéron,pro
+nl,103140,Genève-Servette HC,pro
+nl,103141,Lausanne HC,pro
+nl,103144,HC Ajoie,pro
 nojhl,1,Temiscaming Royals,junior
 nojhl,10,Timmins Rock,junior
 nojhl,11,North Bay Trappers,junior
@@ -3937,11 +4036,19 @@ phf,61637,Connecticut Whale,pro
 phf,61638,Boston Pride,pro
 phf,61639,Minnesota Whitecaps,pro
 phf,79963,Toronto Six,pro
+plg,1,勇士,pro
+plg,2,領航猿,pro
+plg,3,攻城獅,pro
+plg,4,夢想家,pro
+plg,5,鋼鐵人,pro
+plg,6,國王,pro
+plg,7,獵鷹,pro
+plg,8,方舟,pro
 pwhl,1,Boston Fleet,pro
-pwhl,10,PWHL Detroit,pro
-pwhl,11,PWHL Hamilton,pro
-pwhl,12,PWHL Las Vegas,pro
-pwhl,13,PWHL San Jose,pro
+pwhl,10,Detroit Clutch,pro
+pwhl,11,Hamilton Havoc,pro
+pwhl,12,Vegas Vanguards,pro
+pwhl,13,San Jose Sea Lions,pro
 pwhl,2,Minnesota Frost,pro
 pwhl,3,Montréal Victoire,pro
 pwhl,4,New York Sirens,pro
@@ -4000,6 +4107,20 @@ shl,VIK,Västerås IK,pro
 shl,VLH,Växjö Lakers,pro
 shl,VSB,Väsby Hockey,pro
 shl,ÖRE,Örebro Hockey,pro
+sihf,101060,SCRJ Lakers,pro
+sihf,101139,ZSC Lions,pro
+sihf,101144,EV Zug,pro
+sihf,101149,EHC Kloten,pro
+sihf,101150,HC Lugano,pro
+sihf,101151,HC Davos,pro
+sihf,101152,HC Ambri-Piotta,pro
+sihf,102126,SC Bern,pro
+sihf,102127,SCL Tigers,pro
+sihf,102128,EHC Biel-Bienne,pro
+sihf,103138,Fribourg-Gottéron,pro
+sihf,103140,Genève-Servette HC,pro
+sihf,103141,Lausanne HC,pro
+sihf,103144,HC Ajoie,pro
 sjhl,10,La Ronge Ice Wolves,junior
 sjhl,11,Yorkton Terriers,junior
 sjhl,12,Nipawin Hawks,junior
@@ -4087,6 +4208,7 @@ soccer,10606,Australia U20,
 soccer,10615,Egypt U20,
 soccer,10618,Excelsior Maassluis,
 soccer,10629,Cultural Leonesa,
+soccer,10675,Versailles 78,
 soccer,10678,Pau,
 soccer,1068,Atlético Madrid,
 soccer,10691,Les Herbiers,
@@ -4135,6 +4257,7 @@ soccer,11706,Viktoria Plzen,
 soccer,11766,Puerto Rico,
 soccer,118,Udinese,
 soccer,11808,Sao Tome and Principe,
+soccer,11880,FC Chambly,
 soccer,11884,Red Star FC 93,
 soccer,11895,Bourg-Peronnas,
 soccer,119,Hellas Verona,
@@ -4243,7 +4366,7 @@ soccer,131327,Southern Wesleyan,
 soccer,131335,St. Cloud State,
 soccer,131339,Western Oregon,
 soccer,131361,Siwelele,
-soccer,131393,CD Tenerife,
+soccer,131393,Tenerife,
 soccer,131397,HERA United,
 soccer,131423,OH Leuven,
 soccer,131428,De Graafschap,
@@ -4257,6 +4380,7 @@ soccer,131453,Sporting Jax,
 soccer,131454,Carolina Ascent FC,
 soccer,131455,Tampa Bay Sun FC,
 soccer,131494,Macclesfield FC,
+soccer,131499,Chad,
 soccer,13150,Nizhny Novgorod,
 soccer,131552,Örgryte IS,
 soccer,131553,United States U21,
@@ -4299,7 +4423,9 @@ soccer,131750,Argentina U17,
 soccer,131751,Australia U17,
 soccer,131752,Venezuela U17,
 soccer,131753,West Florida Argonauts,
+soccer,131759,Palestine,
 soccer,131762,Fiji,
+soccer,131763,Myanmar,
 soccer,131784,New Caledonia,
 soccer,131790,Inter de San Carlos,
 soccer,131835,Deportivo San Pedro,
@@ -4370,6 +4496,11 @@ soccer,133991,Puebla,
 soccer,133992,Atlético de San Luis,
 soccer,134,VfB Stuttgart,
 soccer,134010,Washington Adventist,
+soccer,134155,Central African Republic,
+soccer,134156,Gabon,
+soccer,134157,Sao Tome E Principe,
+soccer,134158,Congo,
+soccer,134172,Dominican Republic U17,
 soccer,13450,Waasland-Beveren,
 soccer,13481,Metropolitanos,
 soccer,135,TSV 1860 Munich,
@@ -4643,6 +4774,7 @@ soccer,18849,UIC Flames,
 soccer,18851,Bengaluru FC,
 soccer,18885,Hereford F.C.,
 soccer,18889,Croatia,
+soccer,18891,Jordan,
 soccer,18894,Punjab FC,
 soccer,18896,Gokulam Kerala FC,
 soccer,189,New England Revolution,
@@ -4668,6 +4800,7 @@ soccer,19195,Deportes Limache,
 soccer,19197,Deportes Recoleta,
 soccer,19198,Deportes Santa Cruz,
 soccer,19208,Türkiye U21,
+soccer,19209,Japan U21,
 soccer,19212,South Korea U21,
 soccer,19213,Scotland U21,
 soccer,19243,Drita Gjilan,
@@ -5245,6 +5378,7 @@ soccer,21214,Leeds United,
 soccer,21218,AFC Wimbledon,
 soccer,213,Venezuela,
 soccer,21300,Charlotte FC,
+soccer,21301,Tunisia,
 soccer,21302,Algeria,
 soccer,21313,Sportivo Ameliano,
 soccer,21314,ADT,
@@ -5384,7 +5518,10 @@ soccer,22022,Al Qadsiah,
 soccer,22023,Al Najma,
 soccer,22028,Al Kholood,
 soccer,22029,Al Orobah,
+soccer,22034,Lebanon,
+soccer,22036,Malaysia,
 soccer,22060,Malawi,
+soccer,22061,Seychelles,
 soccer,22064,AVS,
 soccer,221,Club Atlético Morelia,
 soccer,22130,Spokane Velocity FC,
@@ -5422,6 +5559,9 @@ soccer,22330,Cacahuatique,
 soccer,22344,Auckland FC,
 soccer,22348,Durban City,
 soccer,22350,Kruger United,
+soccer,22403,Hong Kong,
+soccer,22404,Indonesia,
+soccer,22405,Singapore,
 soccer,22408,Hammarby IF,
 soccer,22411,Olivet,
 soccer,22413,Tigres UANL,
@@ -5489,6 +5629,7 @@ soccer,2547,KI Klaksvik,
 soccer,2550,Anorthosis,
 soccer,2551,Partizani Tirana,
 soccer,2552,FK Suduva,
+soccer,2554,Stabaek,
 soccer,2555,Linfield,
 soccer,2556,IFK Göteborg,
 soccer,256,Celtic,
@@ -5647,6 +5788,7 @@ soccer,2922,Getafe,
 soccer,2923,Palermo,
 soccer,2925,Cagliari,
 soccer,2926,Livorno,
+soccer,2927,Caen,
 soccer,293,Dover Athletic,
 soccer,2936,Östers IF,
 soccer,2942,Otelul Galati,
@@ -5827,6 +5969,7 @@ soccer,3852,Rostov,
 soccer,386,Grimsby Town,
 soccer,387,Bradford City,
 soccer,388,Coventry City,
+soccer,3885,FC Lahti,
 soccer,3887,Wealdstone,
 soccer,389,Gillingham,
 soccer,3891,Fleetwood Town,
@@ -6306,6 +6449,7 @@ soccer,6,Chacarita Juniors,
 soccer,6009,Lecco,
 soccer,6014,Yemen,
 soccer,6017,Aucas,
+soccer,602,Odds BK,
 soccer,6037,Carabobo,
 soccer,6038,Estudiantes de Mérida,
 soccer,6041,Monagas SC,
@@ -6374,6 +6518,7 @@ soccer,6723,Tajikistan,
 soccer,6724,Kyrgyz Republic,
 soccer,6725,Namibia,
 soccer,6726,Seychelles,
+soccer,6732,Valenciennes,
 soccer,6740,Fehérvár,
 soccer,6741,Drogheda United,
 soccer,6742,Valur Reykjavik,
@@ -6404,6 +6549,8 @@ soccer,6870,Kasimpasa,
 soccer,6902,Shonan Bellmare,
 soccer,6903,Tokushima Vortis,
 soccer,6907,TSV Hartberg,
+soccer,6915,Montedio Yamagata,
+soccer,6918,Vegalta Sendai,
 soccer,6927,Winthrop Eagles,
 soccer,6946,Ukraine U19,
 soccer,6978,Croatia U19,
@@ -6504,6 +6651,8 @@ soccer,7672,FC Lugano,
 soccer,7698,Neuchatel Xamax,
 soccer,7718,Concarneau,
 soccer,7719,Rodez Aveyron,
+soccer,7721,US Quevilly,
+soccer,7730,Nimes,
 soccer,7732,Dunkerque,
 soccer,7751,Serbia U21,
 soccer,7759,FC Differdange 03,
@@ -6533,7 +6682,7 @@ soccer,7944,Orebro SK,
 soccer,7998,Tampines Rovers FC,
 soccer,8,Estudiantes de La Plata,
 soccer,8040,Lion City Sailors FC,
-soccer,8089,CSU Craiova,
+soccer,8089,Universitatea Craiova,
 soccer,8102,AS Trencin,
 soccer,8109,América de Cali,
 soccer,8110,Deportes Concepcion,
@@ -6710,6 +6859,13 @@ sphl,6,Knoxville Ice Bears,pro
 sphl,7,Roanoke Rail Yard Dawgs,pro
 sphl,8,Quad City Storm,pro
 sphl,9,Birmingham Bulls,pro
+tpbl,2,高雄全家海神,pro
+tpbl,3,福爾摩沙夢想家,pro
+tpbl,4,新竹御嵿攻城獅,pro
+tpbl,5,桃園台啤永豐雲豹,pro
+tpbl,6,新北中信特攻,pro
+tpbl,7,新北國王,pro
+tpbl,8,臺北台新戰神,pro
 ufl,112646,DC DEFENDERS,pro
 ufl,112647,Dallas Renegades,pro
 ufl,112651,St. Louis Battlehawks,pro

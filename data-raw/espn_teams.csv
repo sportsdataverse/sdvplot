@@ -14,13 +14,14 @@ cfb,11,COMU,Colorado Mesa Mavericks,Colorado Mesa,Colorado Mesa,Mavericks,000000
 cfb,110,MMT,Mass Maritime Buccaneers,Mass Maritime,Mass Maritime,Buccaneers,212c62,fed523
 cfb,110242,UWF,West Florida Argonauts,West Florida,West Florida,Argonauts,,
 cfb,110243,UTPB,UT Permian Basin Falcons,UT Prmian Basn,UT Permian Basin,Falcons,,
+cfb,110254,DVPT,Davenport Panthers,Davenport,Davenport,Panthers,,
 cfb,110438,DEAN,Dean Bulldogs,Dean,Dean,Bulldogs,,
 cfb,111610,STAU,St. Andrews Knights,St Andrews,St. Andrews,Knights,,
 cfb,111674,ALVR,Alvernia Golden Wolves,Alvernia,Alvernia,Golden Wolves,,
 cfb,111675,UNE,New England Nor'easters,New England,New England,Nor'easters,,
 cfb,111756,INWESL,Indiana Wesleyan Wildcats,INDWESLYAN,Indiana Wesleyan,Wildcats,,
 cfb,112,TUFT,Tufts Jumbos,Tufts,Tufts,Jumbos,3e8ede,c6beb6
-cfb,112334,FP,Franklin Pierce Ravens,Franklin Pierce,Franklin Pierce,Ravens,,
+cfb,112334,FP,Franklin Pierce Ravens,Frnklin Pierce,Franklin Pierce,Ravens,,
 cfb,112335,WHLG,Wheeling Cardinals,Wheeling,Wheeling,Cardinals,,
 cfb,113,MASS,Massachusetts Minutemen,UMass,Massachusetts,Minutemen,881c1c,ffffff
 cfb,114,FBSU,Fitchburg State Falcons,Fitchburg St,Fitchburg State,Falcons,024d36,fbbf16
@@ -60,9 +61,9 @@ cfb,132,BST,Bemidji State Beavers,Bemidji St,Bemidji State,Beavers,000000,
 cfb,133,OLAF,St. Olaf Oles,St Olaf,St. Olaf,Oles,000000,d18c29
 cfb,134,UMD,Minnesota Duluth Bulldogs,Minn Duluth,Minnesota Duluth,Bulldogs,000000,
 cfb,134000,THO,Thomas Night Hawks,Thomas,Thomas,Night Hawks,,
-cfb,134001,MON,Monroe Mustangs,Monroe,Monroe,Mustangs,,
-cfb,134002,AND,Andrew Fighting Tigers,Andrew,Andrew,Fighting Tigers,,
-cfb,134087,WES,Westgate Christian University Ravens,Westgate Chris,Westgate Christian University,Ravens,,
+cfb,134001,MONR,Monroe (NY) Mustangs,Monroe (NY),Monroe (NY),Mustangs,,
+cfb,134002,ANDR,Andrew Fighting Tigers,Andrew,Andrew,Fighting Tigers,,
+cfb,134087,WGCU,Westgate Christian Ravens,Westgate Chrst,Westgate Christian,Ravens,,
 cfb,135,MINN,Minnesota Golden Gophers,Minnesota,Minnesota,Golden Gophers,5e0a2f,fab41c
 cfb,137,MOWE,Missouri Western Griffons,MO Western,Missouri Western,Griffons,000000,
 cfb,138,MWMO,Northwest Missouri State Bearcats,NW Missouri St,Northwest Missouri State,Bearcats,000000,
@@ -215,7 +216,7 @@ cfb,2197,EIU,Eastern Illinois Panthers,E Illinois,Eastern Illinois,Panthers,0000
 cfb,2198,EKU,Eastern Kentucky Colonels,E Kentucky,Eastern Kentucky,Colonels,660819,f0f0f0
 cfb,2199,EMU,Eastern Michigan Eagles,E Michigan,Eastern Michigan,Eagles,006938,ffffff
 cfb,2201,ENMU,Eastern New Mexico Greyhounds,Eastern NM,Eastern New Mexico,Greyhounds,000000,
-cfb,2202,EORE,Eastern Oregon,E Oregon,Eastern Oregon,Eastern Oregon,,
+cfb,2202,EOU,EASTERN OREGON,E Oregon,Eastern Oregon,EASTERN OREGON,,
 cfb,2205,EDBR,Edinboro Fighting Scots,Edinboro,Edinboro,Fighting Scots,000000,
 cfb,2206,EDW,Edward Waters Tigers,Edward Waters,Edward Waters,Tigers,,
 cfb,2207,ECSU,Elizabeth City State Vikings,Elizabeth City,Elizabeth City State,Vikings,000000,
@@ -468,7 +469,7 @@ cfb,2700,MCD,McDaniel Green Terror,McDaniel,McDaniel,Green Terror,00674d,f5cc2e
 cfb,2701,UMW,Montana Western Bulldogs,MT Western,Montana Western,Bulldogs,000000,
 cfb,2702,WNE,Western New England Golden Bears,W New England,Western New England,Golden Bears,000000,
 cfb,2703,WNMU,Western New Mexico Mustangs,Western NM,Western New Mexico,Mustangs,000000,
-cfb,2704,WTAM,West Texas Buffaloes,West Texas,West Texas,Buffaloes,000000,
+cfb,2704,WTAM,West Texas A&M Buffaloes,West Texas A&M,West Texas A&M,Buffaloes,000000,
 cfb,2706,WVUT,WVU Tech Golden Bears,WVU Tech,WVU Tech,Golden Bears,000000,
 cfb,2707,WVSU,West Virginia State Yellow Jackets,W Virginia St,West Virginia State,Yellow Jackets,000000,
 cfb,271,UWO,Wisconsin Oshkosh Titans,UW-Oshkosh,Wisconsin Oshkosh,Titans,000000,
@@ -601,7 +602,7 @@ cfb,302,UCD,UC Davis Aggies,UC Davis,UC Davis,Aggies,002855,c3c4c6
 cfb,304,IDST,Idaho State Bengals,Idaho St,Idaho State,Bengals,ef8c00,e9a126
 cfb,306,ILWU,Illinois Wesleyan Titans,IL Wesleyan,Illinois Wesleyan,Titans,000000,
 cfb,3066,CSP,Concordia St. Paul Golden Bears,Concordia St P,Concordia St. Paul,Golden Bears,000000,
-cfb,3071,NCC,North Central College Cardinals,N Central (IL),North Central College,Cardinals,000000,
+cfb,3071,NCC,North Central (IL) Cardinals,N Central (IL),North Central (IL),Cardinals,000000,
 cfb,3077,KYCHR,Kentucky Christian Knights,KCU,Kentucky Christian,Knights,000000,
 cfb,308,ASH,Ashland Eagles,Ashland,Ashland,Eagles,000000,
 cfb,3080,WLDF,Waldorf Warriors,Waldorf,Waldorf,Warriors,000000,
@@ -1010,6 +1011,7 @@ mbb,2506,PRES,Presbyterian Blue Hose,Presbyterian,Presbyterian,Blue Hose,194896,
 mbb,2507,PROV,Providence Friars,Providence,Providence,Friars,000000,a3a19e
 mbb,2509,PUR,Purdue Boilermakers,Purdue,Purdue,Boilermakers,ceb888,000000
 mbb,251,TEX,Texas Longhorns,Texas,Texas,Longhorns,af5c37,ffffff
+mbb,2511,QUC,Queens University Royals,Queens,Queens University,Royals,192C66,857040
 mbb,2514,QUIN,Quinnipiac Bobcats,Quinnipiac,Quinnipiac,Bobcats,041B43,
 mbb,2515,RAD,Radford Highlanders,Radford,Radford,Highlanders,BC1515,c2c3c0
 mbb,252,BYU,BYU Cougars,BYU,BYU,Cougars,0047ba,002e5d
@@ -1095,6 +1097,7 @@ mbb,278,FRES,Fresno State Bulldogs,Fresno St,Fresno State,Bulldogs,b1102b,13284c
 mbb,279,PAC,Pacific Tigers,Pacific,Pacific,Tigers,F47820,c2c3c0
 mbb,28,UCSD,UC San Diego Tritons,UC San Diego,UC San Diego,Tritons,000000,ffcd00
 mbb,2803,BRY,Bryant Bulldogs,Bryant,Bryant,Bulldogs,000000,9f8343
+mbb,2815,LIN,Lindenwood Lions,Lindenwood,Lindenwood,Lions,000000,
 mbb,282,INST,Indiana State Sycamores,Indiana St,Indiana State,Sycamores,00669a,f0f0f0
 mbb,2837,ETAM,East Texas A&M Lions,East Texas A&M,East Texas A&M,Lions,000000,
 mbb,284,STO,Stonehill Skyhawks,Stonehill,Stonehill,Skyhawks,000000,
@@ -1170,6 +1173,7 @@ mbb,82,UIC,UIC Flames,UIC,UIC,Flames,001e62,d50032
 mbb,84,IU,Indiana Hoosiers,Indiana,Indiana,Hoosiers,970310,ffffff
 mbb,85,IUIN,IU Indianapolis Jaguars,IU Indy,IU Indianapolis,Jaguars,A81F30,d59f0f
 mbb,87,ND,Notre Dame Fighting Irish,Notre Dame,Notre Dame,Fighting Irish,062340,c99700
+mbb,88,USI,Southern Indiana Screaming Eagles,S Indiana,Southern Indiana,Screaming Eagles,,
 mbb,9,ASU,Arizona State Sun Devils,Arizona St,Arizona State,Sun Devils,ffc627,8c1d40
 mbb,91,BELL,Bellarmine Knights,Bellarmine,Bellarmine,Knights,000000,
 mbb,93,MUR,Murray State Racers,Murray St,Murray State,Racers,002148,000e00
@@ -1311,7 +1315,7 @@ ncaa_baseball,1153,TBD,TBD,TBD,TBD,TBD,,
 ncaa_baseball,1154,TBD,TBD,TBD,TBD,TBD,,
 ncaa_baseball,116,BRWN,Brown Bears,Brown,Brown,Bears,54413A,
 ncaa_baseball,117,CLEM,Clemson Tigers,Clemson,Clemson,Tigers,F35B0F,
-ncaa_baseball,118,CofC,Charleston Cougars,Charleston,Charleston,Cougars,9C8456,
+ncaa_baseball,118,COFC,Charleston Cougars,Charleston,Charleston,Cougars,9C8456,
 ncaa_baseball,1189,LOR,Loras Duhawks,Loras,Loras,Duhawks,,
 ncaa_baseball,119,MEM,Memphis Tigers,Memphis,Memphis,Tigers,29299C,
 ncaa_baseball,1190,GRA,Grand View Vikings,Grand View,Grand View,Vikings,,
@@ -1357,6 +1361,10 @@ ncaa_baseball,129762,USW,Southwest Mustangs,Southwest,Southwest,Mustangs,,
 ncaa_baseball,129763,UWP,Wisconsin Platteville Pioneers,UW-Platteville,Wisconsin Platteville,Pioneers,,
 ncaa_baseball,129772,OCU,Oakland City Mighty Oaks,Oakland City,Oakland City,Mighty Oaks,,
 ncaa_baseball,129773,WSBN,Washburn Ichabods,Washburn,Washburn,Ichabods,,
+ncaa_baseball,129816,UWF,West Florida Argonauts,West Florida,West Florida,Argonauts,,
+ncaa_baseball,129819,MIC,Michigan Dearborn Wolverines,Michigan Dearb,Michigan Dearborn,Wolverines,,
+ncaa_baseball,129820,DAV,Davenport Panthers,Davenport,Davenport,Panthers,,
+ncaa_baseball,129821,GRA,Grace Christian Tigers,Grace Chrstn,Grace Christian,Tigers,,
 ncaa_baseball,130,RICH,Richmond Spiders,Richmond,Richmond,Spiders,004371,
 ncaa_baseball,131,UVA,Virginia Cavaliers,Virginia,Virginia,Cavaliers,000066,
 ncaa_baseball,132,VT,Virginia Tech Hokies,Virginia Tech,Virginia Tech,Hokies,7B2129,
@@ -1455,7 +1463,7 @@ ncaa_baseball,273,ORE,Oregon Ducks,Oregon,Oregon,Ducks,044520,
 ncaa_baseball,274,SAM,Samford Bulldogs,Samford,Samford,Bulldogs,005485,
 ncaa_baseball,284,COLU,Columbia Lions,Columbia,Columbia,Lions,000000,
 ncaa_baseball,285,JKST,Jackson State Tigers,Jackson St,Jackson State,Tigers,000000,
-ncaa_baseball,286,SAVS,Savannah State Tigers,Savannah St,Savannah State,Tigers,000000,
+ncaa_baseball,286,SAV,Savannah State Tigers,Savannah St,Savannah State,Tigers,000000,
 ncaa_baseball,287,GONZ,Gonzaga Bulldogs,Gonzaga,Gonzaga,Bulldogs,000000,
 ncaa_baseball,288,ILST,Illinois State Redbirds,Illinois St,Illinois State,Redbirds,000000,
 ncaa_baseball,289,W&M,William & Mary Tribe,William & Mary,William & Mary,Tribe,000000,
@@ -1622,7 +1630,7 @@ ncaa_baseball,449,UML,UMass Lowell River Hawks,UMass Lowell,UMass Lowell,River H
 ncaa_baseball,450,UMBC,UMBC Retrievers,UMBC,UMBC,Retrievers,000000,
 ncaa_baseball,451,KC,Kansas City Roos,Kansas City,Kansas City,Roos,004A8B,
 ncaa_baseball,452,UNCA,UNC Asheville Bulldogs,UNC Asheville,UNC Asheville,Bulldogs,092575,
-ncaa_baseball,453,SCUP,South Carolina Upstate Spartans,SC Upstate,South Carolina Upstate,Spartans,006e3a,
+ncaa_baseball,453,UPST,South Carolina Upstate Spartans,SC Upstate,South Carolina Upstate,Spartans,006e3a,
 ncaa_baseball,454,USU,Utah State Aggies,Utah State,Utah State,Aggies,020767,
 ncaa_baseball,455,UVU,Utah Valley Wolverines,Utah Valley,Utah Valley,Wolverines,702d07,
 ncaa_baseball,456,UTEP,UTEP Miners,UTEP,UTEP,Miners,ff7339,
@@ -1666,39 +1674,39 @@ ncaa_baseball,81,ND,Notre Dame Fighting Irish,Notre Dame,Notre Dame,Fighting Iri
 ncaa_baseball,82,UK,Kentucky Wildcats,Kentucky,Kentucky,Wildcats,003399,
 ncaa_baseball,821,ALMA,Alma Scots,Alma,Alma,Scots,,
 ncaa_baseball,822,ANDC,Anderson (IN) Ravens,Anderson IND,Anderson (IN),Ravens,,
-ncaa_baseball,823,BACN,MUSKOGEE Bacone,BACONECG,MUSKOGEE,Bacone,,
+ncaa_baseball,823,BAC,MUSKOGEE Bacone,BACONECG,MUSKOGEE,Bacone,,
 ncaa_baseball,824,BAKE,Baker University,Baker University,Baker University,,,
-ncaa_baseball,825,BARR,Barry Buccaneers,Barry,Barry,Buccaneers,,
-ncaa_baseball,826,BETH,Bethany (KS) BETHANY (KS),Bethany (KS),Bethany (KS),BETHANY (KS),,
-ncaa_baseball,827,CPPM,Cal Poly Pomona Broncos,Cal Poly Pom,Cal Poly Pomona,Broncos,,
+ncaa_baseball,825,BAR,Barry Buccaneers,Barry,Barry,Buccaneers,,
+ncaa_baseball,826,BET,Bethany (KS) BETHANY (KS),Bethany (KS),Bethany (KS),BETHANY (KS),,
+ncaa_baseball,827,CPP,Cal Poly Pomona Broncos,Cal Poly Pom,Cal Poly Pomona,Broncos,,
 ncaa_baseball,828,CENT,Centenary (LA) Gentlemen,Centenary (LA),Centenary (LA),Gentlemen,,
-ncaa_baseball,829,CMST,Central Missouri Mules,C Missouri,Central Missouri,Mules,,
+ncaa_baseball,829,CAO,Central Missouri Mules,C Missouri,Central Missouri,Mules,,
 ncaa_baseball,83,LOU,Louisville Cardinals,Louisville,Louisville,Cardinals,DE0018,
-ncaa_baseball,830,EMPO,Emporia State Hornets,Emporia St,Emporia State,Hornets,,
-ncaa_baseball,831,FRMN,Francis Marion Patriots,Francis Marion,Francis Marion,Patriots,,
-ncaa_baseball,832,HPAC,Hawaiʻi Pacific Sea Warriors,HI Pacific,Hawaiʻi Pacific,Sea Warriors,,
-ncaa_baseball,833,LENR,Lenoir Rhyne Bears,Lenoir Rhyne,Lenoir Rhyne,Bears,,
-ncaa_baseball,834,LINC,Lincoln Lions,LINCOLN,Lincoln,Lions,,
-ncaa_baseball,835,LOUC,Louisiana Christian Wildcats,LA Christian,Louisiana Christian,Wildcats,,
-ncaa_baseball,836,LUBC,Lubbock Christian Chaparrals,Lubbock Christ,Lubbock Christian,Chaparrals,,
-ncaa_baseball,837,MACU,Mid America Christian Evangels,Mid Amr Chrstn,Mid America Christian,Evangels,,
+ncaa_baseball,830,EMP,Emporia State Hornets,Emporia St,Emporia State,Hornets,,
+ncaa_baseball,831,FRN,Francis Marion Patriots,Francis Marion,Francis Marion,Patriots,,
+ncaa_baseball,832,HPU,Hawaiʻi Pacific Sea Warriors,HI Pacific,Hawaiʻi Pacific,Sea Warriors,,
+ncaa_baseball,833,LEN,Lenoir Rhyne Bears,Lenoir Rhyne,Lenoir Rhyne,Bears,,
+ncaa_baseball,834,LNC,Lincoln Lions,LINCOLN,Lincoln,Lions,,
+ncaa_baseball,835,LCO,Louisiana Christian Wildcats,LA Christian,Louisiana Christian,Wildcats,,
+ncaa_baseball,836,LUC,Lubbock Christian Chaparrals,Lubbock Christ,Lubbock Christian,Chaparrals,,
+ncaa_baseball,837,MCA,Mid America Christian Evangels,Mid Amr Chrstn,Mid America Christian,Evangels,,
 ncaa_baseball,838,NYIT,NY Institute of Technology Yellow Jackets,NYIT,NY Institute of Technology,Yellow Jackets,,
-ncaa_baseball,839,NTGA,North Georgia Saints,North Georgia,North Georgia,Saints,,
+ncaa_baseball,839,NGA,North Georgia Saints,North Georgia,North Georgia,Saints,,
 ncaa_baseball,84,WKU,Western Kentucky Hilltoppers,Western KY,Western Kentucky,Hilltoppers,000000,
-ncaa_baseball,840,NWIA,Northwestern (IA) NORTHWESTERN COLLEGE (IA),N'Western (IA),Northwestern (IA),NORTHWESTERN COLLEGE (IA),,
-ncaa_baseball,841,SALB,Salisbury Sea Gulls,Salisbury,Salisbury,Sea Gulls,,
+ncaa_baseball,840,NOR,Northwestern (IA) NORTHWESTERN COLLEGE (IA),N'Western (IA),Northwestern (IA),NORTHWESTERN COLLEGE (IA),,
+ncaa_baseball,841,SSU,Salisbury Sea Gulls,Salisbury,Salisbury,Sea Gulls,,
 ncaa_baseball,842,SWOS,Southwestern Oklahoma State Bulldogs,SW Oklahoma St,Southwestern Oklahoma State,Bulldogs,,
 ncaa_baseball,843,STGR,St. Gregory Cavaliers,St Gregorys,St. Gregory,Cavaliers,,
-ncaa_baseball,844,STMT,Saint Martin's Saints,Saint Martin's,Saint Martin's,Saints,,
-ncaa_baseball,845,TABR,Tabor TABOR,Tabor,Tabor,TABOR,,
+ncaa_baseball,844,SM,Saint Martin's Saints,Saint Martin's,Saint Martin's,Saints,,
+ncaa_baseball,845,TAB,Tabor TABOR,Tabor,Tabor,TABOR,,
 ncaa_baseball,846,TL,Texas Lutheran Bulldogs,Texas Lutheran,Texas Lutheran,Bulldogs,,
 ncaa_baseball,847,HILO,Hawaiʻi Hilo Vulcans,Hawaiʻi Hilo,Hawaiʻi Hilo,Vulcans,,
-ncaa_baseball,849,NBKE,Nebraska Kearney Lopers,NE Kearney,Nebraska Kearney,Lopers,,
+ncaa_baseball,849,NK,Nebraska Kearney Lopers,NE Kearney,Nebraska Kearney,Lopers,,
 ncaa_baseball,85,LSU,LSU Tigers,LSU,LSU,Tigers,2B0D57,
 ncaa_baseball,850,STMN,St. Thomas Tommies,St Thomas,St. Thomas,Tommies,,
-ncaa_baseball,851,VALD,Valdosta State Blazers,Valdosta St,Valdosta State,Blazers,,
-ncaa_baseball,852,WNST,Wayne State (NE) Wildcats,Wayne St (NE),Wayne State (NE),Wildcats,,
-ncaa_baseball,853,WILL,William Woods WILLIAM WOODS,William Woods,William Woods,WILLIAM WOODS,,
+ncaa_baseball,851,VAL,Valdosta State Blazers,Valdosta St,Valdosta State,Blazers,,
+ncaa_baseball,852,WAY,Wayne State (NE) Wildcats,Wayne St (NE),Wayne State (NE),Wildcats,,
+ncaa_baseball,853,WIL,William Woods WILLIAM WOODS,William Woods,William Woods,WILLIAM WOODS,,
 ncaa_baseball,86,BC,Boston College Eagles,Boston College,Boston College,Eagles,111111,
 ncaa_baseball,87,MD,Maryland Terrapins,Maryland,Maryland,Terrapins,D60039,
 ncaa_baseball,88,MSU,Michigan State Spartans,Michigan St,Michigan State,Spartans,226B31,
@@ -1859,6 +1867,7 @@ ncaa_softball,1285,WOF,Wofford Terriers,Wofford,Wofford,Terriers,,
 ncaa_softball,129696,WES,West Georgia Wolves,West Georgia,West Georgia,Wolves,,
 ncaa_softball,129697,MER,Mercyhurst Lakers,Mercyhurst,Mercyhurst,Lakers,,
 ncaa_softball,129708,NHVN,New Haven Chargers,New Haven,New Haven,Chargers,,
+ncaa_softball,129817,WES,West Florida Argonauts,West Florida,West Florida,Argonauts,,
 ncaa_softball,467,AUB,Auburn Tigers,Auburn,Auburn,Tigers,182942,
 ncaa_softball,468,BSC,Birmingham Southern Panthers,Birmingham Southern Panthers,Birmingham Southern,Panthers,000000,
 ncaa_softball,469,USA,South Alabama Jaguars,South Alabama,South Alabama,Jaguars,004A7B,
@@ -2242,7 +2251,7 @@ ncaa_softball,880,DELT,Delta State Statesmen,Delta St,Delta State,Statesmen,,
 ncaa_softball,881,UTU,Utah Tech Trailblazers,Utah Tech,Utah Tech,Trailblazers,,
 ncaa_softball,882,ELIZ,Elizabeth City State Vikings,Elizabeth City,Elizabeth City State,Vikings,,
 ncaa_softball,883,GOLD,Goldey Beacom GOLDEY-BEACOM,Goldey Beacom,Goldey Beacom,GOLDEY-BEACOM,,
-ncaa_softball,884,HOUV,Texas A&M-Victoria HOUSTON-VICTORIA,Hou Victoria,Texas A&M-Victoria,HOUSTON-VICTORIA,,
+ncaa_softball,884,HOUV,Texas A&M-Victoria HOUSTON-VICTORIA,TAMU-Victoria,Texas A&M-Victoria,HOUSTON-VICTORIA,,
 ncaa_softball,885,HUST,Huston Tillotson Rams,Huston Till,Huston Tillotson,Rams,,
 ncaa_softball,886,ITHA,Ithaca Bombers,Ithaca,Ithaca,Bombers,,
 ncaa_softball,887,KYST,Kentucky State Thorobreds,Kentucky St,Kentucky State,Thorobreds,,
@@ -2546,6 +2555,7 @@ wbb,2378,UMBC,UMBC Retrievers,UMBC,UMBC,Retrievers,000000,ad860a
 wbb,2379,UMES,Maryland Eastern Shore Hawks,MD Eastern,Maryland Eastern Shore,Hawks,5c2301,b5b7ba
 wbb,238,VAN,Vanderbilt Commodores,Vanderbilt,Vanderbilt,Commodores,000000,cfae70
 wbb,2382,MER,Mercer Bears,Mercer,Mercer,Bears,ff7f29,080808
+wbb,2385,MERC,Mercyhurst Lakers,Mercyhurst,Mercyhurst,Lakers,000000,
 wbb,239,BAY,Baylor Bears,Baylor,Baylor,Bears,154734,ffb81c
 wbb,2390,MIA,Miami Hurricanes,Miami,Miami,Hurricanes,f47423,035131
 wbb,2393,MTSU,Middle Tennessee Blue Raiders,MTSU,Middle Tennessee,Blue Raiders,036eb7,ffffff
@@ -2769,10 +2779,10 @@ wnba,132052,POR,Portland Fire,Fire,Portland,Fire,cee5eb,000000
 wnba,14,SEA,Seattle Storm,Storm,Seattle,Storm,2c5235,fee11a
 wnba,16,WSH,Washington Mystics,Mystics,Washington,Mystics,e03a3e,002b5c
 wnba,17,LV,Las Vegas Aces,Aces,Las Vegas,Aces,a7a8aa,000000
-wnba,18,CON,Connecticut Sun,Sun,Connecticut,Sun,f05023,0a2240
 wnba,19,CHI,Chicago Sky,Sky,Chicago,Sky,5091cd,ffd520
 wnba,20,ATL,Atlanta Dream,Dream,Atlanta,Dream,e31837,5091cc
 wnba,3,DAL,Dallas Wings,Wings,Dallas,Wings,002b5c,c4d600
+wnba,4,HOU,Houston Comets,Comets,Houston,Comets,ce0e2d,0c2340
 wnba,5,IND,Indiana Fever,Fever,Indiana,Fever,002d62,e03a3e
 wnba,6,LA,Los Angeles Sparks,Sparks,Los Angeles,Sparks,552583,fdb927
 wnba,8,MIN,Minnesota Lynx,Lynx,Minnesota,Lynx,266092,79bc43

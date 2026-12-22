@@ -51,6 +51,27 @@ KNOWN_GAPS = {
             "WEST BROMWICH ALBION",
         )
     ],
+    # the same since the 2026-12-15 capture: a second ESPN national side (a women's or youth team) or club has the name
+    *[
+        ("soccer", k)
+        for k in (
+            "CENTRAL AFRICAN REPUBLIC",
+            "CHAD",
+            "CONGO",
+            "GABON",
+            "HONG KONG",
+            "INDONESIA",
+            "JORDAN",
+            "LEBANON",
+            "MALAYSIA",
+            "MYANMAR",
+            "PALESTINE",
+            "SEYCHELLES",
+            "SINGAPORE",
+            "TENERIFE",
+            "TUNISIA",
+        )
+    ],
     # ESPN renamed the club (Shanghai Port FC, Persib Bandung, ...): sdvplotR's key is the old name, which the index
     # no longer holds
     *[
@@ -123,6 +144,13 @@ def test_historical_keys_resolve_to_the_franchise_today():
 # Teams whose archived logo changed after the fixture was exported, so the colors measured from it changed too: soccer
 # 20703's logo was replaced in the 2026-11-03 capture (its fixture colors are the old logo's).
 LOGO_CHANGED_SINCE_FIXTURE = {("soccer", "20703")}
+# Clubs ESPN published or changed the colors of after the fixture was exported, with the shipped primary: the first two
+# had logo colors before.
+ESPN_COLORS_SINCE_FIXTURE = {
+    ("soccer", "11268"): "#ffd700",
+    ("soccer", "22266"): "#ffffff",
+    ("soccer", "131393"): "#008bc4",
+}
 
 
 def test_team_colors_agree_where_both_hold_a_real_one():  # parity audit 2026-10-05, 4b
@@ -136,10 +164,17 @@ def test_team_colors_agree_where_both_hold_a_real_one():  # parity audit 2026-10
     both = j.filter(pl.col("color_source").is_not_null() & (pl.col("color_source_right") != "fallback"))
     assert both.height == r.height
     lower = {c: pl.col(c).str.to_lowercase() for c in ("color1", "color2", "color_primary", "color_secondary")}
-    changed = pl.DataFrame(sorted(LOGO_CHANGED_SINCE_FIXTURE), schema=["sport", "espn_team_id"], orient="row")
+    changed = pl.DataFrame(
+        sorted(LOGO_CHANGED_SINCE_FIXTURE | set(ESPN_COLORS_SINCE_FIXTURE)),
+        schema=["sport", "espn_team_id"],
+        orient="row",
+    )
     # the shipped colors of its new logo (logo_colors.csv), so a refresh that changes them again is seen
     assert sdvplot.team_colors("soccer", "20703") == "#08459c"
-    differ = both.join(changed, on=["sport", "espn_team_id"], how="anti").filter(
+    for (league, team), color in ESPN_COLORS_SINCE_FIXTURE.items():
+        assert sdvplot.team_colors(league, team) == color
+    both = both.join(changed, on=["sport", "espn_team_id"], how="anti")
+    differ = both.filter(
         (lower["color1"] != lower["color_primary"])
         | (
             pl.col("color2").is_not_null()

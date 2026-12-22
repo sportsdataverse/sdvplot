@@ -86,8 +86,12 @@ def espn_teams(raw: Path) -> tuple[pl.DataFrame, pl.DataFrame, pl.DataFrame]:
     ids). A snapshot id whose name and abbreviation are a listed team's in the league is that team under a second id
     (women's college hockey's Minnesota State: 24059 beside 2364), returned as (league, team_id, espn_id); any other
     is a team of its own (Delaware, 48; SUNY Morrisville, 126813, listed but not archived). A listed team keeps its
-    list row."""
+    list row. A team ESPN stopped listing keeps its last list row (data-raw/curated/departed_espn_teams.csv): its
+    past seasons still resolve."""
     listed = _csv(raw, "espn_teams.csv")
+    departed = raw / DEPARTED
+    if departed.exists():
+        listed = pl.concat([listed, _csv(raw, DEPARTED).join(listed, on=["league", "team_id"], how="anti")])
     path = raw / "espn_unlisted_teams.csv"
     extra = _csv(raw, path.name) if path.exists() else listed.clear()
     keys = ["league", "display_name", "abbreviation"]
@@ -367,6 +371,8 @@ def _fill_fallback(t: pl.DataFrame) -> pl.DataFrame:
 
 # The conference, league and division rows sdvplot owns (sdvplotR's logo_ref rows, frozen when sdvplotR dropped it, plus
 # the pro leagues' and the NCAA's): one line per (row, mark), the mark named by its manifest key
+DEPARTED = "curated/departed_espn_teams.csv"
+FORMER = "curated/former_aliases.csv"
 NON_TEAM_ROWS = "curated/non_team_rows.csv"
 MARK_KEY = ["level", "mark_league", "source", "entity_id"]
 
@@ -1021,6 +1027,8 @@ def build_aliases(raw: Path, teams: pl.DataFrame, conf: pl.DataFrame) -> pl.Data
         )
         a = pl.concat([a, sdvr.cast(ALIAS_SCHEMA)])
     a = pl.concat([a, cfbplotr_aliases(raw, teams, a)])  # after every other source: it only fills gaps
+    if (raw / FORMER).exists():
+        a = pl.concat([a, former_aliases(_csv(raw, FORMER), a)])
     a = date_reused_codes(a)
     mk = mark_aliases(_csv(raw, "manifest_marks.csv"), known, a, _csv(raw, "nhl_teams.csv"), espn)
     _report_marks(mk)
@@ -1044,6 +1052,25 @@ def build_aliases(raw: Path, teams: pl.DataFrame, conf: pl.DataFrame) -> pl.Data
     competition = competition.join(known, on=["league", "team_id"], how="semi")
     a = pl.concat([a, mark.cast(ALIAS_SCHEMA), competition.cast(ALIAS_SCHEMA)])
     return a.unique().sort("league", "id_system", "value", "team_id", "valid_from", "valid_to", nulls_last=True)
+
+
+def former_aliases(former: pl.DataFrame, a: pl.DataFrame) -> pl.DataFrame:
+    """The names and abbreviations a source gave a team before it changed them (data-raw/curated/former_aliases.csv),
+    for data written with the old one: ESPN's college baseball HPAC (now HPU), the archive's "PWHL Detroit" (now the
+    Detroit Clutch). The sources hold today's only. A value another team of the league has now, in any id system, is
+    left to that team ("auto" would try a former abbreviation before the other team's name)."""
+    key = _norm(pl.col("value")).alias("_key")
+    now = a.select("league", "id_system", key, "team_id").unique()
+    gone = former.join(now, on=["league", "team_id"], how="anti")
+    assert gone.is_empty(), f"former_aliases.csv names teams the index lacks: {gone}"
+    f = former.with_columns(key)
+    other = f.join(now.rename({"team_id": "_other"}).drop("id_system"), on=["league", "_key"]).filter(
+        pl.col("_other") != pl.col("team_id")
+    )
+    f = f.join(other, on=["league", "_key", "team_id"], how="anti")
+    f = f.join(now, on=["league", "id_system", "_key"], how="anti")  # the team's own value today
+    no = pl.lit(None, pl.Int32)
+    return f.select("league", "id_system", "value", "team_id", no.alias("valid_from"), no.alias("valid_to"))
 
 
 def provider_aliases(p: pl.DataFrame) -> pl.DataFrame:

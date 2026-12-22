@@ -8,19 +8,20 @@ description: Every sdvplot release and what it added, changed and fixed, newest 
 
 - [Changelog](#changelog)
   - [[Unreleased]](#unreleased)
+    - [Added](#added)
     - [Changed](#changed)
     - [Fixed](#fixed)
   - [[0.3.0] - 2026-12-07](#030---2026-12-07)
-    - [Added](#added)
+    - [Added](#added-1)
     - [Changed](#changed-1)
     - [Fixed](#fixed-1)
   - [[0.1.1] - 2026-10-26](#011---2026-10-26)
-    - [Added](#added-1)
+    - [Added](#added-2)
     - [Changed](#changed-2)
     - [Fixed](#fixed-2)
   - [[0.1.0] - 2026-10-05](#010---2026-10-05)
     - [Migrating from the git pre-release](#migrating-from-the-git-pre-release)
-    - [Added](#added-2)
+    - [Added](#added-3)
       - [Core (team identity, colors, logos, cache, adapter contract)](#core-team-identity-colors-logos-cache-adapter-contract)
       - [Repository standards](#repository-standards)
       - [Matplotlib family](#matplotlib-family)
@@ -53,12 +54,28 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ## [Unreleased]
 
+### Added
+
+- The team index grows from 70 to 80 leagues with 127 teams, each with its logo and colors measured from it: `tpbl` and
+  `plg` (Taiwan), `cba` (China), `nl` and `sihf` (Switzerland; both hold the National League's clubs), `liiga`
+  (Finland), `del` (Germany), `icehl` (Austria), `eihl` (United Kingdom) and `metal` (Denmark). None has abbreviations
+  yet. Two leagues gained teams: `cfb` (Davenport) and `soccer` (28 clubs and national sides).
+
 ### Changed
 
 - sdvplot now needs polars 2.x (`polars>=2.0,<3`, was `polars>=1.24`). The lock resolves polars 2.2.0 on Python 3.11+
   and 2.0.0 on 3.10 (the last polars 2 release with 3.10 wheels), so every CI job now runs on polars 2 and the
   separate polars 2 job is gone. The `examples` group's floor moves to `sportsdataverse>=0.2.0b1`, the first
   sportsdataverse release on polars 2 (every 0.1.x release pins `polars<2`).
+- Team data as of 2026-12-22. Eight teams have new names (the PWHL's Detroit Clutch, Hamilton Havoc, Vegas Vanguards and
+  San Jose Sea Lions among them) and ESPN gave 18 colleges a new abbreviation; the old names and codes still resolve.
+  Colors changed for 19 teams whose archived logo was replaced or whose colors ESPN now publishes or changed: those four
+  PWHL teams, nine GOJHL teams, the CCHL's Pembroke Royals, the Scranton/Wilkes-Barre RailRiders, F1's HRT, São Bernardo,
+  Tenerife and Uzbekistan U23. College
+  baseball's HPU, LUC and VAL are now two teams' codes, so they resolve to neither. Fifteen soccer names, such as
+  "Tunisia" and "Tenerife", now belong to two ESPN teams and resolve to neither: use the ESPN id.
+- The Connecticut Sun keep their identity, codes and colors although ESPN's WNBA list no longer has them. Its Houston
+  Comets are not in the index yet: the archive has no logo for them.
 
 ### Fixed
 

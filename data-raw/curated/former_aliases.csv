@@ -1,0 +1,28 @@
+league,id_system,value,team_id
+cfb,espn_abbr,EORE,2202
+cfb,name,North Central College,3071
+cfb,name,North Central College Cardinals,3071
+cfb,name,West Texas,2704
+cfb,name,West Texas Buffaloes,2704
+ncaa_baseball,espn_abbr,BARR,825
+ncaa_baseball,espn_abbr,CMST,829
+ncaa_baseball,espn_abbr,CPPM,827
+ncaa_baseball,espn_abbr,EMPO,830
+ncaa_baseball,espn_abbr,FRMN,831
+ncaa_baseball,espn_abbr,HPAC,832
+ncaa_baseball,espn_abbr,LENR,833
+ncaa_baseball,espn_abbr,LUBC,836
+ncaa_baseball,espn_abbr,NBKE,849
+ncaa_baseball,espn_abbr,NTGA,839
+ncaa_baseball,espn_abbr,SALB,841
+ncaa_baseball,espn_abbr,SAVS,286
+ncaa_baseball,espn_abbr,SCUP,453
+ncaa_baseball,espn_abbr,STMT,844
+ncaa_baseball,espn_abbr,VALD,851
+ncaa_baseball,espn_abbr,WNST,852
+pwhl,name,PWHL Detroit,10
+pwhl,name,PWHL Hamilton,11
+pwhl,name,PWHL Las Vegas,12
+pwhl,name,PWHL San Jose,13
+soccer,name,CD Tenerife,131393
+soccer,name,CSU Craiova,8089
