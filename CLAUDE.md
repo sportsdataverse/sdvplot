@@ -142,9 +142,10 @@ VS Code terminal matches the CI cron's. On Windows, run renders with `PYTHONIOEN
 - `team_id` is always a string. Never cast a float id to a string, and assert dtypes before joining.
 - Never guess: an unknown or ambiguous team gives `None` plus one `SdvplotWarning` (or raises with `strict=True`).
 - `"auto"` tries the id systems in `PRIORITY` order (`_resolve.py`); the first system with a candidate decides.
-- `nhl_id`, `fox`, `cbs`, `sports247` and `on3` are explicit-only (`EXPLICIT_ONLY`): their numbers collide with other
-  teams' ESPN ids (NHL stats ids 1-28; Fox 25 is Ohio State, ESPN 25 California), so they are never tried under
-  `"auto"`. Yahoo's dotted ids cannot collide, so `yahoo` is in `PRIORITY`.
+- `nhl_id`, `ncaa`, `fox`, `cbs`, `sports247` and `on3` are explicit-only (`EXPLICIT_ONLY`): their numbers collide with
+  other teams' ESPN ids (NHL stats ids 1-28; NCAA 513 is Notre Dame, ESPN 513 Dakota Wesleyan, which the index does not
+  hold; Fox 25 is Ohio State, ESPN 25 California), so they are never tried under `"auto"`. Yahoo's
+  dotted ids cannot collide, so `yahoo` is in `PRIORITY`.
 - A season disambiguates a reused code through the alias ranges; use OAK, SD or STL for relocations. Season bounds are
   the league's own.
 

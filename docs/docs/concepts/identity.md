@@ -133,7 +133,7 @@ sdvplot.suggest("New York", "nfl")
 # [('19', 'New York Giants'), ('20', 'New York Jets'), ('18', 'New Orleans Saints')]
 ```
 
-## Numeric NHL API, Fox, CBS, 247Sports and On3 ids
+## Numeric NHL API, NCAA, Fox, CBS, 247Sports and On3 ids
 
 The NHL stats API numbers its teams 1 and up, and those numbers are also ESPN ids for other NHL teams. Under `"auto"` a
 number is read as an ESPN id, so pass `id_system="nhl_id"` for NHL API ids. `"auto"` never tries `nhl_id`
@@ -156,18 +156,26 @@ sdvplot.resolve("25", "cfb", id_system="fox")  # '194' (Fox id 25: Ohio State)
 sdvplot.resolve("ncaaf.t.1", "cfb")  # Yahoo's dotted ids resolve under "auto"
 ```
 
-## ESPN ids of college opponents
+## College ids: ESPN's or the NCAA's
 
-The index does not hold every school a college team plays: the basketball leagues hold Division I programs only, while
-college football also holds Divisions II and III. Under `"auto"` an ESPN id that is not in the index is tried as an NCAA
-id next, and some of those opponents' ESPN ids are another school's NCAA id. So for a column of ESPN ids from college
-schedules, box scores or ratings, pass `id_system="team_id"`. An opponent that is not in the index then comes back
-`None`, with one warning for the column:
+ESPN and stats.ncaa.org number the same schools differently, and many numbers are in both lists. Under `"auto"` a number
+is read as an ESPN id, never as an NCAA one. For ids from stats.ncaa.org, pass `id_system="ncaa"`:
 
 ```python
-sdvplot.resolve("513", "mbb")  # '87'  (NCAA id 513: Notre Dame)
-sdvplot.resolve("513", "mbb", id_system="team_id")  # None (ESPN id 513: Dakota Wesleyan, not in Division I)
+sdvplot.resolve("193", "mbb")  # '193' (ESPN id 193: Miami (OH))
+sdvplot.resolve("193", "mbb", id_system="ncaa")  # '150' (NCAA id 193: Duke)
 ```
+
+The index does not hold every school a college team plays: the basketball leagues hold Division I programs only, while
+college football also holds Divisions II and III. An opponent that is not in the index comes back `None`, with one
+warning for the column:
+
+```python
+sdvplot.resolve("513", "mbb")  # None (ESPN id 513: Dakota Wesleyan, not in Division I)
+sdvplot.resolve("513", "mbb", id_system="ncaa")  # '87' (NCAA id 513: Notre Dame)
+```
+
+Up to version 0.3.0, `"auto"` tried an unknown ESPN id as an NCAA id next, and drew Notre Dame for Dakota Wesleyan.
 
 ## Containers
 
