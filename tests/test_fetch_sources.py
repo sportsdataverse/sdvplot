@@ -683,5 +683,26 @@ def test_team_alias_rows_keep_ids_and_kenpom_names_and_span_the_windows():
 
 
 def test_logo_colors_skip_a_league_the_bundled_index_does_not_have_yet():
-    # the first refresh after sdv-assets adds a league (tpbl, cba, ...) must not raise unknown-league and lose the run
-    assert fs.fetch_logo_colors([("tpbl", "2")]) == []
+    # the first refresh after sdv-assets adds a league (tpbl and cba were) must not raise unknown-league and lose the run
+    assert fs.fetch_logo_colors([("not_a_league_yet", "2")]) == []
+
+
+def test_logo_colors_keep_a_measured_image(monkeypatch):
+    # the quantizer's answer differs by machine: only an image the committed file has not measured is decoded
+    from sdvplot import _images, _marks
+
+    marks = {"1": {"sha256": "aa"}, "2": {"sha256": "bb"}, "3": {"sha256": "aa"}}
+    monkeypatch.setattr(_marks, "select_mark", lambda team, league: marks[team])
+    decoded = []
+
+    def load(row, size):
+        decoded.append(row["sha256"])
+        return _logo((0.7, (200, 16, 46, 255)), (0.3, (12, 35, 64, 255)))
+
+    monkeypatch.setattr(_images, "load_mark_image", load)
+    before = [{"league": "nfl", "team_id": "1", "primary": "#c81130", "secondary": "", "sha256": "aa"}]
+    got = {
+        r["team_id"]: (r["primary"], r["secondary"]) for r in fs.fetch_logo_colors([("nfl", t) for t in marks], before)
+    }
+    assert got == {"1": ("#c81130", ""), "2": ("#c8102e", "#0c2340"), "3": ("#c81130", "")}
+    assert decoded == ["bb"]

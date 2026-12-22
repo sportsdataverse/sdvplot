@@ -29,7 +29,7 @@ def test_the_readme_and_get_started_examples():
 
 
 def test_palette_never_merges_teams_that_share_an_abbreviation():  # DEP: DePaul (342), DePauw (1286)
-    with pytest.warns(sdvplot.SdvplotWarning, match="DEP, LIN, MER, PAC") as w:
+    with pytest.warns(sdvplot.SdvplotWarning, match="BOIS, DEP, HPU, LIN, LUC, MER, PAC, VAL") as w:
         p = sdvplot.palette("ncaa_baseball")
     assert len(w) == 1
     assert len(p) == sdvplot.teams("ncaa_baseball")["color_primary"].is_not_null().sum()
@@ -170,7 +170,7 @@ def test_team_alias_ids():
     )
     assert counts == {
         "nfl/fox": 32, "nfl/yahoo": 32, "nfl/cbs": 32,
-        "cfb/fox": 960, "cfb/yahoo": 1387, "cfb/cbs": 312, "cfb/sports247": 532, "cfb/on3": 151,
+        "cfb/fox": 963, "cfb/yahoo": 1390, "cfb/cbs": 312, "cfb/sports247": 532, "cfb/on3": 151,
         "nba/fox": 31, "nba/yahoo": 30, "nba/cbs": 30,
         "wnba/fox": 15, "wnba/yahoo": 15,
         "mbb/fox": 397, "mbb/yahoo": 1015, "mbb/sports247": 730, "mbb/on3": 344, "mbb/kenpom": 393, "mbb/torvik": 375,
@@ -546,7 +546,7 @@ def test_conference_rows_are_sdvplotrs_opt_in_and_never_teams():
     assert leagues == [("aaf", "AAF"), ("cfb", "NCAA"), ("cfl", "CFL"), ("mbb", "NCAA"), ("mlb", "MLB"), ("nba", "NBA"),
                        ("ncaa_baseball", "NCAA"), ("ncaa_mhockey", "NCAA"), ("ncaa_softball", "NCAA"),
                        ("ncaa_whockey", "NCAA"), ("nfl", "NFL"), ("nhl", "NHL"), ("wbb", "NCAA"), ("wnba", "WNBA")]  # fmt: skip
-    assert sdvplot.teams().height + conf.height == everything.height and sdvplot.teams("cfb").height == 687
+    assert sdvplot.teams().height + conf.height == everything.height and sdvplot.teams("cfb").height == 688
     assert not sdvplot.teams()["program"].is_in(_index.NON_TEAM).any()
     # the id is the row's key (the short name), never a team id; a team's conference_id is its conference row's
     assert conf["team_id"].str.contains(r"^[0-9]+$").sum() == 0 and (conf["team_id"] == conf["abbr"]).all()
@@ -727,11 +727,37 @@ NEW_LEAGUES_2026_11 = {  # league: teams, from the archive's 2026-11-03 capture
 }  # fmt: skip
 
 
-@pytest.mark.parametrize("league", sorted(NEW_LEAGUES_2026_11))
-def test_the_2026_11_leagues_draw_every_team(league):
+NEW_LEAGUES_2026_12 = {  # the archive's 2026-12-15 capture; sihf holds the National League clubs only
+    "tpbl": 7, "cba": 20, "plg": 8, "nl": 14, "sihf": 14, "liiga": 17, "del": 14, "icehl": 14, "eihl": 10, "metal": 9,
+}  # fmt: skip
+
+
+@pytest.mark.parametrize("league", sorted(NEW_LEAGUES_2026_11 | NEW_LEAGUES_2026_12))
+def test_the_new_leagues_draw_every_team(league):
     t = sdvplot.teams(league)
-    assert t.height >= NEW_LEAGUES_2026_11[league]
+    assert t.height >= (NEW_LEAGUES_2026_11 | NEW_LEAGUES_2026_12)[league]
     assert all(sdvplot.logo_url(team, league) for team in t["team_id"])
+
+
+def test_a_team_espn_stopped_listing_keeps_its_identity():  # data-raw/curated/departed_espn_teams.csv
+    # ESPN's 2026-12-22 WNBA list has the Houston Comets and no Connecticut Sun, whose seasons ran to 2026
+    assert sdvplot.resolve(["CON", "Connecticut Sun", "Connecticut", "18"], "wnba", season=2026) == ["18"] * 4
+    assert sdvplot.resolve("CON", "wnba", season=2010, id_system="bref") == "18"
+    assert sdvplot.palette("wnba")["CON"] == "#f05023"
+
+
+def test_names_and_codes_espn_replaced_still_resolve():  # data-raw/curated/former_aliases.csv
+    for league, old, new, team in [
+        ("ncaa_baseball", "EMPO", "EMP", "830"),
+        ("cfb", "EORE", "EOU", "2202"),
+        ("cfb", "West Texas", "West Texas A&M", "2704"),
+        ("pwhl", "PWHL Detroit", "Detroit Clutch", "10"),
+        ("soccer", "CSU Craiova", "Universitatea Craiova", "8089"),
+    ]:
+        assert sdvplot.resolve([old, new], league) == [team, team], (league, old)
+    former = pl.read_csv(RAW / "curated" / "former_aliases.csv", infer_schema_length=0)
+    for league, system, value, team in former.iter_rows():
+        assert sdvplot.resolve(value, league, id_system=system) == team, (league, value)
 
 
 @pytest.mark.parametrize("league", ["mjhl", "qmjhl"])

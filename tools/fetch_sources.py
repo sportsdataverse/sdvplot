@@ -545,10 +545,14 @@ def logo_colors(img: Image.Image) -> tuple[str, str | None] | None:
     return "#{:02x}{:02x}{:02x}".format(*primary), ("#{:02x}{:02x}{:02x}".format(*secondary) if secondary else None)
 
 
-def fetch_logo_colors(teams: list[tuple[str, str]]) -> list[dict]:
+def fetch_logo_colors(teams: list[tuple[str, str]], before: list[dict] | None = None) -> list[dict]:
     """logo_colors of each team's current default logo, the mark logo_image() draws (through the bundled index, so a
     team newer than it waits for the next run). Every archived team with a logo gets a row, published colors or not: the
-    build only reaches for one when no source publishes colors, and the others measure the method (tests)."""
+    build only reaches for one when no source publishes colors, and the others measure the method (tests).
+
+    ``before`` is the committed logo_colors.csv: an image already measured (same sha256) keeps its colors. The quantizer
+    splits close clusters differently from one machine to the next, which moved 136 teams' colors on an unchanged logo
+    (2026-12-22). To measure every logo again after changing logo_colors(), delete the file first."""
     import warnings
     from concurrent.futures import ThreadPoolExecutor
 
@@ -560,13 +564,12 @@ def fetch_logo_colors(teams: list[tuple[str, str]]) -> list[dict]:
     with warnings.catch_warnings():
         warnings.simplefilter("ignore")  # a team with no logo: a warning and None
         chosen = {key: select_mark(key[1], key[0]) for key in teams if key[0] in known}
-    marks = {row["sha256"]: row for row in chosen.values() if row}
+    found = {r["sha256"]: (r["primary"], r["secondary"]) for r in before or []}
+    marks = {row["sha256"]: row for row in chosen.values() if row and row["sha256"] not in found}
 
     # one decode per mark, never two threads on one file (teams share marks; Windows refuses replacing an open file)
     with ThreadPoolExecutor(8) as pool:  # the archive CDN: content-addressed, cached
-        found = dict(
-            zip(marks, pool.map(lambda r: logo_colors(load_mark_image(r, LOGO_SIZE)), marks.values()), strict=True)
-        )
+        found |= zip(marks, pool.map(lambda r: logo_colors(load_mark_image(r, LOGO_SIZE)), marks.values()), strict=True)
     return [
         {"league": league, "team_id": team_id, "primary": got[0], "secondary": got[1] or "", "sha256": row["sha256"]}
         for (league, team_id), row in chosen.items()
@@ -579,7 +582,9 @@ def fetch_colors(s: requests.Session, host: str, manifest: list[dict], listed: l
     """espn_colors.csv and logo_colors.csv (``--colors-only`` refreshes just these two)."""
     write("espn_colors", fetch_espn_colors(s, host, espn_color_targets(manifest, unlisted, listed)), ESPN_COLOR_COLUMNS)
     teams = sorted({(r["league"], r["team_id"]) for r in manifest_team_rows(manifest)})
-    write("logo_colors", fetch_logo_colors(teams), LOGO_COLOR_COLUMNS)
+    committed = OUT / "logo_colors.csv"
+    before = list(csv.DictReader(io.StringIO(committed.read_text(encoding="utf-8")))) if committed.exists() else []
+    write("logo_colors", fetch_logo_colors(teams, before), LOGO_COLOR_COLUMNS)
 
 
 def publish_staged(stage: Path, out: Path) -> None:
