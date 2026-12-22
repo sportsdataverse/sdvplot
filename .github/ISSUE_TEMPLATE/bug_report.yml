@@ -89,6 +89,7 @@ body:
         - bchl
         - bleague
         - bnxt
+        - cba
         - cchl
         - cebl
         - cfb
@@ -97,8 +98,10 @@ body:
         - cricket
         - dbbl
         - dbl
+        - del
         - easl
         - echl
+        - eihl
         - elh
         - euroleague
         - f1
@@ -107,14 +110,17 @@ body:
         - gojhl
         - ha
         - ibba
+        - icehl
         - iihf
         - kbl
         - kijhl
         - kzs
         - lba
+        - liiga
         - lkl
         - magnus
         - mbb
+        - metal
         - mhl
         - milb
         - mjhl
@@ -129,16 +135,20 @@ body:
         - ncaa_whockey
         - nfl
         - nhl
+        - nl
         - nojhl
         - ohl
         - ojhl
         - phf
+        - plg
         - pwhl
         - qmjhl
         - shl
+        - sihf
         - sjhl
         - soccer
         - sphl
+        - tpbl
         - ufl
         - usfl
         - ushl
