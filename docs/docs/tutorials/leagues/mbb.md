@@ -71,15 +71,17 @@ sdvplot.suggest("St. Mary's", "mbb")
 
 </div>
 
-The ratings rate every team that played a Division I team, including 362 non-Division I opponents with one to
-three games each. The index holds the Division I programs only, so those ids come back `None` with one warning
-for the whole column; dropping them keeps the 365 Division I teams. Each team's 2025-26 conference comes from
-that season's standings (the College Basketball Crown is a postseason event, not a conference).
+The ratings rate every team that played a Division I team, including 362 non-Division I opponents with one to three
+games each. The index holds the Division I programs only, so those ids come back `None` with one warning for the whole
+column; dropping them keeps the 365 Division I teams. Name the id system for a column like this one. ESPN's id for
+Dakota Wesleyan, 513, is also the NCAA's number for Notre Dame, and the default (`"auto"`) would take it for Notre
+Dame. Each team's 2025-26 conference comes from that season's standings (the College Basketball Crown is a postseason
+event, not a conference).
 
 ```python
 with warnings.catch_warnings(record=True) as caught:
     warnings.simplefilter("always")
-    ids = sdvplot.resolve(ratings["team_id"], "mbb")
+    ids = sdvplot.resolve(ratings["team_id"], "mbb", id_system="team_id")
 print(str(caught[0].message)[:110], "...")
 
 conference = (
@@ -101,16 +103,16 @@ d1.select("d1_rank", "team_id", "short_name", "conference", "adj_o", "adj_d", "a
 <div class="sdv-output">
 
 ```text
-334 value(s) did not resolve to a mbb team: '2269' (unknown), '2732' (unknown), '144' (unknown), '2551' (unkno ...
+362 value(s) did not resolve to a mbb team: '148' (unknown), '2269' (unknown), '2732' (unknown), '144' (unknow ...
 ```
 
 | d1_rank | team_id | short_name | conference                | adj_o      | adj_d     | adj_em    | adj_tempo |
 |---------|---------|------------|---------------------------|------------|-----------|-----------|-----------|
-| 1       | 130     | Michigan   | Big Ten Conference        | 132.865514 | 85.512749 | 47.352765 | 71.549947 |
-| 2       | 150     | Duke       | Atlantic Coast Conference | 131.941151 | 86.52781  | 45.413341 | 66.321028 |
-| 3       | 12      | Arizona    | Big 12 Conference         | 130.221557 | 86.81705  | 43.404507 | 70.497809 |
-| 4       | 356     | Illinois   | Big Ten Conference        | 134.467074 | 93.68716  | 40.779914 | 66.131835 |
-| 5       | 57      | Florida    | Southeastern Conference   | 129.531633 | 89.168277 | 40.363356 | 70.721959 |
+| 1       | 130     | Michigan   | Big Ten Conference        | 132.867429 | 85.509061 | 47.358368 | 71.551342 |
+| 2       | 150     | Duke       | Atlantic Coast Conference | 131.943182 | 86.523974 | 45.419208 | 66.322372 |
+| 3       | 12      | Arizona    | Big 12 Conference         | 130.223593 | 86.813078 | 43.410515 | 70.498938 |
+| 4       | 356     | Illinois   | Big Ten Conference        | 134.469141 | 93.683216 | 40.785925 | 66.133061 |
+| 5       | 57      | Florida    | Southeastern Conference   | 129.534725 | 89.164592 | 40.370133 | 70.725289 |
 
 </div>
 

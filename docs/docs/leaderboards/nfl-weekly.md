@@ -68,7 +68,7 @@ display(Markdown(status))
 
 <div class="sdv-output">
 
-**Season to date:** the 2026 season through week 15 (223 games).
+**Season to date:** the 2026 season through week 15 (224 games).
 
 </div>
 
@@ -140,7 +140,7 @@ power.head()
 | rank | team | name    | record | diff | off_epa  | def_epa   | net      | last3     |
 |------|------|---------|--------|------|----------|-----------|----------|-----------|
 | 1    | SF   | 49ers   | 13-1   | 148  | 0.18233  | -0.028242 | 0.210572 | 0.25463   |
-| 2    | KC   | Chiefs  | 9-4    | 102  | 0.102332 | -0.06713  | 0.169463 | 0.054936  |
+| 2    | KC   | Chiefs  | 9-5    | 99   | 0.089705 | -0.06157  | 0.151275 | 0.002969  |
 | 3    | JAX  | Jaguars | 10-4   | 143  | 0.04526  | -0.101618 | 0.146878 | 0.067099  |
 | 4    | LA   | Rams    | 8-6    | 59   | 0.066369 | -0.033254 | 0.099623 | -0.096868 |
 | 5    | BUF  | Bills   | 12-2   | 115  | 0.125228 | 0.03471   | 0.090519 | 0.011178  |

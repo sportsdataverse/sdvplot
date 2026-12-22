@@ -53,17 +53,17 @@ league
 
 | team_id | abbr | short_name  | rank | adj_em    |
 |---------|------|-------------|------|-----------|
-| 130     | MICH | Michigan    | 1    | 47.352765 |
-| 356     | ILL  | Illinois    | 4    | 40.779914 |
-| 2509    | PUR  | Purdue      | 8    | 37.843323 |
-| 127     | MSU  | Michigan St | 11   | 35.216251 |
-| 158     | NEB  | Nebraska    | 17   | 32.265985 |
+| 130     | MICH | Michigan    | 1    | 47.358368 |
+| 356     | ILL  | Illinois    | 4    | 40.785925 |
+| 2509    | PUR  | Purdue      | 8    | 37.850062 |
+| 127     | MSU  | Michigan St | 11   | 35.221516 |
+| 158     | NEB  | Nebraska    | 17   | 32.271911 |
 | …       | …    | …           | …    | …         |
-| 135     | MINN | Minnesota   | 78   | 15.001971 |
-| 2483    | ORE  | Oregon      | 92   | 12.254012 |
-| 120     | MD   | Maryland    | 121  | 7.168668  |
-| 164     | RUTG | Rutgers     | 124  | 6.900419  |
-| 213     | PSU  | Penn State  | 130  | 6.3738    |
+| 135     | MINN | Minnesota   | 78   | 15.007594 |
+| 2483    | ORE  | Oregon      | 92   | 12.259914 |
+| 120     | MD   | Maryland    | 121  | 7.174742  |
+| 164     | RUTG | Rutgers     | 124  | 6.906519  |
+| 213     | PSU  | Penn State  | 130  | 6.379846  |
 
 </div>
 
@@ -104,10 +104,10 @@ league.filter(pl.col("gap") >= cut).select("short_name", "adj_em", "gap", "tier_
 
 | short_name | adj_em    | gap      | tier_no |
 |------------|-----------|----------|---------|
-| Illinois   | 40.779914 | 6.572851 | 2       |
-| Washington | 20.961117 | 3.22975  | 3       |
-| USC        | 15.505063 | 3.014913 | 4       |
-| Maryland   | 7.168668  | 5.085345 | 5       |
+| Illinois   | 40.785925 | 6.572443 | 2       |
+| Washington | 20.96697  | 3.229477 | 3       |
+| USC        | 15.511076 | 3.014578 | 4       |
+| Maryland   | 7.174742  | 5.085172 | 5       |
 
 </div>
 

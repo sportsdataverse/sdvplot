@@ -63,17 +63,19 @@ plt.show()
 
 </div>
 
-Names resolve through the index, nicknames do not: "Lady Vols" gives `None` and one `SdvplotWarning`. The box
-scores also hold games against 300 non-Division I opponents, which resolve the same way, with one warning for
-the whole column. The ratings get the same treatment, and each team's 2025-26 conference comes from that
-season's standings.
+Names resolve through the index, nicknames do not: "Lady Vols" gives `None` and one `SdvplotWarning`. The box scores
+also hold games against 300 non-Division I opponents, which come back `None` with one warning for the whole column.
+Name the id system for a column like this one: some of those opponents' ESPN ids are also a Division I school's NCAA
+number, and the default (`"auto"`) would return that school. The ratings get the same treatment, and each team's
+2025-26 conference comes from that season's standings.
 
 ```python
 with warnings.catch_warnings(record=True) as caught:
     warnings.simplefilter("always")
     print(sdvplot.resolve(["UConn", "TENN", "Lady Vols", 2579], "wbb"))
-    opponents = sdvplot.resolve(box["opponent_team_id"].cast(pl.Utf8).unique(maintain_order=True), "wbb")
-    ids = sdvplot.resolve(ratings["team_id"], "wbb")
+    opponent_ids = box["opponent_team_id"].cast(pl.Utf8).unique(maintain_order=True)
+    opponents = sdvplot.resolve(opponent_ids, "wbb", id_system="team_id")
+    ids = sdvplot.resolve(ratings["team_id"], "wbb", id_system="team_id")
 for w in caught:
     print(str(w.message)[:100], "...")
 
@@ -95,8 +97,8 @@ d1.select("d1_rank", "team_id", "short_name", "conference", "adj_o", "adj_d", "a
 ```text
 ['41', '2633', None, '2579']
 1 value(s) did not resolve to a wbb team: 'Lady Vols' (unknown). Use sdvplot.suggest() for candidate ...
-273 value(s) did not resolve to a wbb team: '111205' (unknown), '131832' (unknown), '131604' (unknow ...
-273 value(s) did not resolve to a wbb team: '3163' (unknown), '2606' (unknown), '2778' (unknown), '2 ...
+300 value(s) did not resolve to a wbb team: '408' (unknown), '111205' (unknown), '131832' (unknown), ...
+300 value(s) did not resolve to a wbb team: '3163' (unknown), '2606' (unknown), '2778' (unknown), '2 ...
 ```
 
 | d1_rank | team_id | short_name     | conference              | adj_o      | adj_d     | adj_em    |
