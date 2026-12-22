@@ -970,7 +970,7 @@ def fetch_f1_teams(s: requests.Session, manifest: list[dict]) -> list[dict]:
     seasons = {}
     for year in range(first, dt.date.today().year + 1):
         seasons[year] = _get(s, JOLPICA_CONSTRUCTORS_URL.format(year=year)).json()
-        time.sleep(0.5)  # Jolpica's burst limit is 4 requests a second
+        time.sleep(2)  # Jolpica answers 429 under its documented burst limit when other jobs share the IP
     drivers, meetings = (_get(s, OPENF1_URL.format(table=t), timeout=120).json() for t in ("drivers", "meetings"))
     return f1_team_rows(manifest_team_rows(manifest), seasons, drivers, meetings)
 
