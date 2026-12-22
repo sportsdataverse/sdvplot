@@ -89,6 +89,9 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   `pip install -U "sportypy>=1.2.6"` hint when the installed sportypy is older than 1.2.6, which `[surfaces]` needs.
   The hint used to name only a missing surface module or class, so PyPI's sportypy 1.0.0 (which has the football,
   hockey, basketball, baseball, soccer, tennis and curling surfaces) and 1.2.0 to 1.2.5 got no hint.
+- The college football weekly leaderboard page says "regular season and finished bowls" once an FBS bowl is final, and
+  "final" after the last one. It kept saying "through week 15" because ESPN never marks a few small-college games
+  completed; the FBS bowls and playoff now decide the label.
 
 ## [0.3.0] - 2026-12-07
 
