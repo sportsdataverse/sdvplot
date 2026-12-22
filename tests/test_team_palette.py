@@ -15,7 +15,7 @@ from sdvplot._team_palette import team_palette
 
 PATH = Path(__file__).parent / "fixtures" / "deckgl_shared.json"
 SHA256 = (
-    "b1345c409d57d11f2896ed4cd3cd13f6c15e9f9d0ad3296755e6f1b9bdafb3d4"  # pinned in sdvplot-js's deckgl-shared.test.ts
+    "a87524edf14d5764240aa72bdd5f1e26bbda4ae73303a386259929a710b034fe"  # pinned in sdvplot-js's deckgl-shared.test.ts
 )
 CASES = json.loads(PATH.read_text(encoding="utf-8"))["palettes"]
 
