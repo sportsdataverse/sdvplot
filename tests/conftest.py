@@ -425,6 +425,7 @@ _NEEDS_AT_RUN = {  # test id prefix -> a path it reads when it runs
     "tests/test_real_index.py::test_logo_colors_agree_with_published_ones_where_both_exist": "data-raw",
     "tests/test_real_index.py::test_conference_colors_are_the_curated_cbbplotr_values": "data-raw",
     "tests/test_real_index.py::test_every_conference_and_league_row_draws_a_mark": "data-raw",
+    "tests/test_real_index.py::test_names_and_codes_espn_replaced_still_resolve": "data-raw",
     "tests/test_sdvplotr_parity.py": "data-raw",
     "tests/test_submodule_examples.py::test_the_docs_page_snippets_run_offline_and_match_their_comments": "docs",
     "tests/test_repo_files.py::test_sdv_py_dotfiles_exist_and_parse": "CLAUDE.md",
