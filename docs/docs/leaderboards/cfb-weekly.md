@@ -64,11 +64,14 @@ schedule = cfb.load_cfb_schedule([season])
 played = schedule.filter(pl.col("completed"))
 regular = played.filter(pl.col("season_type") == "regular")
 week = regular["week"].max()
-left = schedule.filter(~pl.col("completed"))
-if left.filter(pl.col("season_type") == "regular").height:
+# The FBS bowls and playoff decide the status. A few small-college games are never marked completed, and the smaller
+# divisions start their playoffs in November, so neither says where the FBS season stands.
+fbs_game = pl.any_horizontal(pl.col("home_division", "away_division") == "fbs")
+bowls = schedule.filter((pl.col("season_type") == "postseason") & fbs_game)["completed"]
+if not bowls.any():
     status = f"**Season to date:** the {season} season through week {week}."
     through = f"through week {week}"
-elif left.height:
+elif not bowls.all():
     status = f"**Postseason:** the {season} regular season is final; bowls and the playoff are under way."
     through = "regular season and finished bowls"
 else:
@@ -105,7 +108,7 @@ fbs.sort("school").head()
 
 <div class="sdv-output">
 
-**Season to date:** the 2026 season through week 15.
+**Postseason:** the 2026 regular season is final; bowls and the playoff are under way.
 
 | team_id | school    | conference    | w  | l  | record |
 |---------|-----------|---------------|----|----|--------|
