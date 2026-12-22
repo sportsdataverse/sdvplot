@@ -391,7 +391,7 @@ def gt_highlight_na(
         text = str(v).strip()
         return (text.lower() if ignore_case else text) in wanted
 
-    text_args = {
+    text_args: dict[str, Any] = {
         k: v
         for k, v in {
             "color": text_color,
