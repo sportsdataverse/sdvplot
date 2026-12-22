@@ -1734,6 +1734,26 @@ bnxt,sportpress,8,PrismaWorx BAL,2025,2026
 bnxt,sportpress,9,Landstede Hammers,2023,2023
 bnxt,sportpress,9,Landstede Hammers,2027,2027
 bnxt,sportpress,9,Landstede Hammers Playoff,2022,2026
+cba,cbaleague,100074683,宁波町渥,,
+cba,cbaleague,29115,北京首钢,,
+cba,cbaleague,29117,新疆广汇能源,,
+cba,cbaleague,29118,江苏肯帝亚,,
+cba,cbaleague,29124,广东东阳光,,
+cba,cbaleague,29125,上海久事,,
+cba,cbaleague,29127,四川锦城,,
+cba,cbaleague,29128,浙江浙商证券,,
+cba,cbaleague,29129,辽宁本钢,,
+cba,cbaleague,29130,山东高速,,
+cba,cbaleague,29131,深圳马可波罗,,
+cba,cbaleague,29132,山西汾酒,,
+cba,cbaleague,29133,南京同曦宙光,,
+cba,cbaleague,29134,福建晋江文旅,,
+cba,cbaleague,29135,青岛崂山啤酒,,
+cba,cbaleague,29136,北京控股,,
+cba,cbaleague,29137,长白山恩都里,,
+cba,cbaleague,29138,天津先行者,,
+cba,cbaleague,29139,广州智都集团,,
+cba,cbaleague,29140,浙江稠州金租,,
 cchl,hockeytech,1,Rockland Nationals,2018,2027
 cchl,hockeytech,10,Ottawa Junior Senators,2011,2027
 cchl,hockeytech,11,Kemptville 73's,2011,2027
@@ -2039,6 +2059,7 @@ cfb,espn,11,Colorado Mesa Mavericks,,
 cfb,espn,110,Mass Maritime Buccaneers,,
 cfb,espn,110242,West Florida Argonauts,,
 cfb,espn,110243,UT Permian Basin Falcons,,
+cfb,espn,110254,Davenport Panthers,,
 cfb,espn,110438,Dean Bulldogs,,
 cfb,espn,111674,Alvernia Golden Wolves,,
 cfb,espn,111675,New England Nor'easters,,
@@ -2456,7 +2477,7 @@ cfb,espn,2700,McDaniel Green Terror,,
 cfb,espn,2701,Montana Western Bulldogs,,
 cfb,espn,2702,Western New England Golden Bears,,
 cfb,espn,2703,Western New Mexico Mustangs,,
-cfb,espn,2704,West Texas Buffaloes,,
+cfb,espn,2704,West Texas A&M Buffaloes,,
 cfb,espn,2706,WVU Tech Golden Bears,,
 cfb,espn,2707,West Virginia State Yellow Jackets,,
 cfb,espn,271,Wisconsin Oshkosh Titans,,
@@ -2578,7 +2599,7 @@ cfb,espn,302,UC Davis Aggies,,
 cfb,espn,304,Idaho State Bengals,,
 cfb,espn,306,Illinois Wesleyan Titans,,
 cfb,espn,3066,Concordia St. Paul Golden Bears,,
-cfb,espn,3071,North Central College Cardinals,,
+cfb,espn,3071,North Central (IL) Cardinals,,
 cfb,espn,308,Ashland Eagles,,
 cfb,espn,309,Louisiana Ragin' Cajuns,,
 cfb,espn,3101,Utah Tech Trailblazers,,
@@ -2973,6 +2994,20 @@ dbl,sportality,22249,Horsens IC,,
 dbl,sportality,22250,Randers Cimbria,,
 dbl,sportality,22255,Team FOG Næstved,,
 dbl,sportality,22256,Svendborg Rabbits,,
+del,penny-del,1,ERC Ingolstadt,,
+del,penny-del,11,Kölner Haie,,
+del,penny-del,12,EHC Red Bull München,,
+del,penny-del,13,Augsburger Panther,,
+del,penny-del,14,Nürnberg Ice Tigers,,
+del,penny-del,15,Schwenninger Wild Wings,,
+del,penny-del,2,Adler Mannheim,,
+del,penny-del,3,Eisbären Berlin,,
+del,penny-del,44,Löwen Frankfurt,,
+del,penny-del,5,Krefeld Pinguine,,
+del,penny-del,6,Straubing Tigers,,
+del,penny-del,7,Iserlohn Roosters,,
+del,penny-del,8,Grizzlys Wolfsburg,,
+del,penny-del,9,Pinguins Bremerhaven,,
 easl,datacore,0548e9a7-99e0-11f0-9c0a-a1d6bfd6d57a,Alvark Tokyo,,
 easl,datacore,27492b3f-5ada-11ef-86eb-61fb7e764dd2,Hong Kong Eastern,,
 easl,datacore,6c173781-a6bf-11f1-a95a-31326737faaf,Macau Hou Chon,,
@@ -3062,8 +3097,9 @@ echl,hockeytech,66,Allen Americans,2015,2015
 echl,hockeytech,66,Allen Americans,2016,2027
 echl,hockeytech,67,Brampton Beast,2015,2015
 echl,hockeytech,67,Brampton Beast,2016,2020
-echl,hockeytech,68,Kansas City Mavericks,2015,2027
+echl,hockeytech,68,Kansas City Mavericks,2016,2027
 echl,hockeytech,68,Kansas City Mavericks,2021,2021
+echl,hockeytech,68,Missouri Mavericks,2015,2015
 echl,hockeytech,69,Quad City Mallards,2015,2015
 echl,hockeytech,69,Quad City Mallards,2016,2018
 echl,hockeytech,7,Dayton Bombers,2007,2009
@@ -3087,6 +3123,16 @@ echl,hockeytech,98,Iowa Heartlanders,2022,2022
 echl,hockeytech,98,Iowa Heartlanders,2023,2026
 echl,hockeytech,99,Trois-Rivières Lions,2022,2022
 echl,hockeytech,99,Trois-Rivières Lions,2023,2027
+eihl,eliteleague,100,Sheffield Steelers,,
+eihl,eliteleague,91,Belfast Giants,,
+eihl,eliteleague,92,Cardiff Devils,,
+eihl,eliteleague,93,Coventry Blaze,,
+eihl,eliteleague,94,Dundee Stars,,
+eihl,eliteleague,95,Fife Flyers,,
+eihl,eliteleague,96,Glasgow Clan,,
+eihl,eliteleague,97,Guildford Flames,,
+eihl,eliteleague,98,Manchester Storm,,
+eihl,eliteleague,99,Nottingham Panthers,,
 elh,hokej.cz,11,HC Oceláři Třinec,,
 elh,hokej.cz,12,HC DYNAMO PARDUBICE,,
 elh,hokej.cz,1711,"Mountfield HK, a.s.",,
@@ -3317,6 +3363,7 @@ f1,wikimedia-commons,caterham,Caterham,2012,2013
 f1,wikimedia-commons,caterham,Caterham,2014,2014
 f1,wikimedia-commons,honda,Honda,2006,2008
 f1,wikimedia-commons,hrt,HRT,2010,2010
+f1,wikimedia-commons,hrt,HRT,2011,2011
 f1,wikimedia-commons,lotus_racing,Lotus,2010,2010
 f1,wikimedia-commons,manor,Manor Marussia,2015,2015
 f1,wikimedia-commons,mercedes,Mercedes,2010,2011
@@ -3886,8 +3933,9 @@ gojhl,hockeytech,39,Guelph Hurricanes,2016,2016
 gojhl,hockeytech,39,Guelph Hurricanes,2017,2017
 gojhl,hockeytech,39,Guelph Hurricanes,2018,2018
 gojhl,hockeytech,4,Ayr Centennials,2022,2022
-gojhl,hockeytech,4,Ayr Centennials,2023,2027
+gojhl,hockeytech,4,Ayr Centennials,2023,2023
 gojhl,hockeytech,4,Ayr Centennials,2024,2024
+gojhl,hockeytech,4,Ayr Centennials,2025,2027
 gojhl,hockeytech,4,Kitchener Dutchmen,2008,2008
 gojhl,hockeytech,4,Kitchener Dutchmen,2009,2009
 gojhl,hockeytech,4,Kitchener Dutchmen,2010,2010
@@ -4092,6 +4140,20 @@ ibba,ibba,7,Hapoel hcsra Insurance Holon,2015,2016
 ibba,ibba,8,Hapoel Midtown Jerusalem,2015,2026
 ibba,ibba,8,Hapoel Midtown Jerusalem,2027,2027
 ibba,ibba,9,Hapoel IBI Tel Aviv,2015,2027
+icehl,hokejovyzapis,1,EC iDM Wärmepumpen VSV,,
+icehl,hokejovyzapis,10,Olimpija Ljubljana,,
+icehl,hokejovyzapis,11,Pioneers Vorarlberg,,
+icehl,hokejovyzapis,12,Vienna Capitals,,
+icehl,hokejovyzapis,13,Steinbach Black Wings Linz,,
+icehl,hokejovyzapis,2,EC-KAC,,
+icehl,hokejovyzapis,3,EC Red Bull Salzburg,,
+icehl,hokejovyzapis,4,FTC-Telekom,,
+icehl,hokejovyzapis,5,HC Falkensteiner Pustertal,,
+icehl,hokejovyzapis,6,HC TIWAG Innsbruck - Die Haie,,
+icehl,hokejovyzapis,7,HCB Südtirol Alperia,,
+icehl,hokejovyzapis,8,Hydro Fehervar AV 19,,
+icehl,hokejovyzapis,85,Milano HC,,
+icehl,hokejovyzapis,9,Moser Medical Graz99ers,,
 iihf,espn,132244,FRANCE,,
 iihf,espn,16,Canada,,
 iihf,espn,21,CZECHIA,,
@@ -4266,6 +4328,23 @@ lba,legabasket,82,Happy Casa Brindisi,2021,2021
 lba,legabasket,82,Happy Casa Brindisi,2022,2022
 lba,legabasket,82,Happy Casa Brindisi,2023,2023
 lba,legabasket,82,Happy Casa Brindisi,2024,2024
+liiga,liiga,1368624751,K-Espoo,,
+liiga,liiga,168761288,HIFK,,
+liiga,liiga,219244634,JYP,,
+liiga,liiga,238306801,Jokerit,,
+liiga,liiga,292293444,Jukurit,,
+liiga,liiga,362185137,Tappara,,
+liiga,liiga,461765763,KooKoo,,
+liiga,liiga,495643563,Kärpät,,
+liiga,liiga,55786244,HPK,,
+liiga,liiga,624554857,Lukko,,
+liiga,liiga,626537494,Sport,,
+liiga,liiga,651304385,TPS,,
+liiga,liiga,679171680,Ässät,,
+liiga,liiga,859884935,KalPa,,
+liiga,liiga,875886777,Pelicans,,
+liiga,liiga,933686567,SaiPa,,
+liiga,liiga,951626834,Ilves,,
 lkl,lkl,10,Lietkabelis,,
 lkl,lkl,11,Nevėžis-Paskolų klubas,,
 lkl,lkl,12,Šiauliai,,
@@ -4755,6 +4834,15 @@ mbb,espn,96,Kentucky Wildcats,,
 mbb,espn,97,Louisville Cardinals,,
 mbb,espn,98,Western Kentucky Hilltoppers,,
 mbb,espn,99,LSU Tigers,,
+metal,hokejovyzapis,1,Rungsted Seier Capital,,
+metal,hokejovyzapis,2,Sønderjyske Ishockey,,
+metal,hokejovyzapis,3,Frederikshavn White Hawks,,
+metal,hokejovyzapis,4,Aalborg Pirates,,
+metal,hokejovyzapis,5,Esbjerg Energy,,
+metal,hokejovyzapis,6,Herning Blue Fox,,
+metal,hokejovyzapis,7,Herlev Eagles,,
+metal,hokejovyzapis,8,Rødovre Mighty Bulls,,
+metal,hokejovyzapis,9,Odense Bulldogs,,
 mhl,hockeytech,1,Amherst Ramblers,2019,2019
 mhl,hockeytech,1,Amherst Ramblers,2020,2020
 mhl,hockeytech,1,Amherst Ramblers,2021,2021
@@ -6646,6 +6734,20 @@ nhl,nhl,9,OTT,2008,2020
 nhl,nhl,9,OTT,2021,2027
 nhl,nhl,99,LNH,1951,2005
 nhl,nhl,99,LNH,2006,2023
+nl,nationalleague,101060,SCRJ Lakers,,
+nl,nationalleague,101139,ZSC Lions,,
+nl,nationalleague,101144,EV Zug,,
+nl,nationalleague,101149,EHC Kloten,,
+nl,nationalleague,101150,HC Lugano,,
+nl,nationalleague,101151,HC Davos,,
+nl,nationalleague,101152,HC Ambri-Piotta,,
+nl,nationalleague,102126,SC Bern,,
+nl,nationalleague,102127,SCL Tigers,,
+nl,nationalleague,102128,EHC Biel-Bienne,,
+nl,nationalleague,103138,Fribourg-Gottéron,,
+nl,nationalleague,103140,Genève-Servette HC,,
+nl,nationalleague,103141,Lausanne HC,,
+nl,nationalleague,103144,HC Ajoie,,
 nojhl,hockeytech,1,Temiscaming Royals,2009,2009
 nojhl,hockeytech,1,Temiscaming Royals,2010,2010
 nojhl,hockeytech,1,Temiscaming Royals,2011,2011
@@ -6872,12 +6974,24 @@ phf,shiftstats,61638,Boston Pride,2017,2023
 phf,shiftstats,61639,Minnesota Whitecaps,2019,2023
 phf,shiftstats,79963,Toronto Six,,
 phf,shiftstats,79963,Toronto Six,2021,2023
+plg,pleague,1,勇士,,
+plg,pleague,2,領航猿,,
+plg,pleague,3,攻城獅,,
+plg,pleague,4,夢想家,,
+plg,pleague,5,鋼鐵人,,
+plg,pleague,6,國王,,
+plg,pleague,7,獵鷹,,
+plg,pleague,8,方舟,,
 pwhl,hockeytech,1,Boston Fleet,2024,2027
 pwhl,hockeytech,1,Boston Fleet,2025,2025
+pwhl,hockeytech,10,Detroit Clutch,2027,2027
 pwhl,hockeytech,10,PWHL Detroit,2027,2027
+pwhl,hockeytech,11,Hamilton Havoc,2027,2027
 pwhl,hockeytech,11,PWHL Hamilton,2027,2027
 pwhl,hockeytech,12,PWHL Las Vegas,2027,2027
+pwhl,hockeytech,12,Vegas Vanguards,2027,2027
 pwhl,hockeytech,13,PWHL San Jose,2027,2027
+pwhl,hockeytech,13,San Jose Sea Lions,2027,2027
 pwhl,hockeytech,2,Minnesota Frost,2024,2027
 pwhl,hockeytech,2,Minnesota Frost,2025,2025
 pwhl,hockeytech,3,Montréal Victoire,2024,2027
@@ -7520,6 +7634,20 @@ shl,shl,VIK,Västerås IK,,
 shl,shl,VLH,Växjö Lakers,,
 shl,shl,VSB,Väsby Hockey,,
 shl,shl,ÖRE,Örebro Hockey,,
+sihf,nationalleague,101060,SCRJ Lakers,,
+sihf,nationalleague,101139,ZSC Lions,,
+sihf,nationalleague,101144,EV Zug,,
+sihf,nationalleague,101149,EHC Kloten,,
+sihf,nationalleague,101150,HC Lugano,,
+sihf,nationalleague,101151,HC Davos,,
+sihf,nationalleague,101152,HC Ambri-Piotta,,
+sihf,nationalleague,102126,SC Bern,,
+sihf,nationalleague,102127,SCL Tigers,,
+sihf,nationalleague,102128,EHC Biel-Bienne,,
+sihf,nationalleague,103138,Fribourg-Gottéron,,
+sihf,nationalleague,103140,Genève-Servette HC,,
+sihf,nationalleague,103141,Lausanne HC,,
+sihf,nationalleague,103144,HC Ajoie,,
 sjhl,hockeytech,10,La Ronge Ice Wolves,2011,2027
 sjhl,hockeytech,11,Yorkton Terriers,2007,2027
 sjhl,hockeytech,12,Nipawin Hawks,2007,2027
@@ -7608,6 +7736,7 @@ soccer,espn,10606,Australia U20,,
 soccer,espn,10615,Egypt U20,,
 soccer,espn,10618,Excelsior Maassluis,,
 soccer,espn,10629,Cultural Leonesa,,
+soccer,espn,10675,Versailles 78,,
 soccer,espn,10678,Pau,,
 soccer,espn,1068,Atlético Madrid,,
 soccer,espn,10691,Les Herbiers,,
@@ -7656,6 +7785,7 @@ soccer,espn,11706,Viktoria Plzen,,
 soccer,espn,11766,Puerto Rico,,
 soccer,espn,118,Udinese,,
 soccer,espn,11808,Sao Tome and Principe,,
+soccer,espn,11880,FC Chambly,,
 soccer,espn,11884,Red Star FC 93,,
 soccer,espn,11895,Bourg-Peronnas,,
 soccer,espn,119,Hellas Verona,,
@@ -7736,7 +7866,7 @@ soccer,espn,131282,Génesis PN,,
 soccer,espn,131295,Internacional Santa Tecla,,
 soccer,espn,131300,West Florida Argonauts,,
 soccer,espn,131361,Siwelele,,
-soccer,espn,131393,CD Tenerife,,
+soccer,espn,131393,Tenerife,,
 soccer,espn,131397,HERA United,,
 soccer,espn,131423,OH Leuven,,
 soccer,espn,131428,De Graafschap,,
@@ -7750,6 +7880,7 @@ soccer,espn,131453,Sporting Jax,,
 soccer,espn,131454,Carolina Ascent FC,,
 soccer,espn,131455,Tampa Bay Sun FC,,
 soccer,espn,131494,Macclesfield FC,,
+soccer,espn,131499,Chad,,
 soccer,espn,13150,Nizhny Novgorod,,
 soccer,espn,131552,Örgryte IS,,
 soccer,espn,131553,United States U21,,
@@ -7790,7 +7921,9 @@ soccer,espn,131750,Argentina U17,,
 soccer,espn,131751,Australia U17,,
 soccer,espn,131752,Venezuela U17,,
 soccer,espn,131753,West Florida Argonauts,,
+soccer,espn,131759,Palestine,,
 soccer,espn,131762,Fiji,,
+soccer,espn,131763,Myanmar,,
 soccer,espn,131784,New Caledonia,,
 soccer,espn,131790,Inter de San Carlos,,
 soccer,espn,131835,Deportivo San Pedro,,
@@ -7827,6 +7960,11 @@ soccer,espn,133990,Atlas,,
 soccer,espn,133991,Puebla,,
 soccer,espn,133992,Atlético de San Luis,,
 soccer,espn,134,VfB Stuttgart,,
+soccer,espn,134155,Central African Republic,,
+soccer,espn,134156,Gabon,,
+soccer,espn,134157,Sao Tome E Principe,,
+soccer,espn,134158,Congo,,
+soccer,espn,134172,Dominican Republic U17,,
 soccer,espn,13450,Waasland-Beveren,,
 soccer,espn,13481,Metropolitanos,,
 soccer,espn,135,TSV 1860 Munich,,
@@ -8100,6 +8238,7 @@ soccer,espn,18849,UIC Flames,,
 soccer,espn,18851,Bengaluru FC,,
 soccer,espn,18885,Hereford F.C.,,
 soccer,espn,18889,Croatia,,
+soccer,espn,18891,Jordan,,
 soccer,espn,18894,Punjab FC,,
 soccer,espn,18896,Gokulam Kerala FC,,
 soccer,espn,189,New England Revolution,,
@@ -8125,6 +8264,7 @@ soccer,espn,19195,Deportes Limache,,
 soccer,espn,19197,Deportes Recoleta,,
 soccer,espn,19198,Deportes Santa Cruz,,
 soccer,espn,19208,Türkiye U21,,
+soccer,espn,19209,Japan U21,,
 soccer,espn,19212,South Korea U21,,
 soccer,espn,19213,Scotland U21,,
 soccer,espn,19243,Drita Gjilan,,
@@ -8701,6 +8841,7 @@ soccer,espn,21214,Leeds United,,
 soccer,espn,21218,AFC Wimbledon,,
 soccer,espn,213,Venezuela,,
 soccer,espn,21300,Charlotte FC,,
+soccer,espn,21301,Tunisia,,
 soccer,espn,21302,Algeria,,
 soccer,espn,21313,Sportivo Ameliano,,
 soccer,espn,21314,ADT,,
@@ -8840,7 +8981,10 @@ soccer,espn,22022,Al Qadsiah,,
 soccer,espn,22023,Al Najma,,
 soccer,espn,22028,Al Kholood,,
 soccer,espn,22029,Al Orobah,,
+soccer,espn,22034,Lebanon,,
+soccer,espn,22036,Malaysia,,
 soccer,espn,22060,Malawi,,
+soccer,espn,22061,Seychelles,,
 soccer,espn,22064,AVS,,
 soccer,espn,221,Club Atlético Morelia,,
 soccer,espn,22130,Spokane Velocity FC,,
@@ -8878,6 +9022,9 @@ soccer,espn,22330,Cacahuatique,,
 soccer,espn,22344,Auckland FC,,
 soccer,espn,22348,Durban City,,
 soccer,espn,22350,Kruger United,,
+soccer,espn,22403,Hong Kong,,
+soccer,espn,22404,Indonesia,,
+soccer,espn,22405,Singapore,,
 soccer,espn,22408,Hammarby IF,,
 soccer,espn,22413,Tigres UANL,,
 soccer,espn,22414,Pachuca,,
@@ -8944,6 +9091,7 @@ soccer,espn,2547,KI Klaksvik,,
 soccer,espn,2550,Anorthosis,,
 soccer,espn,2551,Partizani Tirana,,
 soccer,espn,2552,FK Suduva,,
+soccer,espn,2554,Stabaek,,
 soccer,espn,2555,Linfield,,
 soccer,espn,2556,IFK Göteborg,,
 soccer,espn,256,Celtic,,
@@ -9102,6 +9250,7 @@ soccer,espn,2922,Getafe,,
 soccer,espn,2923,Palermo,,
 soccer,espn,2925,Cagliari,,
 soccer,espn,2926,Livorno,,
+soccer,espn,2927,Caen,,
 soccer,espn,293,Dover Athletic,,
 soccer,espn,2936,Östers IF,,
 soccer,espn,2942,Otelul Galati,,
@@ -9282,6 +9431,7 @@ soccer,espn,3852,Rostov,,
 soccer,espn,386,Grimsby Town,,
 soccer,espn,387,Bradford City,,
 soccer,espn,388,Coventry City,,
+soccer,espn,3885,FC Lahti,,
 soccer,espn,3887,Wealdstone,,
 soccer,espn,389,Gillingham,,
 soccer,espn,3891,Fleetwood Town,,
@@ -9761,6 +9911,7 @@ soccer,espn,6,Chacarita Juniors,,
 soccer,espn,6009,Lecco,,
 soccer,espn,6014,Yemen,,
 soccer,espn,6017,Aucas,,
+soccer,espn,602,Odds BK,,
 soccer,espn,6037,Carabobo,,
 soccer,espn,6038,Estudiantes de Mérida,,
 soccer,espn,6041,Monagas SC,,
@@ -9829,6 +9980,7 @@ soccer,espn,6723,Tajikistan,,
 soccer,espn,6724,Kyrgyz Republic,,
 soccer,espn,6725,Namibia,,
 soccer,espn,6726,Seychelles,,
+soccer,espn,6732,Valenciennes,,
 soccer,espn,6740,Fehérvár,,
 soccer,espn,6741,Drogheda United,,
 soccer,espn,6742,Valur Reykjavik,,
@@ -9859,6 +10011,8 @@ soccer,espn,6870,Kasimpasa,,
 soccer,espn,6902,Shonan Bellmare,,
 soccer,espn,6903,Tokushima Vortis,,
 soccer,espn,6907,TSV Hartberg,,
+soccer,espn,6915,Montedio Yamagata,,
+soccer,espn,6918,Vegalta Sendai,,
 soccer,espn,6927,Winthrop Eagles,,
 soccer,espn,6946,Ukraine U19,,
 soccer,espn,6978,Croatia U19,,
@@ -9959,6 +10113,8 @@ soccer,espn,7672,FC Lugano,,
 soccer,espn,7698,Neuchatel Xamax,,
 soccer,espn,7718,Concarneau,,
 soccer,espn,7719,Rodez Aveyron,,
+soccer,espn,7721,US Quevilly,,
+soccer,espn,7730,Nimes,,
 soccer,espn,7732,Dunkerque,,
 soccer,espn,7751,Serbia U21,,
 soccer,espn,7759,FC Differdange 03,,
@@ -9988,7 +10144,7 @@ soccer,espn,7944,Orebro SK,,
 soccer,espn,7998,Tampines Rovers FC,,
 soccer,espn,8,Estudiantes de La Plata,,
 soccer,espn,8040,Lion City Sailors FC,,
-soccer,espn,8089,CSU Craiova,,
+soccer,espn,8089,Universitatea Craiova,,
 soccer,espn,8102,AS Trencin,,
 soccer,espn,8109,América de Cali,,
 soccer,espn,8110,Deportes Concepcion,,
@@ -10239,27 +10395,26 @@ sphl,hockeytech,7,Roanoke Rail Yard Dawgs,2023,2023
 sphl,hockeytech,7,Roanoke Rail Yard Dawgs,2024,2024
 sphl,hockeytech,8,Quad City Storm,2019,2027
 sphl,hockeytech,9,Birmingham Bulls,2018,2027
+tpbl,tpbl,2,高雄全家海神,,
+tpbl,tpbl,3,福爾摩沙夢想家,,
+tpbl,tpbl,4,新竹御嵿攻城獅,,
+tpbl,tpbl,5,桃園台啤永豐雲豹,,
+tpbl,tpbl,6,新北中信特攻,,
+tpbl,tpbl,7,新北國王,,
+tpbl,tpbl,8,臺北台新戰神,,
 ufl,espn,112646,DC DEFENDERS,,
-ufl,espn,112646,DC Defenders,2024,2026
 ufl,espn,112647,Arlington Renegades,2024,2025
 ufl,espn,112647,Dallas Renegades,,
-ufl,espn,112647,Dallas Renegades,2026,2026
 ufl,espn,112651,St. Louis Battlehawks,,
-ufl,espn,112651,St. Louis Battlehawks,2024,2026
 ufl,espn,125957,Michigan Panthers,2024,2025
 ufl,espn,126073,Birmingham Stallions,,
 ufl,espn,126073,Birmingham Stallions,2024,2025
-ufl,espn,126073,Birmingham Stallions,2026,2026
 ufl,espn,126075,Houston Gamblers,,
-ufl,espn,126075,Houston Gamblers,2026,2026
 ufl,espn,126746,San Antonio Brahmas,2024,2025
 ufl,espn,129043,Memphis Showboats,2024,2025
 ufl,espn,132261,Columbus Aviators,,
-ufl,espn,132261,Columbus Aviators,2026,2026
 ufl,espn,132262,Louisville Kings,,
-ufl,espn,132262,Louisville Kings,2026,2026
 ufl,espn,132263,Orlando Storm,,
-ufl,espn,132263,Orlando Storm,2026,2026
 usfl,fox,birmingham-stallions,Birmingham Stallions,,
 usfl,fox,houston-gamblers,Houston Gamblers,,
 usfl,fox,memphis-showboats,Memphis Showboats,,

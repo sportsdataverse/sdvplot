@@ -1,5 +1,5 @@
 league,team_id,espn_league,display_name,location,color,alternate_color
-cfb,101442,cfb,Centenary Gentlemen,Centenary,000000,
+cfb,101442,cfb,Centenary (LA) Gentlemen,Centenary (LA),000000,
 cfb,101784,cfb,Erskine Flying Fleet,Erskine,000000,
 cfb,109,cfb,MIT Engineers,MIT,000000,
 cfb,109,mbb,MIT Engineers,MIT,000000,
@@ -9,9 +9,10 @@ cfb,11,mbb,Colorado Mesa Mavericks,Colorado Mesa,000000,
 cfb,11,wbb,Colorado Mesa Mavericks,Colorado Mesa,000000,
 cfb,110242,cfb,West Florida Argonauts,West Florida,,
 cfb,110243,cfb,UT Permian Basin Falcons,UT Permian Basin,,
-cfb,110438,cfb,Dean College Bulldogs,Dean College,,
+cfb,110254,cfb,Davenport Panthers,Davenport,,
+cfb,110438,cfb,Dean Bulldogs,Dean,,
 cfb,111674,cfb,Alvernia Golden Wolves,Alvernia,,
-cfb,111675,cfb,University of New England Nor'easters,University of New England,,
+cfb,111675,cfb,New England Nor'easters,New England,,
 cfb,112334,cfb,Franklin Pierce Ravens,Franklin Pierce,,
 cfb,112334,ncaa_mhockey,Franklin Pierce,Franklin Pierce,,
 cfb,112335,cfb,Wheeling Cardinals,Wheeling,,
@@ -22,16 +23,16 @@ cfb,122666,cfb,Barton Bulldogs,Barton,000000,
 cfb,122774,cfb,Keystone Giants,Keystone,,
 cfb,123086,cfb,North American University Stallions,North American University,,
 cfb,124179,cfb,Lincoln (CA) Oaklanders,Lincoln (CA),,
-cfb,124180,cfb,Bluefield State University Big Blue,Bluefield State University,,
+cfb,124180,cfb,Bluefield State Big Blue,Bluefield State,,
 cfb,125,cfb,Grand Valley State Lakers,Grand Valley State,000000,
 cfb,125,mbb,Grand Valley State Lakers,Grand Valley State,000000,
 cfb,125,wbb,Grand Valley State Lakers,Grand Valley State,000000,
-cfb,125974,cfb,Hilbert College Hawks,Hilbert College,,
+cfb,125974,cfb,Hilbert Hawks,Hilbert,,
 cfb,126,cfb,Kalamazoo Hornets,Kalamazoo,000000,
 cfb,126,mbb,Kalamazoo Hornets,Kalamazoo,000000,
 cfb,126,wbb,Kalamazoo Hornets,Kalamazoo,000000,
-cfb,126086,cfb,Post University Eagles,Post University,,
-cfb,127954,cfb,Eastern University Eagles,Eastern University,,
+cfb,126086,cfb,Post Eagles,Post,,
+cfb,127954,cfb,Eastern Eagles,Eastern,,
 cfb,128,cfb,Northern Michigan Wildcats,Northern Michigan,000000,
 cfb,128,mbb,Northern Michigan Wildcats,Northern Michigan,000000,
 cfb,128,ncaa_mhockey,Northern Michigan Wildcats,Northern Michigan,,
@@ -61,10 +62,10 @@ cfb,137,wbb,Missouri Western Griffons,Missouri Western,000000,
 cfb,138,cfb,Northwest Missouri State Bearcats,Northwest Missouri State,000000,
 cfb,138,mbb,Northwest Missouri State Bearcats,Northwest Missouri State,000000,
 cfb,138,wbb,Northwest Missouri State Bearcats,Northwest Missouri State,000000,
-cfb,143,cfb,Washington University-St. Louis Bears,Washington University-St. Louis,000000,
+cfb,143,cfb,Washington St. Louis Bears,Washington St. Louis,000000,
 cfb,143,mbb,Washington St. Louis Bears,Washington St. Louis,000000,
 cfb,143,wbb,Washington St. Louis Bears,Washington St. Louis,000000,
-cfb,146,cfb,Grove City College Wolverines,Grove City College,000000,
+cfb,146,cfb,Grove City Wolverines,Grove City,000000,
 cfb,146,mbb,Grove City Wolverines,Grove City,000000,
 cfb,146,wbb,Grove City Wolverines,Grove City,000000,
 cfb,173,cfb,Hartwick Hawks,Hartwick,000000,
@@ -76,7 +77,7 @@ cfb,174,wbb,Hobart College Statesmen,Hobart College,000000,
 cfb,175,cfb,Ithaca Bombers,Ithaca,000000,
 cfb,175,mbb,Ithaca Bombers,Ithaca,000000,
 cfb,175,wbb,Ithaca Bombers,Ithaca,000000,
-cfb,184,cfb,University of Rochester (NY) Yellow Jackets,University of Rochester (NY),000000,
+cfb,184,cfb,Rochester (NY) Yellow Jackets,Rochester (NY),000000,
 cfb,184,mbb,Rochester (NY) Yellow Jackets,Rochester (NY),000000,
 cfb,184,ncaa_whockey,University of Rochester (NY) Yellow Jackets,University of Rochester (NY),,
 cfb,184,wbb,Rochester (NY) Yellow Jackets,Rochester (NY),000000,
@@ -120,7 +121,7 @@ cfb,2023,wbb,Anderson (IN) Ravens,Anderson (IN),000000,
 cfb,2025,cfb,Angelo State Rams,Angelo State,000000,
 cfb,2025,mbb,Angelo State Rams,Angelo State,000000,
 cfb,2025,wbb,Angelo State Rams,Angelo State,000000,
-cfb,2028,cfb,Arkansas-Monticello Boll Weevils,Arkansas-Monticello,000000,
+cfb,2028,cfb,Arkansas Monticello Boll Weevils,Arkansas Monticello,000000,
 cfb,2028,mbb,Arkansas Monticello Boll Weevils,Arkansas Monticello,000000,
 cfb,2028,wbb,Arkansas Monticello Boll Weevils,Arkansas Monticello,000000,
 cfb,2033,cfb,Arkansas Tech Wonder Boys,Arkansas Tech,000000,
@@ -186,13 +187,13 @@ cfb,2108,wbb,Catholic Cardinals,Catholic,000000,
 cfb,2118,cfb,Central Missouri Mules,Central Missouri,000000,
 cfb,2118,mbb,Central Missouri Mules,Central Missouri,000000,
 cfb,2118,wbb,Central Missouri Mules,Central Missouri,000000,
-cfb,2119,cfb,Central State (OH) Marauders,Central State (OH),000000,
+cfb,2119,cfb,Central State Marauders,Central State,000000,
 cfb,2119,mbb,Central State Marauders,Central State,000000,
 cfb,2119,wbb,Central State Marauders,Central State,000000,
 cfb,2120,cfb,Central Washington Wildcats,Central Washington,000000,
 cfb,2120,mbb,Central Washington Wildcats,Central Washington,000000,
 cfb,2120,wbb,Central Washington Wildcats,Central Washington,000000,
-cfb,2121,cfb,Centre College Colonels,Centre College,000000,
+cfb,2121,cfb,Centre Colonels,Centre,000000,
 cfb,2121,mbb,Centre Colonels,Centre,000000,
 cfb,2121,wbb,Centre Colonels,Centre,000000,
 cfb,2122,cfb,Central Oklahoma Bronchos,Central Oklahoma,000000,
@@ -201,7 +202,7 @@ cfb,2122,wbb,Central Oklahoma Bronchos,Central Oklahoma,000000,
 cfb,2123,cfb,Chadron State Eagles,Chadron State,000000,
 cfb,2123,mbb,Chadron State Eagles,Chadron State,000000,
 cfb,2123,wbb,Chadron State Eagles,Chadron State,000000,
-cfb,2128,cfb,University Of Charleston (WV) Golden Eagles,University Of Charleston (WV),000000,
+cfb,2128,cfb,Charleston (WV) Golden Eagles,Charleston (WV),000000,
 cfb,2128,mbb,Charleston (WV) Golden Eagles,Charleston (WV),000000,
 cfb,2128,wbb,Charleston (WV) Golden Eagles,Charleston (WV),000000,
 cfb,2130,cfb,Chicago State Cougars,Chicago State,,
@@ -227,7 +228,7 @@ cfb,2171,wbb,Denison Big Red,Denison,000000,
 cfb,2188,cfb,East Stroudsburg Warriors,East Stroudsburg,000000,
 cfb,2188,mbb,East Stroudsburg Warriors,East Stroudsburg,000000,
 cfb,2188,wbb,East Stroudsburg Warriors,East Stroudsburg,000000,
-cfb,2191,cfb,East Central (OK) Tigers,East Central (OK),000000,
+cfb,2191,cfb,East Central Tigers,East Central,000000,
 cfb,2191,mbb,East Central Tigers,East Central,000000,
 cfb,2191,wbb,East Central Tigers,East Central,000000,
 cfb,2201,cfb,Eastern New Mexico Greyhounds,Eastern New Mexico,000000,
@@ -259,7 +260,7 @@ cfb,2224,wbb,Findlay Oilers,Findlay,000000,
 cfb,223,cfb,West Chester Golden Rams,West Chester,000000,
 cfb,223,mbb,West Chester Golden Rams,West Chester,000000,
 cfb,223,wbb,West Chester Golden Rams,West Chester,000000,
-cfb,2231,cfb,Fort Hays State Tigers,Fort Hays State,000000,
+cfb,2231,cfb,Fort Hays Tigers,Fort Hays,000000,
 cfb,2231,mbb,Fort Hays Tigers,Fort Hays,000000,
 cfb,2231,wbb,Fort Hays Tigers,Fort Hays,000000,
 cfb,2237,cfb,Fort Lewis Skyhawks,Fort Lewis,000000,
@@ -277,10 +278,10 @@ cfb,2249,wbb,Glenville State Pioneers,Glenville State,000000,
 cfb,2254,cfb,Grand View Vikings,Grand View,,
 cfb,2254,mbb,Grand View Vikings,Grand View,,
 cfb,2254,wbb,Grand View Vikings,Grand View,000000,
-cfb,2256,cfb,Greensboro College Pride,Greensboro College,000000,
+cfb,2256,cfb,Greensboro Pride,Greensboro,000000,
 cfb,2256,mbb,Greensboro Pride,Greensboro,000000,
 cfb,2256,wbb,Greensboro Pride,Greensboro,000000,
-cfb,2264,cfb,Harding University Bisons,Harding University,000000,
+cfb,2264,cfb,Harding Bisons,Harding,000000,
 cfb,2264,mbb,Harding Bisons,Harding,000000,
 cfb,2264,wbb,Harding Bisons,Harding,000000,
 cfb,2271,cfb,Henderson State Reddies,Henderson State,000000,
@@ -289,16 +290,16 @@ cfb,2271,wbb,Henderson State Reddies,Henderson State,000000,
 cfb,2273,cfb,Hillsdale Chargers,Hillsdale,000000,
 cfb,2273,mbb,Hillsdale Chargers,Hillsdale,000000,
 cfb,2273,wbb,Hillsdale Chargers,Hillsdale,000000,
-cfb,2274,cfb,Hiram College Terriers,Hiram College,000000,
+cfb,2274,cfb,Hiram Terriers,Hiram,000000,
 cfb,2274,mbb,Hiram Terriers,Hiram,000000,
 cfb,2274,wbb,Hiram Terriers,Hiram,000000,
-cfb,2283,cfb,Benedictine University (IL) Eagles,Benedictine University (IL),000000,
+cfb,2283,cfb,Benedictine (IL) Eagles,Benedictine (IL),000000,
 cfb,2283,mbb,Benedictine College (KS) Ravens,Benedictine College (KS),000000,
 cfb,2283,wbb,Benedictine Eagles,Benedictine,000000,
 cfb,2286,cfb,Illinois College Blueboys,Illinois College,000000,
 cfb,2286,mbb,Illinois College Blueboys,Illinois College,000000,
 cfb,2286,wbb,Illinois College Blueboys,Illinois College,000000,
-cfb,2291,cfb,Indiana-Pennsylvania Crimson Hawks,Indiana-Pennsylvania,000000,
+cfb,2291,cfb,IU Pennsylvania Crimson Hawks,IU Pennsylvania,000000,
 cfb,2291,mbb,IU Pennsylvania Crimson Hawks,IU Pennsylvania,000000,
 cfb,2291,wbb,IU Pennsylvania Crimson Hawks,IU Pennsylvania,000000,
 cfb,2292,cfb,Indianapolis Greyhounds,Indianapolis,000000,
@@ -307,7 +308,7 @@ cfb,2292,wbb,Indianapolis Greyhounds,Indianapolis,000000,
 cfb,2302,cfb,John Carroll Blue Streaks,John Carroll,000000,
 cfb,2302,mbb,John Carroll Blue Streaks,John Carroll,000000,
 cfb,2302,wbb,John Carroll Blue Streaks,John Carroll,000000,
-cfb,2304,cfb,Johnson C Smith Golden Bulls,Johnson C Smith,000000,
+cfb,2304,cfb,Johnson C. Smith Golden Bulls,Johnson C. Smith,000000,
 cfb,2304,mbb,Johnson C. Smith Golden Bulls,Johnson C. Smith,000000,
 cfb,2304,wbb,Johnson C. Smith Golden Bulls,Johnson C. Smith,000000,
 cfb,2310,cfb,Kentucky State Thorobreds,Kentucky State,000000,
@@ -319,7 +320,7 @@ cfb,2315,wbb,Kutztown Golden Bears,Kutztown,000000,
 cfb,2316,cfb,Kentucky Wesleyan Panthers,Kentucky Wesleyan,000000,
 cfb,2316,mbb,Kentucky Wesleyan Panthers,Kentucky Wesleyan,000000,
 cfb,2316,wbb,Kentucky Wesleyan Panthers,Kentucky Wesleyan,000000,
-cfb,2323,cfb,Lane Dragons,Lane,000000,
+cfb,2323,cfb,Lane College Dragons,Lane College,000000,
 cfb,2323,wbb,Lane College Dragons,Lane College,000000,
 cfb,2339,cfb,Lincoln (PA) Lions,Lincoln (PA),000000,
 cfb,2339,mbb,Lincoln (PA) Lions,Lincoln (PA),000000,
@@ -329,7 +330,7 @@ cfb,2341,wbb,LIU Brooklyn Blackbirds,LIU Brooklyn,000000,f0f0f0
 cfb,2359,cfb,Macalester Scots,Macalester,000000,
 cfb,2359,mbb,Macalester Scots,Macalester,000000,
 cfb,2359,wbb,Macalester Scots,Macalester,000000,
-cfb,2364,cfb,Minnesota State Mankato Mavericks,Minnesota State Mankato,000000,
+cfb,2364,cfb,Minnesota State Mavericks,Minnesota State,000000,
 cfb,2364,mbb,Minnesota State Mavericks,Minnesota State,000000,
 cfb,2364,ncaa_mhockey,Minnesota State Mavericks,Minnesota State,,
 cfb,2364,ncaa_whockey,Minnesota State Mavericks,Minnesota State,,
@@ -337,7 +338,7 @@ cfb,2364,wbb,Minnesota State-Mankato Mavericks,Minnesota State-Mankato,000000,
 cfb,2365,cfb,Mansfield Mountaineers,Mansfield,000000,
 cfb,2365,mbb,Mansfield Mountaineers,Mansfield,000000,
 cfb,2365,wbb,Mansfield Mountaineers,Mansfield,000000,
-cfb,2373,cfb,Maryville College (TN) Scots,Maryville College (TN),000000,
+cfb,2373,cfb,Maryville (TN) Scots,Maryville (TN),000000,
 cfb,2373,mbb,Maryville (TN) Fighting Scots,Maryville (TN),000000,
 cfb,2373,wbb,Maryville (TN) Fighting Scots,Maryville (TN),000000,
 cfb,2383,cfb,Merchant Marine Mariners,Merchant Marine,000000,
@@ -352,7 +353,7 @@ cfb,2392,cfb,Michigan Tech Huskies,Michigan Tech,000000,
 cfb,2392,mbb,Michigan Tech Huskies,Michigan Tech,000000,
 cfb,2392,ncaa_mhockey,Michigan Tech Huskies,Michigan Tech,,
 cfb,2392,wbb,Michigan Tech Huskies,Michigan Tech,000000,
-cfb,2396,cfb,Miles College Golden Bears,Miles College,000000,
+cfb,2396,cfb,Miles Golden Bears,Miles,000000,
 cfb,2396,mbb,Miles Golden Bears,Miles,000000,
 cfb,2396,wbb,Miles Golden Bears,Miles,000000,
 cfb,2398,cfb,Millsaps Majors,Millsaps,000000,
@@ -370,7 +371,7 @@ cfb,2422,wbb,Muhlenberg Mules,Muhlenberg,000000,
 cfb,2424,cfb,New Mexico Highlands Cowboys,New Mexico Highlands,000000,
 cfb,2424,mbb,New Mexico Highlands Cowboys,New Mexico Highlands,000000,
 cfb,2424,wbb,New Mexico Highlands Cowboys,New Mexico Highlands,000000,
-cfb,2438,cfb,Nebraska-Kearney Lopers,Nebraska-Kearney,000000,
+cfb,2438,cfb,Nebraska Kearney Lopers,Nebraska Kearney,000000,
 cfb,2438,mbb,Nebraska Kearney Lopers,Nebraska Kearney,000000,
 cfb,2438,wbb,Nebraska Kearney Lopers,Nebraska Kearney,000000,
 cfb,2453,cfb,North Alabama Lions,North Alabama,000000,
@@ -384,7 +385,7 @@ cfb,2477,wbb,Ohio Dominican Panthers,Ohio Dominican,000000,
 cfb,2487,cfb,Pace Setters,Pace,000000,
 cfb,2487,mbb,Pace Setters,Pace,000000,
 cfb,2487,wbb,Pace Setters,Pace,000000,
-cfb,2519,cfb,Rhodes College Lynx,Rhodes College,000000,
+cfb,2519,cfb,Rhodes Lynx,Rhodes,000000,
 cfb,2519,mbb,Rhodes Lynx,Rhodes,000000,
 cfb,2519,wbb,Rhodes Lynx,Rhodes,000000,
 cfb,2528,cfb,Rensselaer Engineers,Rensselaer,000000,
@@ -392,7 +393,7 @@ cfb,2528,mbb,Rensselaer Engineers,Rensselaer,000000,
 cfb,2528,ncaa_mhockey,Rensselaer Engineers,Rensselaer,,
 cfb,2528,ncaa_whockey,Rensselaer Engineers,Rensselaer,,
 cfb,2528,wbb,Rensselaer Engineers,Rensselaer,000000,
-cfb,255,cfb,Knox College Prairie Fire,Knox College,000000,
+cfb,255,cfb,Knox Prairie Fire,Knox,000000,
 cfb,255,mbb,Knox Prairie Fire,Knox,000000,
 cfb,255,wbb,Knox Prairie Fire,Knox,000000,
 cfb,2551,cfb,Shaw Bears,Shaw,000000,
@@ -444,7 +445,7 @@ cfb,2627,wbb,Tarleton State Texans,Tarleton State,000000,
 cfb,2644,cfb,Thiel Tomcats,Thiel,000000,
 cfb,2644,mbb,Thiel Tomcats,Thiel,000000,
 cfb,2644,wbb,Thiel Tomcats,Thiel,000000,
-cfb,2651,cfb,Trine University Thunder,Trine University,000000,
+cfb,2651,cfb,Trine Thunder,Trine,000000,
 cfb,2651,mbb,Trine Thunder,Trine,000000,
 cfb,2651,ncaa_mhockey,Trine University,Trine University,,
 cfb,2651,wbb,Trine Thunder,Trine,000000,
@@ -457,13 +458,13 @@ cfb,2657,wbb,Tuskegee Golden Tigers,Tuskegee,000000,
 cfb,2658,cfb,Texas A&M-Kingsville Javelinas,Texas A&M-Kingsville,000000,
 cfb,2658,mbb,Texas A&M-Kingsville Javelinas,Texas A&M-Kingsville,000000,
 cfb,2658,wbb,Texas A&M-Kingsville Javelinas,Texas A&M-Kingsville,000000,
-cfb,266,cfb,Beloit College Buccaneers,Beloit College,000000,
+cfb,266,cfb,Beloit Buccaneers,Beloit,000000,
 cfb,266,mbb,Beloit College Buccaneers,Beloit College,000000,
 cfb,266,wbb,Beloit College Buccaneers,Beloit College,000000,
 cfb,2676,cfb,Virginia Union Panthers,Virginia Union,000000,
 cfb,2676,mbb,Virginia Union Panthers,Virginia Union,000000,
 cfb,2676,wbb,Virginia Union Panthers,Virginia Union,000000,
-cfb,268,cfb,Lawrence University Vikings,Lawrence University,000000,
+cfb,268,cfb,Lawrence Vikings,Lawrence,000000,
 cfb,268,mbb,Lawrence Vikings,Lawrence,000000,
 cfb,268,wbb,Lawrence Vikings,Lawrence,000000,
 cfb,2682,cfb,Walsh Cavaliers,Walsh,000000,
@@ -486,44 +487,44 @@ cfb,2703,cfb,Western New Mexico Mustangs,Western New Mexico,000000,
 cfb,2703,mbb,Western New Mexico Mustangs,Western New Mexico,000000,
 cfb,2703,wbb,Western New Mexico Mustangs,Western New Mexico,000000,
 cfb,2704,cfb,West Texas A&M Buffaloes,West Texas A&M,000000,
-cfb,2704,mbb,West Texas Buffaloes,West Texas,000000,
-cfb,2704,wbb,West Texas Buffaloes,West Texas,000000,
+cfb,2704,mbb,West Texas A&M Buffaloes,West Texas A&M,000000,
+cfb,2704,wbb,West Texas A&M Buffaloes,West Texas A&M,000000,
 cfb,2706,cfb,West Virginia Tech Golden Bears,West Virginia Tech,000000,
 cfb,2706,mbb,WVU Tech Golden Bears,WVU Tech,000000,
 cfb,2706,wbb,WVU Tech Golden Bears,WVU Tech,000000,
 cfb,2707,cfb,West Virginia State Yellow Jackets,West Virginia State,000000,
 cfb,2707,mbb,W. Virginia St. Yellow Jackets,W. Virginia St.,000000,
 cfb,2707,wbb,West Virginia State Yellow Jackets,West Virginia State,000000,
-cfb,271,cfb,Wisconsin-Oshkosh Titans,Wisconsin-Oshkosh,000000,
+cfb,271,cfb,Wisconsin Oshkosh Titans,Wisconsin Oshkosh,000000,
 cfb,271,mbb,Wisconsin Oshkosh Titans,Wisconsin Oshkosh,000000,
 cfb,271,wbb,Wisconsin Oshkosh Titans,Wisconsin Oshkosh,000000,
 cfb,2714,cfb,Western Colorado Mountaineers,Western Colorado,000000,
 cfb,2714,mbb,Western State Colorado University Mountaineers,Western State Colorado University,000000,
 cfb,2714,wbb,Western Colorado Mountaineers,Western Colorado,000000,
-cfb,272,cfb,Wisconsin-Platteville Pioneers,Wisconsin-Platteville,000000,
+cfb,272,cfb,Wisconsin Platteville Pioneers,Wisconsin Platteville,000000,
 cfb,272,mbb,Wisconsin Platteville Pioneers,Wisconsin Platteville,000000,
 cfb,272,wbb,Wisconsin Platteville Pioneers,Wisconsin Platteville,000000,
-cfb,2723,cfb,Wisconsin-River Falls Falcons,Wisconsin-River Falls,000000,
+cfb,2723,cfb,Wisconsin River Falls Falcons,Wisconsin River Falls,000000,
 cfb,2723,mbb,Wisconsin River Falls Falcons,Wisconsin River Falls,000000,
 cfb,2723,wbb,Wisconsin River Falls Falcons,Wisconsin River Falls,000000,
 cfb,2733,cfb,Wilmington (OH) Fightin' Quakers,Wilmington (OH),000000,
 cfb,2733,mbb,Wilmington (OH) Fightin' Quakers,Wilmington (OH),000000,
 cfb,2733,wbb,Wilmington (OH) Fightin' Quakers,Wilmington (OH),000000,
-cfb,2738,cfb,Wisconsin-Eau Claire Blugolds,Wisconsin-Eau Claire,000000,
+cfb,2738,cfb,Wisconsin Eau Claire Blugolds,Wisconsin Eau Claire,000000,
 cfb,2738,mbb,Wisconsin Eau Claire Blugolds,Wisconsin Eau Claire,000000,
 cfb,2738,ncaa_mhockey,Wisconsin-Eau Claire Wildcats,Wisconsin-Eau Claire,,
 cfb,2738,wbb,Wisconsin Eau Claire Blugolds,Wisconsin Eau Claire,000000,
-cfb,2740,cfb,Wisconsin-Lacrosse Eagles,Wisconsin-Lacrosse,000000,
+cfb,2740,cfb,Wisconsin La Crosse Eagles,Wisconsin La Crosse,000000,
 cfb,2740,mbb,Wisconsin La Crosse Eagles,Wisconsin La Crosse,000000,
 cfb,2740,wbb,Wisconsin La Crosse Eagles,Wisconsin La Crosse,000000,
-cfb,2743,cfb,Wisconsin-Stevens Pt Pointers,Wisconsin-Stevens Pt,000000,
+cfb,2743,cfb,Wisconsin Stevens Point Pointers,Wisconsin Stevens Point,000000,
 cfb,2743,mbb,Wisconsin Stevens Point Pointers,Wisconsin Stevens Point,000000,
 cfb,2743,wbb,Wisconsin Stevens Point Pointers,Wisconsin Stevens Point,000000,
-cfb,2744,cfb,Wisconsin-Stout Blue Devils,Wisconsin-Stout,000000,
+cfb,2744,cfb,Wisconsin Stout Blue Devils,Wisconsin Stout,000000,
 cfb,2744,mbb,Wisconsin Stout Blue Devils,Wisconsin Stout,000000,
 cfb,2744,ncaa_mhockey,Wisconsin-Stout Falcons,Wisconsin-Stout,,
 cfb,2744,wbb,Wisconsin Stout Blue Devils,Wisconsin Stout,000000,
-cfb,2745,cfb,Wisconsin-Whitewater Warhawks,Wisconsin-Whitewater,000000,
+cfb,2745,cfb,Wisconsin Whitewater Warhawks,Wisconsin Whitewater,000000,
 cfb,2745,mbb,Wisconsin Whitewater Warhawks,Wisconsin Whitewater,000000,
 cfb,2745,wbb,Wisconsin Whitewater Warhawks,Wisconsin Whitewater,000000,
 cfb,2746,cfb,Wittenberg Tigers,Wittenberg,000000,
@@ -549,7 +550,7 @@ cfb,2781,cfb,Brockport Golden Eagles,Brockport,000000,
 cfb,2781,mbb,Brockport Golden Eagles,Brockport,000000,
 cfb,2781,ncaa_mhockey,Brockport State Falcons,Brockport State,,
 cfb,2781,wbb,Brockport Golden Eagles,Brockport,000000,
-cfb,2782,cfb,Cortland Red Dragons,Cortland,000000,
+cfb,2782,cfb,SUNY Cortland Red Dragons,SUNY Cortland,000000,
 cfb,2782,mbb,SUNY Cortland Red Dragons,SUNY Cortland,000000,
 cfb,2782,wbb,Cortland Red Dragons,Cortland,000000,
 cfb,2790,cfb,Albion Britons,Albion,000000,
@@ -575,10 +576,10 @@ cfb,2815,wbb,Lindenwood Lions,Lindenwood,000000,
 cfb,2816,cfb,McKendree Bearcats,McKendree,000000,
 cfb,2816,mbb,McKendree Bearcats,McKendree,000000,
 cfb,2816,wbb,McKendree Bearcats,McKendree,000000,
-cfb,2817,cfb,Minnesota State Moorhead Dragons,Minnesota State Moorhead,000000,
+cfb,2817,cfb,Minnesota St Moorhead Dragons,Minnesota St Moorhead,000000,
 cfb,2817,mbb,Minnesota St Moorhead Dragons,Minnesota St Moorhead,000000,
 cfb,2817,wbb,Minnesota St Moorhead Dragons,Minnesota St Moorhead,000000,
-cfb,2823,cfb,Northwestern Oklahoma State Rangers,Northwestern Oklahoma State,000000,
+cfb,2823,cfb,Northwestern (OK) Rangers,Northwestern (OK),000000,
 cfb,2823,mbb,Northwestern (OK) Rangers,Northwestern (OK),000000,
 cfb,2823,wbb,Northwestern (OK) Rangers,Northwestern (OK),000000,
 cfb,2825,cfb,Quincy Hawks,Quincy,000000,
@@ -587,7 +588,7 @@ cfb,2825,wbb,Quincy Hawks,Quincy,000000,
 cfb,2828,cfb,Shenandoah Hornets,Shenandoah,000000,
 cfb,2828,mbb,Shenandoah Hornets,Shenandoah,000000,
 cfb,2828,wbb,Shenandoah Hornets,Shenandoah,000000,
-cfb,2830,cfb,St. Anselm Hawks,St. Anselm,000000,
+cfb,2830,cfb,Saint Anselm Hawks,Saint Anselm,000000,
 cfb,2830,mbb,Saint Anselm Hawks,Saint Anselm,000000,
 cfb,2830,ncaa_mhockey,St. Anselm Hawks,St. Anselm,,
 cfb,2830,ncaa_whockey,St. Anselm Hawks,St. Anselm,,
@@ -638,7 +639,7 @@ cfb,2880,wbb,Missouri Baptist Spartans,Missouri Baptist,000000,
 cfb,2882,cfb,UNC Pembroke Braves,UNC Pembroke,000000,
 cfb,2882,mbb,UNC Pembroke Braves,UNC Pembroke,000000,
 cfb,2882,wbb,UNC Pembroke Braves,UNC Pembroke,000000,
-cfb,2886,cfb,Northwood (MI) Timberwolves,Northwood (MI),000000,
+cfb,2886,cfb,Northwood Timberwolves,Northwood,000000,
 cfb,2886,mbb,Northwood Timberwolves,Northwood,000000,
 cfb,2886,wbb,Northwood Timberwolves,Northwood,000000,
 cfb,2888,cfb,Ouachita Baptist Tigers,Ouachita Baptist,000000,
@@ -664,7 +665,7 @@ cfb,291,wbb,Methodist Monarchs,Methodist,000000,
 cfb,2911,cfb,William Jewell Cardinals,William Jewell,000000,
 cfb,2911,mbb,William Jewell Cardinals,William Jewell,000000,
 cfb,2911,wbb,William Jewell Cardinals,William Jewell,000000,
-cfb,2913,cfb,Brevard College Tornados,Brevard College,000000,
+cfb,2913,cfb,Brevard Tornados,Brevard,000000,
 cfb,2913,mbb,Brevard Tornados,Brevard,000000,
 cfb,2913,wbb,Brevard Tornados,Brevard,000000,
 cfb,2919,cfb,Monmouth (IL) Fighting Scots,Monmouth (IL),000000,
@@ -675,10 +676,10 @@ cfb,292,mbb,UT Rio Grande Valley Vaqueros,UT Rio Grande Valley,dc6000,e1732d
 cfb,2927,cfb,Southwestern Oklahoma State Bulldogs,Southwestern Oklahoma State,000000,
 cfb,2927,mbb,Southwestern Oklahoma State Bulldogs,Southwestern Oklahoma State,000000,
 cfb,2927,wbb,Southwestern Oklahoma State Bulldogs,Southwestern Oklahoma State,000000,
-cfb,293,cfb,Castleton Spartans,Castleton,000000,
+cfb,293,cfb,Vermont State Castleton Spartans,Vermont State Castleton,000000,
 cfb,293,mbb,Vermont State Spartans,Vermont State,000000,
 cfb,293,wbb,Castleton State Spartans,Castleton State,000000,
-cfb,2938,cfb,Huntingdon College (AL) Hawks,Huntingdon College (AL),000000,
+cfb,2938,cfb,Huntingdon Hawks,Huntingdon,000000,
 cfb,2938,mbb,Huntingdon Hawks,Huntingdon,000000,
 cfb,2938,wbb,Huntingdon Hawks,Huntingdon,000000,
 cfb,2940,cfb,Livingstone Blue Bears,Livingstone,000000,
@@ -704,12 +705,12 @@ cfb,2986,wbb,Fairmont State Falcons,Fairmont State,000000,
 cfb,306,cfb,Illinois Wesleyan Titans,Illinois Wesleyan,000000,
 cfb,306,mbb,Illinois Wesleyan Titans,Illinois Wesleyan,000000,
 cfb,306,wbb,Illinois Wesleyan Titans,Illinois Wesleyan,000000,
-cfb,3066,cfb,Concordia-St. Paul Golden Bears,Concordia-St. Paul,000000,
+cfb,3066,cfb,Concordia St. Paul Golden Bears,Concordia St. Paul,000000,
 cfb,3066,mbb,Concordia St. Paul Golden Bears,Concordia St. Paul,000000,
 cfb,3066,wbb,Concordia St. Paul Golden Bears,Concordia St. Paul,000000,
-cfb,3071,cfb,North Central College Cardinals,North Central College,000000,
-cfb,3071,mbb,North Central College Cardinals,North Central College,000000,
-cfb,3071,wbb,North Central College Cardinals,North Central College,000000,
+cfb,3071,cfb,North Central (IL) Cardinals,North Central (IL),000000,
+cfb,3071,mbb,North Central (IL) Cardinals,North Central (IL),000000,
+cfb,3071,wbb,North Central (IL) Cardinals,North Central (IL),000000,
 cfb,308,cfb,Ashland Eagles,Ashland,000000,
 cfb,308,mbb,Ashland Eagles,Ashland,000000,
 cfb,308,wbb,Ashland Eagles,Ashland,000000,
@@ -718,7 +719,7 @@ cfb,3101,mbb,Utah Tech Trailblazers,Utah Tech,000000,
 cfb,3101,wbb,Utah Tech Trailblazers,Utah Tech,000000,
 cfb,3110,cfb,SUNY Morrisville Mustangs,SUNY Morrisville,000000,
 cfb,3112,cfb,Christopher Newport Captains,Christopher Newport,000000,
-cfb,3162,cfb,Alfred State College Pioneers,Alfred State College,000000,
+cfb,3162,cfb,Alfred State Pioneers,Alfred State,000000,
 cfb,317,cfb,Marietta Pioneers,Marietta,000000,
 cfb,317,mbb,Marietta Pioneers,Marietta,000000,
 cfb,317,wbb,Marietta Pioneers,Marietta,000000,
@@ -740,7 +741,7 @@ cfb,341,wbb,Frostburg State Bobcats,Frostburg State,000000,
 cfb,352,cfb,Kenyon Owls,Kenyon,000000,
 cfb,352,mbb,Kenyon Lords,Kenyon,000000,
 cfb,352,wbb,Kenyon Lords,Kenyon,000000,
-cfb,354,cfb,Olivet College Comets,Olivet College,000000,
+cfb,354,cfb,Olivet Comets,Olivet,000000,
 cfb,354,mbb,Olivet Comets,Olivet,000000,
 cfb,354,wbb,Olivet Comets,Olivet,000000,
 cfb,359,cfb,Otterbein Cardinals,Otterbein,000000,
@@ -752,7 +753,7 @@ cfb,365,wbb,Alfred Saxons,Alfred,000000,
 cfb,367,cfb,Gannon Golden Knights,Gannon,000000,
 cfb,367,mbb,Gannon Golden Knights,Gannon,000000,
 cfb,367,wbb,Gannon Golden Knights,Gannon,000000,
-cfb,374,cfb,St. John Fisher University Cardinals,St. John Fisher University,000000,
+cfb,374,cfb,St. John Fisher Cardinals,St. John Fisher,000000,
 cfb,374,mbb,St. John Fisher Cardinals,St. John Fisher,000000,
 cfb,374,wbb,St. John Fisher Cardinals,St. John Fisher,000000,
 cfb,375,cfb,St. Scholastica Saints,St. Scholastica,000000,
@@ -773,12 +774,12 @@ cfb,390,mbb,Utica Pioneers,Utica,000000,
 cfb,391,cfb,Oberlin Yeomen,Oberlin,000000,
 cfb,391,mbb,Oberlin Yeomen,Oberlin,000000,
 cfb,391,wbb,Oberlin Yeomen,Oberlin,000000,
-cfb,396,cfb,Wheaton Thunder,Wheaton,000000,
+cfb,396,cfb,Wheaton (IL) Thunder,Wheaton (IL),000000,
 cfb,396,mbb,Wheaton (IL) Thunder,Wheaton (IL),000000,
 cfb,417,cfb,Gallaudet Bison,Gallaudet,000000,
 cfb,417,mbb,Gallaudet Bison,Gallaudet,000000,
 cfb,417,wbb,Gallaudet Bison,Gallaudet,000000,
-cfb,418,cfb,Hendrix College Warriors,Hendrix College,,
+cfb,418,cfb,Hendrix Warriors,Hendrix,,
 cfb,418,mbb,Hendrix Warriors,Hendrix,,
 cfb,418,wbb,Hendrix Warriors,Hendrix,,
 cfb,424,cfb,Capital Comets,Capital,000000,
@@ -794,7 +795,7 @@ cfb,437,cfb,Lake Erie Storm,Lake Erie,000000,
 cfb,437,mbb,Lake Erie Storm,Lake Erie,000000,
 cfb,437,wbb,Lake Erie Storm,Lake Erie,000000,
 cfb,446,cfb,Martin Luther Knights,Martin Luther,000000,
-cfb,452,cfb,Endicott College Gulls,Endicott College,000000,
+cfb,452,cfb,Endicott Gulls,Endicott,000000,
 cfb,455,cfb,West Virginia Wesleyan Bobcats,West Virginia Wesleyan,000000,
 cfb,455,mbb,West Virginia Wesleyan Bobcats,West Virginia Wesleyan,000000,
 cfb,455,wbb,West Virginia Wesleyan Bobcats,West Virginia Wesleyan,000000,
@@ -808,7 +809,7 @@ cfb,512,wbb,Dakota State Trojans,Dakota State,000000,
 cfb,530,cfb,Graceland University Graceland,Graceland University,000000,
 cfb,530,mbb,GRACELAND,Graceland,000000,
 cfb,530,wbb,GRACELAND,Graceland,000000,
-cfb,548,cfb,LaGrange College Panthers,LaGrange College,000000,
+cfb,548,cfb,LaGrange Panthers,LaGrange,000000,
 cfb,548,mbb,LaGrange Panthers,LaGrange,000000,
 cfb,548,wbb,LaGrange Panthers,LaGrange,000000,
 cfb,559,cfb,University of Mary Marauders,University of Mary,000000,
@@ -818,7 +819,7 @@ cfb,568,cfb,Minot State Beavers,Minot State,000000,
 cfb,568,mbb,Minot State Beavers,Minot State,000000,
 cfb,568,wbb,Minot State Beavers,Minot State,000000,
 cfb,583,cfb,Northwestern (MN) Eagles,Northwestern (MN),000000,
-cfb,60,cfb,Morehouse College Maroon Tigers,Morehouse College,000000,
+cfb,60,cfb,Morehouse Maroon Tigers,Morehouse,000000,
 cfb,60,mbb,Morehouse Maroon Tigers,Morehouse,000000,
 cfb,60,wbb,Morehouse Maroon Tigers,Morehouse,000000,
 cfb,611,cfb,Seton Hill Griffins,Seton Hill,000000,
@@ -826,7 +827,7 @@ cfb,611,wbb,Seton Hill Griffins,Seton Hill,000000,
 cfb,613,cfb,South Dakota Mines Hardrockers,South Dakota Mines,000000,
 cfb,613,mbb,South Dakota St School Of Mines Hardrockers,South Dakota St School Of Mines,000000,
 cfb,613,wbb,South Dakota Mines Hardrockers,South Dakota Mines,000000,
-cfb,6353,cfb,Lakeland University Muskies,Lakeland University,,
+cfb,6353,cfb,Lakeland Muskies,Lakeland,,
 cfb,65,cfb,Grinnell Pioneers,Grinnell,000000,
 cfb,65,mbb,Grinnell Pioneers,Grinnell,000000,
 cfb,65,wbb,Grinnell Pioneers,Grinnell,000000,
@@ -849,7 +850,7 @@ cfb,81,wbb,Springfield Pride,Springfield,000000,
 cfb,83,cfb,DePauw Tigers,DePauw,000000,
 cfb,83,mbb,DePauw Tigers,DePauw,000000,
 cfb,83,wbb,DePauw Tigers,DePauw,000000,
-cfb,89,cfb,Wabash College Little Giants,Wabash College,000000,
+cfb,89,cfb,Wabash Little Giants,Wabash,000000,
 cfb,89,mbb,Wabash Little Giants,Wabash,000000,
 cfb,89,wbb,Wabash Little Giants,Wabash,000000,
 cfb,90,cfb,Pittsburg State Gorillas,Pittsburg State,000000,
@@ -877,7 +878,6 @@ mbb,2385,mbb,Mercyhurst Lakers,Mercyhurst,000000,
 mbb,2385,ncaa_mhockey,Mercyhurst Lakers,Mercyhurst,,
 mbb,2385,ncaa_whockey,Mercyhurst Lakers,Mercyhurst,,
 mbb,2385,wbb,Mercyhurst Lakers,Mercyhurst,000000,
-mbb,2511,mbb,Queens University Royals,Queens University,192C66,857040
 mbb,2598,mbb,Saint Francis Red Wolves,Saint Francis,a20012,000000
 mbb,2627,cfb,Tarleton State Texans,Tarleton State,000000,
 mbb,2627,mbb,Tarleton State Texans,Tarleton State,000000,
@@ -1132,7 +1132,7 @@ ncaa_mhockey,2144,cfb,Colorado College Tigers,Colorado College,000000,
 ncaa_mhockey,2144,mbb,Colorado College Tigers,Colorado College,000000,
 ncaa_mhockey,2144,ncaa_mhockey,Colorado College Tigers,Colorado College,,
 ncaa_mhockey,2144,wbb,Colorado College Tigers,Colorado College,000000,
-ncaa_mhockey,2152,cfb,Concordia-Moorhead Cobbers,Concordia-Moorhead,701d45,ffffff
+ncaa_mhockey,2152,cfb,Concordia (MN) Cobbers,Concordia (MN),701d45,ffffff
 ncaa_mhockey,2152,ncaa_mhockey,Concordia Moorhead Falcons,Concordia Moorhead,,
 ncaa_mhockey,2172,mbb,Denver Pioneers,Denver,98002e,a8996e
 ncaa_mhockey,2172,ncaa_mhockey,Denver Pioneers,Denver,,
@@ -1152,7 +1152,7 @@ ncaa_mhockey,2335,cfb,Liberty Flames,Liberty,0a254e,b72025
 ncaa_mhockey,2335,ncaa_mhockey,Liberty Flames,Liberty,,
 ncaa_mhockey,2349,cfb,UMass Lowell River Hawks,UMass Lowell,000000,cf1f2f
 ncaa_mhockey,2349,ncaa_mhockey,UMass Lowell  River Hawks,UMass Lowell ,,
-ncaa_mhockey,2364,cfb,Minnesota State Mankato Mavericks,Minnesota State Mankato,000000,
+ncaa_mhockey,2364,cfb,Minnesota State Mavericks,Minnesota State,000000,
 ncaa_mhockey,2364,mbb,Minnesota State Mavericks,Minnesota State,000000,
 ncaa_mhockey,2364,ncaa_mhockey,Minnesota State Mavericks,Minnesota State,,
 ncaa_mhockey,2364,ncaa_whockey,Minnesota State Mavericks,Minnesota State,,
@@ -1194,7 +1194,7 @@ ncaa_mhockey,260,ncaa_whockey,Saint Michael's Purple Knights,Saint Michael's,,
 ncaa_mhockey,260,wbb,Saint Michael's Purple Knights,Saint Michael's,000000,
 ncaa_mhockey,261,mbb,Vermont Catamounts,Vermont,154734,ffc72c
 ncaa_mhockey,261,ncaa_mhockey,Vermont Catamounts,Vermont,,
-ncaa_mhockey,2651,cfb,Trine University Thunder,Trine University,000000,
+ncaa_mhockey,2651,cfb,Trine Thunder,Trine,000000,
 ncaa_mhockey,2651,mbb,Trine Thunder,Trine,000000,
 ncaa_mhockey,2651,ncaa_mhockey,Trine University,Trine University,,
 ncaa_mhockey,2651,wbb,Trine Thunder,Trine,000000,
@@ -1202,11 +1202,11 @@ ncaa_mhockey,2711,cfb,Western Michigan Broncos,Western Michigan,532e1f,f1c500
 ncaa_mhockey,2711,ncaa_mhockey,Western Michigan Broncos,Western Michigan,,
 ncaa_mhockey,2731,cfb,Williams Ephs,Williams,500082,ffbe0a
 ncaa_mhockey,2731,ncaa_mhockey,Williams Falcons,Williams,,
-ncaa_mhockey,2738,cfb,Wisconsin-Eau Claire Blugolds,Wisconsin-Eau Claire,000000,
+ncaa_mhockey,2738,cfb,Wisconsin Eau Claire Blugolds,Wisconsin Eau Claire,000000,
 ncaa_mhockey,2738,mbb,Wisconsin Eau Claire Blugolds,Wisconsin Eau Claire,000000,
 ncaa_mhockey,2738,ncaa_mhockey,Wisconsin-Eau Claire Wildcats,Wisconsin-Eau Claire,,
 ncaa_mhockey,2738,wbb,Wisconsin Eau Claire Blugolds,Wisconsin Eau Claire,000000,
-ncaa_mhockey,2744,cfb,Wisconsin-Stout Blue Devils,Wisconsin-Stout,000000,
+ncaa_mhockey,2744,cfb,Wisconsin Stout Blue Devils,Wisconsin Stout,000000,
 ncaa_mhockey,2744,mbb,Wisconsin Stout Blue Devils,Wisconsin Stout,000000,
 ncaa_mhockey,2744,ncaa_mhockey,Wisconsin-Stout Falcons,Wisconsin-Stout,,
 ncaa_mhockey,2744,wbb,Wisconsin Stout Blue Devils,Wisconsin Stout,000000,
@@ -1233,7 +1233,7 @@ ncaa_mhockey,2815,mbb,Lindenwood Lions,Lindenwood,000000,
 ncaa_mhockey,2815,ncaa_mhockey,Lindenwood Lions,Lindenwood,,
 ncaa_mhockey,2815,ncaa_whockey,Lindenwood Lions,Lindenwood,,
 ncaa_mhockey,2815,wbb,Lindenwood Lions,Lindenwood,000000,
-ncaa_mhockey,2830,cfb,St. Anselm Hawks,St. Anselm,000000,
+ncaa_mhockey,2830,cfb,Saint Anselm Hawks,Saint Anselm,000000,
 ncaa_mhockey,2830,mbb,Saint Anselm Hawks,Saint Anselm,000000,
 ncaa_mhockey,2830,ncaa_mhockey,St. Anselm Hawks,St. Anselm,,
 ncaa_mhockey,2830,ncaa_whockey,St. Anselm Hawks,St. Anselm,,
@@ -1447,7 +1447,7 @@ ncaa_whockey,225,ncaa_whockey,Brown Bears,Brown,,
 ncaa_whockey,2341,cfb,Long Island University Sharks,Long Island University,,
 ncaa_whockey,2341,ncaa_whockey,Long Island University,Long Island University,,
 ncaa_whockey,2341,wbb,LIU Brooklyn Blackbirds,LIU Brooklyn,000000,f0f0f0
-ncaa_whockey,2364,cfb,Minnesota State Mankato Mavericks,Minnesota State Mankato,000000,
+ncaa_whockey,2364,cfb,Minnesota State Mavericks,Minnesota State,000000,
 ncaa_whockey,2364,mbb,Minnesota State Mavericks,Minnesota State,000000,
 ncaa_whockey,2364,ncaa_mhockey,Minnesota State Mavericks,Minnesota State,,
 ncaa_whockey,2364,ncaa_whockey,Minnesota State Mavericks,Minnesota State,,
@@ -1499,7 +1499,7 @@ ncaa_whockey,2815,mbb,Lindenwood Lions,Lindenwood,000000,
 ncaa_whockey,2815,ncaa_mhockey,Lindenwood Lions,Lindenwood,,
 ncaa_whockey,2815,ncaa_whockey,Lindenwood Lions,Lindenwood,,
 ncaa_whockey,2815,wbb,Lindenwood Lions,Lindenwood,000000,
-ncaa_whockey,2830,cfb,St. Anselm Hawks,St. Anselm,000000,
+ncaa_whockey,2830,cfb,Saint Anselm Hawks,Saint Anselm,000000,
 ncaa_whockey,2830,mbb,Saint Anselm Hawks,Saint Anselm,000000,
 ncaa_whockey,2830,ncaa_mhockey,St. Anselm Hawks,St. Anselm,,
 ncaa_whockey,2830,ncaa_whockey,St. Anselm Hawks,St. Anselm,,
@@ -1601,6 +1601,7 @@ soccer,10606,soccer,Australia U20,Australia U20,2a2d7c,ed2f31
 soccer,10615,soccer,Egypt U20,Egypt U20,D20300,000000
 soccer,10618,soccer,Excelsior Maassluis,Excelsior Maassluis,0000ff,ffffff
 soccer,10629,soccer,Cultural Leonesa,Cultural Leonesa,000000,C60000
+soccer,10675,soccer,Versailles 78,Versailles 78,000000,C60000
 soccer,10678,soccer,Pau,Pau,0070b1,f3cf56
 soccer,1068,soccer,Atlético Madrid,Atlético Madrid,ca3624,000000
 soccer,10691,soccer,Les Herbiers,Les Herbiers,000000,C60000
@@ -1622,7 +1623,7 @@ soccer,11139,soccer,Sudtirol,Sudtirol,000000,C60000
 soccer,11143,soccer,Melbourne City FC,Melbourne City FC,87cefa,fafafc
 soccer,11170,soccer,VV Katwijk,VV Katwijk,F7AA25,000000
 soccer,112,soccer,Lazio,Lazio,74bde7,FFFFFF
-soccer,11268,soccer,São Bernardo,São Bernardo,000000,C60000
+soccer,11268,soccer,São Bernardo,São Bernardo,FFD700,000000
 soccer,113,soccer,Lecce,Lecce,FCED0B,08305d
 soccer,11336,soccer,Krasnodar,Krasnodar,03501b,eaeaea
 soccer,11337,soccer,Colombia,Colombia,fbd632,21418c
@@ -1649,6 +1650,7 @@ soccer,11706,soccer,Viktoria Plzen,Viktoria Plzen,0000dd,000000
 soccer,11766,soccer,Puerto Rico,Puerto Rico,0537e4,C60000
 soccer,118,soccer,Udinese,Udinese,19161D,0F1C3F
 soccer,11808,soccer,Sao Tome and Principe,Sao Tome and Principe,009739,FFD100
+soccer,11880,soccer,FC Chambly,FC Chambly,000000,C60000
 soccer,11884,soccer,Red Star FC 93,Red Star FC 93,000000,C60000
 soccer,11895,soccer,Bourg-Peronnas,Bourg-Peronnas,000000,C60000
 soccer,119,soccer,Hellas Verona,Hellas Verona,00239c,ffffff
@@ -1729,7 +1731,7 @@ soccer,131282,soccer,Génesis PN,Génesis PN,1264A3,FFDE21
 soccer,131295,soccer,Internacional Santa Tecla,Internacional Santa Tecla,000000,C60000
 soccer,131300,soccer,West Florida Argonauts,West Florida,000000,C60000
 soccer,131361,soccer,Siwelele,Siwelele,057932,ffffff
-soccer,131393,soccer,CD Tenerife,CD Tenerife,3366CC,3366CC
+soccer,131393,soccer,Tenerife,Tenerife,008bc4,1a1a1a
 soccer,131397,soccer,HERA United,HERA United,ffffff,000080
 soccer,131423,soccer,OH Leuven,Oud-Heverlee Leuven,601870,0b6623
 soccer,131428,soccer,De Graafschap,De Graafschap,0000d4,307B64
@@ -1743,6 +1745,7 @@ soccer,131453,soccer,Sporting Jax,Sporting Jax,00ADEE,FFAC3E
 soccer,131454,soccer,Carolina Ascent FC,Carolina Ascent FC,F79400,BD7DB6
 soccer,131455,soccer,Tampa Bay Sun FC,Tampa Bay Sun FC,041E42,FBDF49
 soccer,131494,soccer,Macclesfield FC,Macclesfield FC,01153E,ffffff
+soccer,131499,soccer,Chad,Chad,000000,C60000
 soccer,13150,soccer,Nizhny Novgorod,Nizhny Novgorod,000000,C60000
 soccer,131552,soccer,Örgryte IS,Örgryte IS,000000,000000
 soccer,131553,soccer,United States U21,United States U21,213065,d42339
@@ -1783,7 +1786,9 @@ soccer,131750,soccer,Argentina U17,Argentina U17,74acdf,173E69
 soccer,131751,soccer,Australia U17,Australia U17,FFCD00,FFCD00
 soccer,131752,soccer,Venezuela U17,Venezuela U17,d02a36,f7d531
 soccer,131753,soccer,West Florida Argonauts,West Florida,000000,C60000
+soccer,131759,soccer,Palestine,Palestine,CE1126,007A3D
 soccer,131762,soccer,Fiji,Fiji,ffffff,000000
+soccer,131763,soccer,Myanmar,Myanmar,E70000,34B233
 soccer,131784,soccer,New Caledonia,New Caledonia,000000,000000
 soccer,131790,soccer,Inter de San Carlos,Inter de San Carlos,000000,C60000
 soccer,131835,soccer,Deportivo San Pedro,Deportivo San Pedro,000000,C60000
@@ -1820,6 +1825,11 @@ soccer,133990,soccer,Atlas,Atlas,EF0107,e1e1e1
 soccer,133991,soccer,Puebla,Puebla,ffffff,0032a8
 soccer,133992,soccer,Atlético de San Luis,Atlético de San Luis,EF0107,dfa829
 soccer,134,soccer,VfB Stuttgart,VfB Stuttgart,ffffff,DA0308
+soccer,134155,soccer,Central African Republic,Central African Republic,071d49,ea2300
+soccer,134156,soccer,Gabon,Gabon,00843d,4664B2
+soccer,134157,soccer,Sao Tome E Principe,Sao Tome E Principe,000000,C60000
+soccer,134158,soccer,Congo,Congo,000000,C60000
+soccer,134172,soccer,Dominican Republic U17,Dominican Republic U17,002d62,ce1127
 soccer,13450,soccer,Waasland-Beveren,Waasland-Beveren,f2ff00,ffd32e
 soccer,13481,soccer,Metropolitanos,Metropolitanos,000000,C60000
 soccer,135,soccer,TSV 1860 Munich,TSV 1860 Munich,1a1a1a,1a1a1a
@@ -2093,6 +2103,7 @@ soccer,18849,soccer,UIC Flames,UIC,AC1E2D,041E42
 soccer,18851,soccer,Bengaluru FC,Bengaluru FC,0000fd,C60000
 soccer,18885,soccer,Hereford F.C.,Hereford F.C.,000000,C60000
 soccer,18889,soccer,Croatia,Croatia,ff0000,ffffff
+soccer,18891,soccer,Jordan,Jordan,E70000,000000
 soccer,18894,soccer,Punjab FC,Punjab FC,8f171a,ffc80b
 soccer,18896,soccer,Gokulam Kerala FC,Gokulam Kerala FC,000000,C60000
 soccer,189,soccer,New England Revolution,New England Revolution,022166,ce0e2d
@@ -2118,6 +2129,7 @@ soccer,19195,soccer,Deportes Limache,Deportes Limache,000000,C60000
 soccer,19197,soccer,Deportes Recoleta,Deportes Recoleta,FFFFFF,800080
 soccer,19198,soccer,Deportes Santa Cruz,Deportes Santa Cruz,000000,C60000
 soccer,19208,soccer,Türkiye U21,Türkiye U21,E70000,ffffff
+soccer,19209,soccer,Japan U21,Japan U21,000000,C60000
 soccer,19212,soccer,South Korea U21,South Korea U21,000000,C60000
 soccer,19213,soccer,Scotland U21,Scotland U21,1a2d69,ffec00
 soccer,19243,soccer,Drita Gjilan,Drita Gjilan,000000,C60000
@@ -2694,6 +2706,7 @@ soccer,21214,soccer,Leeds United,Leeds United,ffe003,0060a9
 soccer,21218,soccer,AFC Wimbledon,AFC Wimbledon,000000,e30613
 soccer,213,soccer,Venezuela,Venezuela,d02a36,f7d531
 soccer,21300,soccer,Charlotte FC,Charlotte FC,0085ca,000000
+soccer,21301,soccer,Tunisia,Tunisia,D20300,000000
 soccer,21302,soccer,Algeria,Algeria,5bbd19,000000
 soccer,21313,soccer,Sportivo Ameliano,Sportivo Ameliano,000000,C60000
 soccer,21314,soccer,ADT,ADT,000000,C60000
@@ -2833,7 +2846,10 @@ soccer,22022,soccer,Al Qadsiah,Al Qadsiah,ffd700,C60000
 soccer,22023,soccer,Al Najma,Al Najma,015617,000000
 soccer,22028,soccer,Al Kholood,Al Kholood,008000,C60000
 soccer,22029,soccer,Al Orobah,Al Orobah,008000,fffd8d
+soccer,22034,soccer,Lebanon,Lebanon,E70000,ffffff
+soccer,22036,soccer,Malaysia,Malaysia,ffd933,23449c
 soccer,22060,soccer,Malawi,Malawi,D20300,ffffff
+soccer,22061,soccer,Seychelles,Seychelles,000000,C60000
 soccer,22064,soccer,AVS,AVS,C60000,FFFFFF
 soccer,221,soccer,Club Atlético Morelia,Club Atlético Morelia,ffd011,212121
 soccer,22130,soccer,Spokane Velocity FC,Spokane Velocity FC,0093b2,f4f4f4
@@ -2854,7 +2870,7 @@ soccer,22239,soccer,Mali U23,Mali U23,000000,C60000
 soccer,22240,soccer,Ukraine U23,Ukraine U23,ffd500,005bbb
 soccer,22241,soccer,Israel U23,Israel U23,2f4fa2,ffffff
 soccer,22257,soccer,Denmark U19,Denmark U19,d02a3e,ffffff
-soccer,22266,soccer,Uzbekistan U23,Uzbekistan U23,000000,C60000
+soccer,22266,soccer,Uzbekistan U23,Uzbekistan U23,ffffff,0072CE
 soccer,22267,soccer,Guinea U23,Guinea U23,000000,C60000
 soccer,22269,soccer,Lommel SK,Lommel SK,2d8322,FFFFFF
 soccer,22271,soccer,Akron Tolyatti,Akron Tolyatti,000000,C60000
@@ -2871,6 +2887,9 @@ soccer,22330,soccer,Cacahuatique,Cacahuatique,000000,C60000
 soccer,22344,soccer,Auckland FC,Auckland FC,000000,0900FF
 soccer,22348,soccer,Durban City,Durban City,000000,C60000
 soccer,22350,soccer,Kruger United,Kruger United,000000,C60000
+soccer,22403,soccer,Hong Kong,Hong Kong,000000,C60000
+soccer,22404,soccer,Indonesia,Indonesia,000000,C60000
+soccer,22405,soccer,Singapore,Singapore,000000,C60000
 soccer,22408,soccer,Hammarby IF,Hammarby IF,ffcc00,007a43
 soccer,22413,soccer,Tigres UANL,Tigres UANL,ffd011,0000ff
 soccer,22414,soccer,Pachuca,Pachuca,001C58,02b0d0
@@ -2937,6 +2956,7 @@ soccer,2547,soccer,KI Klaksvik,KI Klaksvik,000000,c60000
 soccer,2550,soccer,Anorthosis,Anorthosis,0000ff,ffffff
 soccer,2551,soccer,Partizani Tirana,Partizani Tirana,000000,000000
 soccer,2552,soccer,FK Suduva,FK Suduva,FF0000,000000
+soccer,2554,soccer,Stabaek,Stabaek,000000,000000
 soccer,2555,soccer,Linfield,Linfield,000000,000000
 soccer,2556,soccer,IFK Göteborg,IFK Göteborg,fabd00,214a99
 soccer,256,soccer,Celtic,Celtic,009921,f9e900
@@ -3095,6 +3115,7 @@ soccer,2922,soccer,Getafe,Getafe,0000ff,7F1734
 soccer,2923,soccer,Palermo,Palermo,F9BED4,fafafc
 soccer,2925,soccer,Cagliari,Cagliari,282846,ffffff
 soccer,2926,soccer,Livorno,Livorno,A9414C,1a1a1a
+soccer,2927,soccer,Caen,Caen,ef2f24,fe5c55
 soccer,293,soccer,Dover Athletic,Dover Athletic,ffffff,ffd700
 soccer,2936,soccer,Östers IF,Östers IF,FFD700,55aaff
 soccer,2942,soccer,Otelul Galati,Otelul Galati,000000,000000
@@ -3275,6 +3296,7 @@ soccer,3852,soccer,Rostov,Rostov,000054,ffff00
 soccer,386,soccer,Grimsby Town,Grimsby Town,1a1a1a,0e00f7
 soccer,387,soccer,Bradford City,Bradford City,890000,ffffff
 soccer,388,soccer,Coventry City,Coventry City,87cced,ffffff
+soccer,3885,soccer,FC Lahti,FC Lahti,000000,000000
 soccer,3887,soccer,Wealdstone,Wealdstone,000000,000000
 soccer,389,soccer,Gillingham,Gillingham,000099,C60000
 soccer,3891,soccer,Fleetwood Town,Fleetwood Town,C8142F,ffff00
@@ -3754,6 +3776,7 @@ soccer,6,soccer,Chacarita Juniors,Chacarita Juniors,000000,000000
 soccer,6009,soccer,Lecco,Lecco,0000ff,0000ff
 soccer,6014,soccer,Yemen,Yemen,CE1126,000000
 soccer,6017,soccer,Aucas,Aucas,CA1524,000000
+soccer,602,soccer,Odds BK,Odds BK,000000,ffffff
 soccer,6037,soccer,Carabobo,Carabobo,000169,753000
 soccer,6038,soccer,Estudiantes de Mérida,Estudiantes de Mérida,E32637,000000
 soccer,6041,soccer,Monagas SC,Monagas SC,212121,000000
@@ -3822,6 +3845,7 @@ soccer,6723,soccer,Tajikistan,Tajikistan,E70000,006600
 soccer,6724,soccer,Kyrgyz Republic,Kyrgyz Republic,E70000,E70000
 soccer,6725,soccer,Namibia,Namibia,D20300,FFCE00
 soccer,6726,soccer,Seychelles,Seychelles,002F6C,D92323
+soccer,6732,soccer,Valenciennes,Valenciennes,ef2f24,6000bf
 soccer,6740,soccer,Fehérvár,Fehérvár,000000,000000
 soccer,6741,soccer,Drogheda United,Drogheda United,000000,000000
 soccer,6742,soccer,Valur Reykjavik,Valur Reykjavik,000000,000000
@@ -3852,6 +3876,8 @@ soccer,6870,soccer,Kasimpasa,Kasimpasa,000000,000000
 soccer,6902,soccer,Shonan Bellmare,Shonan Bellmare,000000,000000
 soccer,6903,soccer,Tokushima Vortis,Tokushima Vortis,000000,000000
 soccer,6907,soccer,TSV Hartberg,TSV Hartberg,000000,000000
+soccer,6915,soccer,Montedio Yamagata,Montedio Yamagata,000000,000000
+soccer,6918,soccer,Vegalta Sendai,Vegalta Sendai,000000,000000
 soccer,6927,soccer,Winthrop Eagles,Winthrop,872434,FFC82E
 soccer,6946,soccer,Ukraine U19,Ukraine U19,0074AB,fafafc
 soccer,6978,soccer,Croatia U19,Croatia U19,AF0000,1D65AD
@@ -3952,6 +3978,8 @@ soccer,7672,soccer,FC Lugano,FC Lugano,000000,ffffff
 soccer,7698,soccer,Neuchatel Xamax,Neuchatel Xamax,c80814,000000
 soccer,7718,soccer,Concarneau,Concarneau,000000,000000
 soccer,7719,soccer,Rodez Aveyron,Rodez Aveyron,a5042b,a5042b
+soccer,7721,soccer,US Quevilly,US Quevilly,E91514,000000
+soccer,7730,soccer,Nimes,Nimes,ef2f24,ffffff
 soccer,7732,soccer,Dunkerque,Dunkerque,005a9c,000000
 soccer,7751,soccer,Serbia U21,Serbia U21,c6363c,0d4077
 soccer,7759,soccer,FC Differdange 03,FC Differdange 03,000000,000000
@@ -3981,7 +4009,7 @@ soccer,7944,soccer,Orebro SK,Orebro SK,000000,000000
 soccer,7998,soccer,Tampines Rovers FC,Tampines Rovers FC,000000,C60000
 soccer,8,soccer,Estudiantes de La Plata,Estudiantes de La Plata,C60000,288A00
 soccer,8040,soccer,Lion City Sailors FC,Lion City Sailors FC,000000,C60000
-soccer,8089,soccer,CSU Craiova,CSU Craiova,000000,C60000
+soccer,8089,soccer,Universitatea Craiova,Universitatea Craiova,000000,C60000
 soccer,8102,soccer,AS Trencin,AS Trencin,0b419b,E91514
 soccer,8109,soccer,América de Cali,América de Cali,ff0000,000000
 soccer,8110,soccer,Deportes Concepcion,Deportes Concepcion,800080,FFFFFF
@@ -3992,7 +4020,7 @@ soccer,8169,soccer,KuPS Kuopio,KuPS Kuopio,000000,000000
 soccer,817,soccer,Al Nassr,Al Nassr,f7f316,1c31ce
 soccer,8186,soccer,Coquimbo Unido,Coquimbo Unido,000000,FBE805
 soccer,819,soccer,Flamengo,Flamengo,C60000,000000
-soccer,8219,soccer,TPS,TPS,,
+soccer,8219,soccer,TPS,TPS,000000,000000
 soccer,8221,soccer,IF Brommapojkarna,IF Brommapojkarna,000000,DF1E1E
 soccer,8222,soccer,GAIS,GAIS,009d58,ee293c
 soccer,8239,soccer,Tianjin Jinmen Tiger,Tianjin Jinmen Tiger,C60000,C60000
@@ -4189,6 +4217,7 @@ wbb,88,mbb,Southern Indiana Screaming Eagles,Southern Indiana,,
 wbb,88,wbb,Southern Indiana Screaming Eagles,Southern Indiana,000000,
 wbb,91,mbb,Bellarmine Knights,Bellarmine,000000,
 wbb,91,wbb,Bellarmine Knights,Bellarmine,000000,
+wnba,18,wnba,Connecticut Sun,Connecticut,f05023,0a2240
 xfl,112646,xfl,D.C. Defenders,D.C.,c8102e,a2aaad
 xfl,112647,xfl,Arlington Renegades,Arlington,69b3e7,ba0c2f
 xfl,112648,xfl,Houston Roughnecks,Houston,0c2340,ba0c2f
