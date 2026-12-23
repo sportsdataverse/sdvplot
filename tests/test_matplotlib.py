@@ -138,7 +138,7 @@ def test_a_shrunken_mark_is_averaged_not_thinned(mark_images):  # OffsetImage's 
     for box in ax.artists:
         ext = box.offsetbox.get_window_extent(fig.canvas.get_renderer())
         inner = pixels[round(400 - ext.y1) + 3 : round(400 - ext.y0) - 3, round(ext.x0) + 3 : round(ext.x1) - 3]
-        assert inner.size and 90 < inner.min() and inner.max() < 165  # an even grey; thinned, it is 0 and 255
+        assert inner.size and inner.min() > 90 and inner.max() < 165  # an even grey; thinned, it is 0 and 255
 
 
 def test_a_figure_with_several_axes_names_the_fix(mark_images):
