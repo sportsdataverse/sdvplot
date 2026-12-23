@@ -1,0 +1,33 @@
+{
+  "section": "tutorials/leagues",
+  "stem": "formula-1",
+  "label": "Formula 1",
+  "position": 62,
+  "page": "tutorials/leagues/formula-1.md",
+  "items": [
+    {
+      "title": "The constructors' race",
+      "alt": "Lines of each 2026 Formula 1 constructor's running points total by round in team colors, with the team's logo at the end of each line",
+      "image": "/img/gallery/tutorials/leagues/formula-1_5.png",
+      "anchor": "2-the-race-for-the-constructors-title"
+    },
+    {
+      "title": "Places gained from the grid",
+      "alt": "Horizontal bars of the average places each 2026 Formula 1 driver gained or lost between the grid and the finish, in team colors with team logos",
+      "image": "/img/gallery/tutorials/leagues/formula-1_9.png",
+      "anchor": "4-who-gains-places-on-sunday"
+    },
+    {
+      "title": "Do circuits keep their character?",
+      "alt": "Scatter of Formula 1 circuits by how closely races followed the grid in 2014 to 2022 against 2023 to 2026, a loose cloud with each circuit named and Monaco in red",
+      "image": "/img/gallery/tutorials/leagues/formula-1_20.png",
+      "anchor": "4-the-chart"
+    },
+    {
+      "title": "Where the winners started",
+      "alt": "Bars of how often each grid place won a Grand Prix from 2014 to 2025, with a logo for each 2026 winner stacked over the place it started from",
+      "image": "/img/gallery/tutorials/leagues/formula-1_24.png",
+      "anchor": "5-what-the-grid-is-worth-everywhere"
+    }
+  ]
+}

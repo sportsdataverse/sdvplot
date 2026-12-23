@@ -168,6 +168,14 @@ Figures from the tutorials, cookbooks, recipes and leaderboards. Each card links
 
 [<img src="/img/gallery/tutorials/leagues/individual-sports_23.png" alt="Bars of how often PGA Tour leaders after three rounds won, by the size of the lead, beside photos of the 2026 leaders, faded for those who lost" loading="lazy"/><br/>How safe is a 54-hole lead?<br/><small>Golf, tennis, UFC & NASCAR</small>](tutorials/leagues/individual-sports.md#4-the-chart)
 
+[<img src="/img/gallery/tutorials/leagues/formula-1_5.png" alt="Lines of each 2026 Formula 1 constructor&#x27;s running points total by round in team colors, with the team&#x27;s logo at the end of each line" loading="lazy"/><br/>The constructors' race<br/><small>Formula 1</small>](tutorials/leagues/formula-1.md#2-the-race-for-the-constructors-title)
+
+[<img src="/img/gallery/tutorials/leagues/formula-1_9.png" alt="Horizontal bars of the average places each 2026 Formula 1 driver gained or lost between the grid and the finish, in team colors with team logos" loading="lazy"/><br/>Places gained from the grid<br/><small>Formula 1</small>](tutorials/leagues/formula-1.md#4-who-gains-places-on-sunday)
+
+[<img src="/img/gallery/tutorials/leagues/formula-1_20.png" alt="Scatter of Formula 1 circuits by how closely races followed the grid in 2014 to 2022 against 2023 to 2026, a loose cloud with each circuit named and Monaco in red" loading="lazy"/><br/>Do circuits keep their character?<br/><small>Formula 1</small>](tutorials/leagues/formula-1.md#4-the-chart)
+
+[<img src="/img/gallery/tutorials/leagues/formula-1_24.png" alt="Bars of how often each grid place won a Grand Prix from 2014 to 2025, with a logo for each 2026 winner stacked over the place it started from" loading="lazy"/><br/>Where the winners started<br/><small>Formula 1</small>](tutorials/leagues/formula-1.md#5-what-the-grid-is-worth-everywhere)
+
 </div>
 
 ## Cookbooks
