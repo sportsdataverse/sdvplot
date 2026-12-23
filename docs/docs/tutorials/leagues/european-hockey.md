@@ -335,7 +335,7 @@ race.sort("cushion").pivot(
 
 </div>
 
-The same teams come back game after game, so count how many different ones are behind each cell:
+The same teams come back game after game, so count how many different team-seasons are behind each cell:
 
 ```python
 race.sort("cushion").with_columns(who=pl.format("{} {}", "season", "team")).pivot(
@@ -436,8 +436,9 @@ is a fair bet; less than that is close to a coin flip.
 2025-26 went the same way. The four teams at least eight points clear at halfway all finished in the top six. The two
 within three points of seventh, Djurgården and Malmö, finished ninth and eighth.
 
-**Before you rely on it:** this is seven seasons, and those halfway figures rest on 17 to 34 different teams each, so don't
-read much into 78% against 85%. Even a cushion of ten points or more was lost about one time in ten at that stage.
+**Before you rely on it:** each bar is seven teams, one a season. The cushion figures for games 20 to 28 rest on 17 to 34
+team-seasons each, so don't read much into 78% against 85%, and even a cushion of ten points or more was lost about one
+time in ten. Teams are compared after the same number of games, so the table on a given date can look a little different.
 Level teams are ranked by goal difference here.
 
 ## Run it yourself
