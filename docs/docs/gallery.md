@@ -126,6 +126,18 @@ Figures from the tutorials, cookbooks, recipes and leaderboards. Each card links
 
 [<img src="/img/gallery/tutorials/leagues/cricket_22.png" alt="Every team of the 2026 men&#x27;s T20 World Cup as a flag in a tier by how far it went" loading="lazy"/><br/>T20 World Cup tier list<br/><small>Cricket</small>](tutorials/leagues/cricket.md#8-the-t20-world-cup-as-a-tier-list)
 
+[<img src="/img/gallery/tutorials/leagues/new-team-sports_3.png" alt="A grid of team logos, one row for each of 14 leagues new to sdvplot, from the Premier Lacrosse League to WTGL" loading="lazy"/><br/>Fourteen new leagues<br/><small>Lacrosse, footy, rugby & volleyball</small>](tutorials/leagues/new-team-sports.md#1-fourteen-leagues-at-a-glance)
+
+[<img src="/img/gallery/tutorials/leagues/new-team-sports_7.png" alt="Horizontal bars of each AFL club&#x27;s 2026 percentage in club colors, starting at 100 and running down the ladder, with logos at the ends" loading="lazy"/><br/>The AFL ladder's tiebreak<br/><small>Lacrosse, footy, rugby & volleyball</small>](tutorials/leagues/new-team-sports.md#3-the-afl-ladders-tiebreak)
+
+[<img src="/img/gallery/tutorials/leagues/new-team-sports_9.png" alt="Stacked bars of home, away and neutral wins for the 12 best Division I women&#x27;s volleyball records of 2026, each topped by the school&#x27;s logo" loading="lazy"/><br/>Where volleyball's best teams won<br/><small>Lacrosse, footy, rugby & volleyball</small>](tutorials/leagues/new-team-sports.md#4-where-volleyballs-best-teams-won)
+
+[<img src="/img/gallery/tutorials/leagues/new-team-sports_11.png" alt="The New York Atlas&#x27;s PLL field and Notre Dame&#x27;s college lacrosse field, each with the team&#x27;s logo at midfield" loading="lazy"/><br/>A team's logo on a lacrosse field<br/><small>Lacrosse, footy, rugby & volleyball</small>](tutorials/leagues/new-team-sports.md#5-a-teams-logo-on-a-lacrosse-field)
+
+[<img src="/img/gallery/tutorials/leagues/new-team-sports_19.png" alt="Two panels, AFL and NRL, of the points home ground was worth when the ground is shared, when visitors are local and when they traveled, with ranges" loading="lazy"/><br/>What home ground is worth<br/><small>Lacrosse, footy, rugby & volleyball</small>](tutorials/leagues/new-team-sports.md#4-the-chart)
+
+[<img src="/img/gallery/tutorials/leagues/new-team-sports_25.png" alt="Stacked bars of each AFL club&#x27;s 2026 home games on its own ground, in club color, with those against a club that shares the ground in grey" loading="lazy"/><br/>Who really plays at home in the AFL?<br/><small>Lacrosse, footy, rugby & volleyball</small>](tutorials/leagues/new-team-sports.md#6-who-really-plays-at-home)
+
 [<img src="/img/gallery/tutorials/leagues/lacrosse-tennis-volleyball-curling_3.png" alt="Seven lacrosse surfaces drawn by sdvplot.surface(): the NLL and World Lacrosse boxes, and the PLL, NCAA and USA Lacrosse fields" loading="lazy"/><br/>Every lacrosse field and box<br/><small>Lacrosse, tennis, volleyball & curling</small>](tutorials/leagues/lacrosse-tennis-volleyball-curling.md#1-every-lacrosse-field-and-box)
 
 [<img src="/img/gallery/tutorials/leagues/lacrosse-tennis-volleyball-curling_9.png" alt="Three ATP tennis courts drawn by sdvplot.surface(), recolored as clay, grass and a blue hard court" loading="lazy"/><br/>A tennis court on clay, grass and a hard court<br/><small>Lacrosse, tennis, volleyball & curling</small>](tutorials/leagues/lacrosse-tennis-volleyball-curling.md#4-tennis-on-clay-grass-and-a-hard-court)
