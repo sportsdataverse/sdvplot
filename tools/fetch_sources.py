@@ -148,7 +148,27 @@ ESPN_LEAGUES = [
     ("fiba", "basketball", "fiba"),
     ("iihf", "hockey", "olympics-mens-ice-hockey"),
     ("iihf", "hockey", "olympics-womens-ice-hockey"),
+    ("pll", "lacrosse", "pll"),
+    ("nll", "lacrosse", "nll"),
+    ("afl", "australian-football", "afl"),
+    ("nrl", "rugby-league", "3"),
+    ("tgl", "golf", "tgl"),
+    ("wtgl", "golf", "wtgl"),
+    ("ncaa_mlacrosse", "lacrosse", "mens-college-lacrosse"),
+    ("ncaa_wlacrosse", "lacrosse", "womens-college-lacrosse"),
+    ("ncaa_mvolleyball", "volleyball", "mens-college-volleyball"),
+    ("ncaa_wvolleyball", "volleyball", "womens-college-volleyball"),
+    ("ncaa_fieldhockey", "field-hockey", "womens-college-field-hockey"),
+    ("ncaa_mwaterpolo", "water-polo", "mens-college-water-polo"),
+    ("ncaa_wwaterpolo", "water-polo", "womens-college-water-polo"),
 ]
+# Leagues whose ESPN site list is short or empty (college lacrosse, field hockey, water polo) though the archive holds
+# their teams: Core v2's list completes them, as sdv-assets' espn_more capture does (fetch_espn_list)
+ESPN_CORE_LISTED = {
+    "pll", "nll", "afl", "nrl", "tgl", "wtgl", "ncaa_mlacrosse", "ncaa_wlacrosse", "ncaa_mvolleyball",
+    "ncaa_wvolleyball", "ncaa_fieldhockey", "ncaa_mwaterpolo", "ncaa_wwaterpolo",
+}  # fmt: skip
+ESPN_CORE = "https://sports.core.api.espn.com/v2/sports"
 # The college baseball and softball releases carry ESPN-keyed rows (team_id_source "espn") through sdv-reference-data's
 # NCAA -> ESPN crosswalks; college hockey's conference ids are the reference data's group ids (USCHO-derived)
 GROUP_LEAGUES = [
@@ -217,19 +237,28 @@ ESPN_TEAM_COLUMNS = [
     "alternate_color",
 ]
 # The per-team endpoint of the archive's ESPN-keyed teams the teams list gives no color (espn_colors.csv): the list
-# leagues, plus soccer (one id space; any league slug answers for any club) and the defunct XFL. ESPN's cricket team
-# endpoints answer 400 for every league, so cricket has none.
+# leagues, plus soccer and rugby union (one id space each; "all" answers for any team) and the defunct XFL. ESPN's
+# cricket team endpoints answer 400 for every league, so cricket has none.
 ESPN_COLOR_SLUGS = {league: (sport, el) for league, sport, el in reversed(ESPN_LEAGUES)} | {  # a league's first
     "soccer": ("soccer", "all"),
+    "rugby": ("rugby", "all"),
     "xfl": ("football", "xfl"),
 }
 # ESPN's college sports, in the order the build asks them for a school's colors (by exact name: tools/build_index.py)
-ESPN_COLLEGE = ["cfb", "mbb", "wbb", "ncaa_baseball", "ncaa_softball", "ncaa_mhockey", "ncaa_whockey"]
+ESPN_NEW_COLLEGE = [
+    "ncaa_mlacrosse", "ncaa_wlacrosse", "ncaa_mvolleyball", "ncaa_wvolleyball", "ncaa_fieldhockey", "ncaa_mwaterpolo",
+    "ncaa_wwaterpolo",
+]  # fmt: skip
+ESPN_COLLEGE = [
+    "cfb", "mbb", "wbb", "ncaa_baseball", "ncaa_softball", "ncaa_mhockey", "ncaa_whockey", *ESPN_NEW_COLLEGE,
+]  # fmt: skip
 # The ones that key a team by its school, one id across them (Boston College is 103 in each): of the ids two of these
 # lists share, 95-100% name the same location (October 2026). College baseball and softball number their own teams: of
 # the 182, 107 and 108 ids they share with football and the basketball lists, none names the same location. A school
 # with no color in its own sport is asked in the others, and the build keeps a color only from the same location.
-ESPN_SCHOOL_IDS = ["cfb", "mbb", "wbb", "ncaa_mhockey", "ncaa_whockey"]
+# Lacrosse, volleyball, field hockey and water polo key by school too: of the 689 of their ids another college list
+# has, 685 name the same location, and the other four spell one school two ways (December 2026).
+ESPN_SCHOOL_IDS = ["cfb", "mbb", "wbb", "ncaa_mhockey", "ncaa_whockey", *ESPN_NEW_COLLEGE]
 ESPN_COLOR_COLUMNS = ["league", "team_id", "espn_league", "display_name", "location", "color", "alternate_color"]
 LOGO_COLOR_COLUMNS = ["league", "team_id", "primary", "secondary", "sha256"]
 # F1 (f1_teams.csv): constructors by Jolpica's constructor_id (sdv-py's F1 key), named as Jolpica's latest season with
@@ -285,12 +314,12 @@ def _write(name: str, rows: list[dict], columns: list[str], out: Path) -> None:
 
 
 def espn_team_row(league: str, t: dict) -> dict:
-    """One ESPN team object as an espn_teams.csv row."""
+    """One ESPN team object as an espn_teams.csv row (ESPN names a team with no nickname "Seattle University null")."""
     return {
         "league": league,
         "team_id": str(t["id"]),
         "abbreviation": t.get("abbreviation"),
-        "display_name": t.get("displayName"),
+        "display_name": re.sub(r"\s+null$", "", t.get("displayName") or "") or None,
         "short_display_name": t.get("shortDisplayName"),
         "location": t.get("location"),
         "nickname": t.get("name"),
@@ -301,6 +330,41 @@ def espn_team_row(league: str, t: dict) -> dict:
 
 def espn_rows(league: str, payload: dict) -> list[dict]:
     return [espn_team_row(league, t["team"]) for t in payload["sports"][0]["leagues"][0]["teams"]]
+
+
+def fetch_espn_list(s: requests.Session, hosts: list[str], league: str, sport: str, el: str) -> list[dict]:
+    """One ESPN league's teams list as espn_teams.csv rows. An ESPN_CORE_LISTED league also takes each team only Core
+    v2 lists, from its own Core resource. A negative id is a bracket placeholder ("TBD"), never a team. ``hosts`` loses
+    a host that answers 403 (R7: site.web.* may from some networks)."""
+    while True:
+        r = s.get(f"https://{hosts[0]}/apis/site/v2/sports/{sport}/{el}/teams?limit=1000", timeout=60)
+        if r.status_code != 403 or len(hosts) == 1:
+            break
+        print(f"ESPN host {hosts[0]} returned 403; falling back to {hosts[1]}")
+        hosts.pop(0)
+    r.raise_for_status()
+    rows = espn_rows(league, r.json())
+    if league in ESPN_CORE_LISTED:
+        known = {row["team_id"] for row in rows}
+        teams = f"{ESPN_CORE}/{sport}/leagues/{el}/teams"
+        ids = [re.search(r"/teams/(-?\d+)", i["$ref"]).group(1) for i in _get(s, f"{teams}?limit=1000").json()["items"]]
+        for team_id in ids:
+            if team_id not in known and not team_id.startswith("-"):
+                rows.append(espn_team_row(league, _get(s, f"{teams}/{team_id}").json()))
+    return [row for row in rows if not row["team_id"].startswith("-")]
+
+
+def fetch_espn_rugby(s: requests.Session, hosts: list[str]) -> list[dict]:
+    """Every rugby union team ESPN lists: clubs and countries share one id space over its competitions (league ids are
+    numbers), so they are one ``rugby`` league, as soccer's clubs are. A competition with no season answers 404."""
+    refs = [i["$ref"] for i in _get(s, f"{ESPN_CORE}/rugby/leagues?limit=1000").json()["items"]]
+    rows = []
+    for el in (ref.split("/leagues/")[1].split("?")[0] for ref in refs):
+        r = s.get(f"https://{hosts[0]}/apis/site/v2/sports/rugby/{el}/teams?limit=1000", timeout=60)
+        if r.status_code != 404:
+            r.raise_for_status()
+            rows += [row for row in espn_rows("rugby", r.json()) if not row["team_id"].startswith("-")]
+    return rows
 
 
 def espn_team_abbr_row(league: str, payload: dict) -> dict | None:
@@ -827,20 +891,16 @@ def fetch_all(args: argparse.Namespace, stage: Path) -> None:
         write("soccer_competitions", soccer, SOCCER_COMPETITION_COLUMNS)
 
     espn: list[dict] = []
-    hosts = list(ESPN_HOSTS)  # R7: site.web.* may 403 from some networks; fall back to site.api.*
+    hosts = list(ESPN_HOSTS)
     for league, sport, el in ESPN_LEAGUES:
-        while True:
-            r = s.get(f"https://{hosts[0]}/apis/site/v2/sports/{sport}/{el}/teams?limit=1000", timeout=60)
-            if r.status_code == 403 and len(hosts) > 1:
-                print(f"ESPN host {hosts[0]} returned 403; falling back to {hosts[1]}")
-                hosts.pop(0)
-                continue
-            break
-        r.raise_for_status()
-        got = espn_rows(league, r.json())
+        got = fetch_espn_list(s, hosts, league, sport, el)
         if not got:
             raise RuntimeError(f"espn: no teams for {league} ({el})")
         espn += got
+    rugby = fetch_espn_rugby(s, hosts)
+    if not rugby:
+        raise RuntimeError("espn: no rugby teams")
+    espn += rugby
     espn = list({(t["league"], t["team_id"]): t for t in reversed(espn)}.values())  # a repeated id: its first row
     print(f"ESPN host used: {hosts[0]}")
     write("espn_teams", espn, ESPN_TEAM_COLUMNS)

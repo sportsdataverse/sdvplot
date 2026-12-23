@@ -83,6 +83,7 @@ body:
         - aaf
         - aba
         - acb
+        - afl
         - ahl
         - ajhl
         - bbl
@@ -130,24 +131,36 @@ body:
         - nbl
         - nbl_au
         - ncaa_baseball
+        - ncaa_fieldhockey
         - ncaa_mhockey
+        - ncaa_mlacrosse
+        - ncaa_mvolleyball
+        - ncaa_mwaterpolo
         - ncaa_softball
         - ncaa_whockey
+        - ncaa_wlacrosse
+        - ncaa_wvolleyball
+        - ncaa_wwaterpolo
         - nfl
         - nhl
         - nl
+        - nll
         - nojhl
+        - nrl
         - ohl
         - ojhl
         - phf
         - plg
+        - pll
         - pwhl
         - qmjhl
+        - rugby
         - shl
         - sihf
         - sjhl
         - soccer
         - sphl
+        - tgl
         - tpbl
         - ufl
         - usfl
@@ -159,6 +172,7 @@ body:
         - wjbl
         - wnba
         - wnbl
+        - wtgl
         - xfl
 
   - type: textarea

@@ -56,10 +56,19 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ### Added
 
-- The team index grows from 70 to 80 leagues with 127 teams, each with its logo and colors measured from it: `tpbl` and
-  `plg` (Taiwan), `cba` (China), `nl` and `sihf` (Switzerland; both hold the National League's clubs), `liiga`
-  (Finland), `del` (Germany), `icehl` (Austria), `eihl` (United Kingdom) and `metal` (Denmark). None has abbreviations
-  yet. Two leagues gained teams: `cfb` (Davenport) and `soccer` (28 clubs and national sides).
+- The team index grows from 70 to 94 leagues with 1,059 teams, each with its logo and colors. Fourteen are ESPN's newer
+  sports: `pll` and `nll` (lacrosse), `afl` (Australian football), `nrl` (rugby league), `rugby` (rugby union, clubs and
+  countries in one league), `tgl` and `wtgl` (indoor golf) and seven college ones, `ncaa_mlacrosse`, `ncaa_wlacrosse`,
+  `ncaa_mvolleyball`, `ncaa_wvolleyball`, `ncaa_fieldhockey`, `ncaa_mwaterpolo` and `ncaa_wwaterpolo`. Their ids are
+  ESPN's, and they resolve by name, nickname and abbreviation; a code two teams share (the NRL's NEW, the PLL's CAN)
+  resolves to neither. Ten are national leagues without abbreviations yet, their colors measured from the logo: `tpbl`
+  and `plg` (Taiwan), `cba` (China), `nl` and `sihf` (Switzerland; both hold the National League's clubs), `liiga`
+  (Finland), `del` (Germany), `icehl` (Austria), `eihl` (United Kingdom) and `metal` (Denmark). Two leagues gained
+  teams: `cfb` (Davenport) and `soccer` (28 clubs and national sides).
+- League marks for the PLL, NLL, AFL, NRL, TGL, WTGL and F1: `logo_url("PLL", "pll")`, and
+  `teams(include_conferences=True)` lists them.
+- `surface("pll", team=...)`, `"nll"`, `"ncaa_mlacrosse"` and `"ncaa_wlacrosse"` take a team, whose logo
+  `center_logo=True` draws at midfield. They drew only the plain field before.
 - Headshots for golf, tennis, MMA, racing and F1 by ESPN athlete id: `headshot_url(9478, "golf")`, and every headshot
   adapter with `league="golf"`, `"tennis"`, `"mma"`, `"racing"` or `"f1"`. The individual sports are headshot leagues
   only, each covering every tour, promotion or series ESPN has: they have no teams, so `teams()` does not list them (F1

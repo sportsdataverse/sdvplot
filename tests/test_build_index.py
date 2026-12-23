@@ -650,6 +650,8 @@ def test_a_former_alias_never_takes_a_value_a_team_has_now():
     assert sorted(got) == [("espn_abbr", "EORE", "2202"), ("name", "West Texas", "2704")]
     with pytest.raises(AssertionError, match="names teams the index lacks"):
         bi.former_aliases(former, a.filter(pl.col("team_id") != "2202"))
+    with pytest.raises(AssertionError, match=r"^curated/full_names\.csv names teams the index lacks"):
+        bi.former_aliases(former, a.filter(pl.col("team_id") != "2202"), bi.FULL_NAMES)
 
 
 # Colors beyond the teams list: ESPN's per-team endpoint, then logo-derived (data-raw/espn_colors.csv, logo_colors.csv)

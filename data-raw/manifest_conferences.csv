@@ -303,12 +303,24 @@ division,nhl,nhl,90,PAC,https://assets.nhle.com/logos/exhib/svg/PAC_20222023_lig
 division,nhl,nhl,90,PAC,https://assets.nhle.com/logos/exhib/svg/PAC_dark.svg
 division,nhl,nhl,90,PAC,https://assets.nhle.com/logos/exhib/svg/PAC_light.svg
 league,aaf,aaf.com,aaf,Alliance of American Football,https://web.archive.org/web/2019id_/https://aaf.com/images/TeamLogos.png
+league,afl,espn,AFL,Australian Football League,https://a.espncdn.com/i/teamlogos/leagues/500/afl.png
 league,cfl,cfl,CFL,Canadian Football League,https://content.cfl.ca/logos/cfl-primary.svg
 league,cfl,cfl,CFL,Canadian Football League,https://content.cfl.ca/logos/lcf-primary.svg
+league,f1,espn,F1,Formula 1,https://a.espncdn.com/i/teamlogos/leagues/500/f1.png
+league,golf,espn,champions-tour,PGA Tour Champions,https://a.espncdn.com/i/espn/teamlogos/500/pga_champions_tour.png
+league,golf,espn,eur,DP World Tour,https://a.espncdn.com/i/espn/teamlogos/500/european_tour.png
+league,golf,espn,liv,LIV Golf,https://a.espncdn.com/i/teamlogos/leagues/500-dark/livgolf.png
+league,golf,espn,liv,LIV Golf,https://a.espncdn.com/i/teamlogos/leagues/500/livgolf.png
+league,golf,espn,lpga,LPGA Tour,https://a.espncdn.com/i/teamlogos/leagues/500-dark/lpga.png
+league,golf,espn,lpga,LPGA Tour,https://a.espncdn.com/i/teamlogos/leagues/500/lpga.png
+league,golf,espn,pga,PGA Tour,https://a.espncdn.com/i/teamlogos/leagues/500-dark/pgatour.png
+league,golf,espn,pga,PGA Tour,https://a.espncdn.com/i/teamlogos/leagues/500/pgatour.png
 league,mlb,espn,MLB,MLB,https://a.espncdn.com/i/teamlogos/leagues/500-dark/mlb.png
 league,mlb,espn,MLB,MLB,https://a.espncdn.com/i/teamlogos/leagues/500/mlb.png
 league,mlb,mlbstatic,1,MLB,https://www.mlbstatic.com/team-logos/league-on-dark/1.svg
 league,mlb,mlbstatic,1,MLB,https://www.mlbstatic.com/team-logos/league-on-light/1.svg
+league,mma,espn,pfl,Professional Fighters League,https://a.espncdn.com/i/teamlogos/leagues/500/pfl.png
+league,mma,espn,ufc,Ultimate Fighting Championship,https://a.espncdn.com/i/teamlogos/leagues/500/ufc.png
 league,nba,espn,NBA,NBA,https://a.espncdn.com/i/teamlogos/leagues/500-dark/nba.png
 league,nba,espn,NBA,NBA,https://a.espncdn.com/i/teamlogos/leagues/500/nba.png
 league,ncaa,cfbplotr-legacy,NCAA,NCAA,https://raw.githubusercontent.com/sportsdataverse/cfbplotR/bbe7483a9c2947802efa91b71f8bad33ebdae68e/data-raw/wordmarks/national_collegiate_athletic_association_logo_secondary_2021_sportslogosnet-4441.png
@@ -327,5 +339,16 @@ league,nhl,nhl,99,NHL,https://assets.nhle.com/logos/nhl/svg/NHL_19471948-2004200
 league,nhl,nhl,99,NHL,https://assets.nhle.com/logos/nhl/svg/NHL_19471948-20042005_light.svg
 league,nhl,nhl,99,NHL,https://assets.nhle.com/logos/nhl/svg/NHL_dark.svg
 league,nhl,nhl,99,NHL,https://assets.nhle.com/logos/nhl/svg/NHL_light.svg
+league,nll,espn,NLL,National Lacrosse League,https://a.espncdn.com/guid/5f77fe12-e54f-41a1-904e-77135452f348/logos/default-dark.png
+league,nll,espn,NLL,National Lacrosse League,https://a.espncdn.com/guid/5f77fe12-e54f-41a1-904e-77135452f348/logos/default.png
+league,nrl,espn,NRL,National Rugby League,https://a.espncdn.com/i/teamlogos/leagues/500/nrl.png
+league,pll,espn,PLL,Premier Lacrosse League,https://a.espncdn.com/i/teamlogos/leagues/500-dark/pll.png
+league,pll,espn,PLL,Premier Lacrosse League,https://a.espncdn.com/i/teamlogos/leagues/500/pll.png
+league,racing,espn,irl,IndyCar Series,https://a.espncdn.com/i/espn/teamlogos/500/indycar_series.png
+league,rugby,espn,180659,Six Nations,https://a.espncdn.com/guid/3c68c9b2-7e7c-3a78-9f96-cb954d22809d/logos/default-dark.png
+league,rugby,espn,267979,Gallagher Prem,https://a.espncdn.com/guid/b207ec86-a61d-31fc-8834-4777d50755aa/logos/default-dark.png
+league,tgl,espn,TGL,TGL,https://a.espncdn.com/i/teamlogos/leagues/500-dark/tgl.png
+league,tgl,espn,TGL,TGL,https://a.espncdn.com/i/teamlogos/leagues/500/tgl.png
 league,wnba,espn,WNBA,WNBA,https://a.espncdn.com/i/teamlogos/leagues/500-dark/wnba.png
 league,wnba,espn,WNBA,WNBA,https://a.espncdn.com/i/teamlogos/leagues/500/wnba.png
+league,wtgl,espn,WTGL,WTGL,https://a.espncdn.com/guid/ecc86845-0595-320d-8f1c-15a405d99ddb/logos/default.png

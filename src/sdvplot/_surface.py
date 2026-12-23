@@ -81,9 +81,8 @@ SURFACES: dict[str, tuple[str, str]] = {
 # The keys that are no SDV team league: a team is refused (as in sdvplotR and sdvplot-js)
 NO_TEAMS = frozenset({
     "nfhs_football", "nfhs_basketball", "little_league", "pony", "nfhs_baseball", "nwhl", "fifa", "epl", "mls", "nwsl",
-    "ncaa_soccer", "nll", "pll", "world_lacrosse", "ncaa_mlacrosse", "ncaa_wlacrosse",
-    "usa_mlacrosse", "usa_wlacrosse", "atp", "wta", "itf", "ita", "usta", "ncaa_tennis", "fivb", "usa_volleyball",
-    "ncaa_volleyball", "wcf", "curling_canada",
+    "ncaa_soccer", "world_lacrosse", "usa_mlacrosse", "usa_wlacrosse", "atp", "wta", "itf", "ita", "usta",
+    "ncaa_tennis", "fivb", "usa_volleyball", "ncaa_volleyball", "wcf", "curling_canada",
 })  # fmt: skip
 SOCCER_PITCH = {"pitch_length": 105, "pitch_width": 68}  # sportypy's fifa default is FIFA's 120 x 90 m maximum
 # sportyR's regulation surface colors (sdvplotR's surface_base): the ground a team's center logo sits on
@@ -94,6 +93,7 @@ SURFACE_BASE = {
     "soccer": "#196f0c",
     "baseball": "#395d33",
     "softball": "#395d33",
+    "lacrosse": "#195f0c",
 }
 _DRAW_KWARGS = ("display_range", "xlim", "ylim", "rotation")
 DIAMONDS = ("baseball", "softball")  # origin at home plate: the center logo goes in shallow center field
@@ -258,13 +258,14 @@ def surface(
 
     Args:
         league: The SDV surface key: a team league ("nfl", "nba", "nhl", "pwhl", "cfb", "mlb", "ncaa_softball",
-            "cfl", the national teams' "fiba" and "iihf", "soccer" (a 105 x 68 m pitch, the frame pitch_coords()
-            returns), ...) or a surface without team identities ("fifa", "epl", "little_league", the lacrosse "nll",
-            "pll", "ncaa_mlacrosse", the tennis "atp", "wta", "ncaa_tennis", the volleyball "fivb", "ncaa_volleyball",
-            the curling "wcf", "curling_canada", ...). Every sportyR surface has a key; an unknown one lists them.
-        team: A team to color the surface by (end zones, lane and apron, center line and boards; baseball, softball and
-            soccer stay in their regulation colors, so the team shows through ``center_logo``); None for the plain
-            surface. Only for a key that is an SDV team league.
+            "cfl", the lacrosse "pll", "nll", "ncaa_mlacrosse", the national teams' "fiba" and "iihf", "soccer" (a
+            105 x 68 m pitch, the frame pitch_coords() returns), ...) or a surface without team identities ("fifa",
+            "epl", "little_league", "world_lacrosse", the tennis "atp", "wta", "ncaa_tennis", the volleyball "fivb",
+            "ncaa_volleyball", the curling "wcf", "curling_canada", ...). Every sportyR surface has a key; an unknown
+            one lists them.
+        team: A team to color the surface by (end zones, lane and apron, center line and boards; baseball, softball,
+            soccer and lacrosse stay in their regulation colors, so the team shows through ``center_logo``); None for
+            the plain surface. Only for a key that is an SDV team league.
         season: The season, for teams whose colors changed.
         ax: The matplotlib Axes to draw on; None makes a new figure.
         center_logo: True to draw the team's logo at center ice / court / field (0.25 of the Axes height), or a
@@ -272,7 +273,7 @@ def surface(
             center field, as in sdvplotR: at x = 0, midway between second base (``baseline_distance * sqrt(2)``)
             and the center-field fence, 0.15 x ``center_field_distance`` across (True; a fraction still sets the
             height), from the league's field parameters and ``field_updates``. On grass (football, soccer, baseball,
-            softball) the logo is the team's dark-background variant, as in sdvplotR.
+            softball, lacrosse) the logo is the team's dark-background variant, as in sdvplotR.
         **sportypy_kwargs: Passed to sportypy: ``display_range``, ``xlim``, ``ylim`` and ``rotation`` go to
             ``draw()``; the rest (``field_updates``, ``color_updates``, ``units``, ...) to the surface class.
             sportypy's ``x_trans`` / ``y_trans`` only shift the data plotted through sportypy's own surface methods

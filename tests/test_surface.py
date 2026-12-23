@@ -112,7 +112,7 @@ def test_the_keys_without_team_identities_are_the_ones_not_in_the_index():
     assert set(_surface.SURFACES) - _index._leagues(str(_index.data_dir())) == _surface.NO_TEAMS
 
 
-@pytest.mark.parametrize("league", ["atp", "nll", "epl", "wcf", "fivb", "fifa", "little_league"])
+@pytest.mark.parametrize("league", ["atp", "world_lacrosse", "epl", "wcf", "fivb", "fifa", "little_league"])
 def test_a_team_on_a_key_without_team_identities_is_refused(league):
     with pytest.raises(InputError, match=f"no team identities for '{league}'"):
         sdvplot.surface(league, "KC")
@@ -135,6 +135,29 @@ def test_ncaa_softball_draws_the_field_in_a_teams_identity(monkeypatch):
     assert seen["variant"] == "dark"
     assert sdvplot.team_colors("ncaa_softball", "1140") == "#f35b0f"
     assert sdvplot.resolve("1140", "ncaa_softball") == "1140"
+
+
+@pytest.mark.real_index
+@pytest.mark.parametrize(
+    ("league", "team"),
+    [("pll", "Boston Cannons"), ("nll", "BUF"), ("ncaa_mlacrosse", "DUKE"), ("ncaa_wlacrosse", "UNC")],
+)
+def test_a_lacrosse_field_takes_a_teams_logo_at_midfield(league, team, monkeypatch):
+    import sdvplot.matplotlib
+
+    seen = {}
+    monkeypatch.setattr(
+        sdvplot.matplotlib, "add_logos", lambda ax, x, y, teams, **kw: seen.update(x=x, y=y, teams=teams, **kw)
+    )
+    assert sdvplot.surface(league, team, center_logo=True).patches
+    assert (seen["x"], seen["y"], seen["teams"], seen["league"]) == ([0.0], [0.0], [team], league)
+    assert seen["variant"] == "dark"  # the grass, as football and soccer
+
+
+@pytest.mark.real_index
+def test_every_surface_with_teams_has_a_ground_color_for_its_logo():
+    keyed = {_surface.SURFACES[k][0] for k in set(_surface.SURFACES) - _surface.NO_TEAMS}
+    assert keyed == set(_surface.SURFACE_BASE)
 
 
 def test_pwhl_draws_its_own_rink_without_the_nhl_trapezoid():
