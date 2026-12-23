@@ -81,6 +81,9 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   54-hole golf lead is, tested on 12 PGA Tour seasons.
 - A tutorial for the 14 newest leagues (lacrosse, Australian football, rugby, college volleyball, field hockey, water polo
   and indoor golf). Its recipe asks what home ground is worth in the AFL and NRL, tested on two seasons it hadn't seen.
+- Tutorials for Formula 1, the CFL and junior hockey. Their recipes ask whether the circuit decides how much qualifying
+  matters, whether a CFL lead is less safe than an NFL lead, and what a second game in two nights costs, each tested
+  against a plain guess.
 
 ### Changed
 

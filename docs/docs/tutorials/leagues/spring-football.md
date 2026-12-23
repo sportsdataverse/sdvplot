@@ -11,6 +11,7 @@ The XFL (2020, 2023), the USFL (2022-23), the AAF (2019) and the UFL that the XF
 These eight examples follow the franchises across leagues, then chart standings, scoring and colors. Game data comes
 from ESPN's XFL and UFL feeds through `sportsdataverse.football`; ESPN has no USFL or AAF feed, so those two
 leagues appear here through sdvplot's own team index only.
+Canadian football has [its own page](cfl.md).
 
 ```python
 import warnings

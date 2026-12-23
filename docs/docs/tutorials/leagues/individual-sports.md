@@ -10,6 +10,7 @@ description: "Player photos for golf, tennis, MMA and racing: the PGA Tour's rep
 These sports have players instead of teams, so there are no logos or team colors to draw. What sdvplot has is the
 players' photos: pass an ESPN athlete id and `league="golf"`, `"tennis"`, `"mma"` or `"racing"` to any headshot
 function.
+Formula 1 has teams as well as photos, so it has [its own page](formula-1.md).
 
 It ends with a [recipe](#recipe-how-safe-is-a-54-hole-lead) that asks how often the golfer leading on Saturday night
 wins on Sunday. The R version of the charts is sdvplotR's

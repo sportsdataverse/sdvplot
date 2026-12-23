@@ -12,6 +12,7 @@ below the NHL), the three Canadian Hockey League circuits (OHL, WHL, QMJHL) and 
 HockeyTech stats platform, so sportsdataverse-py reads them with one family of functions
 (`sdv.<league>_standings`, `<league>_leaders`, `<league>_schedule`, ...) and sdvplot knows their teams by HockeyTech id
 and by name.
+Fifteen Canadian and American junior leagues, down to junior A and B, have [their own page](junior-hockey.md).
 
 ```python
 import matplotlib.pyplot as plt
