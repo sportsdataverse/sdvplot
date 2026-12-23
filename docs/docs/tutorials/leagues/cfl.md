@@ -58,7 +58,8 @@ plt.show()
 
 ## 2. The 2022 standings, from the games
 
-One request brings a whole season. A win is worth two points, and each row's games add up to the table:
+One request brings a whole season. A win is worth two points, and each row's games add up to the table. BC and Calgary
+finished level, and BC is second because it won two of their three games:
 
 ```python
 def season_games(league, year):
@@ -112,8 +113,12 @@ from sdvplot.great_tables import gt_sdv_logos, gt_theme_athletic
 regular = cfl.filter(pl.col("stage") == "regular-season")
 sides = pl.concat(
     [
-        regular.select("season", team_id="home_id", team="home", scored="home_score", allowed="away_score"),
-        regular.select("season", team_id="away_id", team="away", scored="away_score", allowed="home_score"),
+        regular.select(
+            "season", team_id="home_id", team="home", rival="away_id", scored="home_score", allowed="away_score"
+        ),
+        regular.select(
+            "season", team_id="away_id", team="away", rival="home_id", scored="away_score", allowed="home_score"
+        ),
     ]
 )
 standings = (
@@ -130,7 +135,17 @@ standings = (
         diff=pl.col("pf") - pl.col("pa"),
         division=pl.when(pl.col("team_id").is_in(list(WEST))).then(pl.lit("West")).otherwise(pl.lit("East")),
     )
-    .sort("season", "division", "points", "diff", descending=[False, True, True, True])
+)
+# teams level on points are ranked by the games between them, then by point difference
+level = standings.select("season", "division", "points", "team_id")
+between = (
+    sides.join(level, on=["season", "team_id"])
+    .join(level.rename({"team_id": "rival"}), on=["season", "division", "points", "rival"])
+    .group_by("season", "team_id")
+    .agg(between=(pl.col("scored") > pl.col("allowed")).mean())
+)
+standings = standings.join(between, on=["season", "team_id"], how="left").sort(
+    "season", "division", "points", "between", "diff", descending=[False, True, True, True, True], nulls_last=True
 )
 table = standings.filter(pl.col("season") == 2022)
 gt = (
@@ -224,8 +239,8 @@ NFL?
 ### 1. Get both leagues
 
 The two CFL seasons from section 2, playoffs included, and eleven NFL regular seasons to measure them against. What we
-need is the margin after three quarters and who won. ESPN files games by calendar year, so a season's January games come
-with the next year's.
+need is the margin after three quarters and who won, so the ten NFL games that ended tied are left out. ESPN files games
+by calendar year, so a season's January games come with the next year's.
 
 ```python
 def leads(games):

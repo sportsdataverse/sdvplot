@@ -59,6 +59,7 @@ def season_results(year):
         pl.col("points").cast(pl.Float64),
         "race_name",
         "position_text",
+        "status",
         circuit="race_circuit_id",
         team_id="constructor_id",
         driver_id="driver_id",
@@ -188,12 +189,14 @@ gt_theme_athletic(gt_sdv_headshots(gt, "driver_id", league="f1", id_system="leag
 
 ## 4. Who gains places on Sunday?
 
-The average gap between where a driver started and finished, counting only the races they finished. Drivers near the
-front have little to gain, so read this with the grid in mind: the label shows each one's average start.
+The average gap between where a driver started and finished, counting only the races they finished. A driver who
+stops in the last few laps still gets a position, so the filter asks for the status too. Drivers near the front have
+little to gain, so read this with the grid in mind: the label shows each one's average start.
 
 ```python
+at_the_flag = pl.col("position_text").str.contains(r"^\d+$") & pl.col("status").str.contains("Finished|Lap")
 moves = (
-    now.filter(pl.col("position_text").str.contains(r"^\d+$"), pl.col("grid") > 0)
+    now.filter(at_the_flag, pl.col("grid") > 0)
     .group_by("driver_id")
     .agg(
         pl.col("driver", "team_id").last(),
@@ -370,7 +373,7 @@ drivers who finished:
 
 ```python
 finished = (
-    starters.filter(pl.col("position_text").str.contains(r"^\d+$"))
+    starters.filter(at_the_flag)
     .with_columns(pl.col("grid", "position").rank().over("season", "race_round").name.suffix("_rank"))
     .group_by("season", "race_round", "circuit")
     .agg(follows=pl.corr("grid_rank", "position_rank"))
@@ -390,7 +393,7 @@ check.select(
 
 | average | miss_one_number | miss_own_average |
 |---------|-----------------|------------------|
-| 0.757   | 0.175           | 0.186            |
+| 0.774   | 0.149           | 0.16             |
 
 </div>
 
