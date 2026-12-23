@@ -160,6 +160,13 @@ jobs:
           path: pytest-live.log
           if-no-files-found: warn
           retention-days: 30
+      - name: Fail a branch render that lost a page
+        # On main a failed page opens the drift issue below; a branch has no issue, so the run itself must say so. Last,
+        # and `publish` runs either way, so the pages that did render still reach auto/render/<branch>.
+        if: ${{ !cancelled() && inputs.only && steps.render.outputs.failed == '1' }}
+        run: |
+          echo "::error::A notebook did not render: see the render step's log."
+          exit 1
 
   # Publishes the rendered tutorials on a fresh runner that executes no project code.
   publish:
