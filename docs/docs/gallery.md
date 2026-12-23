@@ -64,6 +64,14 @@ Figures from the tutorials, cookbooks, recipes and leaderboards. Each card links
 
 [<img src="/img/gallery/tutorials/leagues/wbb_23.png" alt="Weekly AP rank lines of the final women&#x27;s top 8 in team colors, logos at the finish" loading="lazy"/><br/>AP poll bump chart<br/><small>Women's college basketball</small>](tutorials/leagues/wbb.md#10-the-ap-poll-week-by-week)
 
+[<img src="/img/gallery/tutorials/leagues/international-basketball_5.png" alt="Bar chart of the 20 EuroLeague clubs&#x27; 2025-26 regular-season point differential from best to worst, each bar in the club&#x27;s color with its crest at the end" loading="lazy"/><br/>EuroLeague point differential in club colors<br/><small>International basketball</small>](tutorials/leagues/international-basketball.md#2-euroleague-point-differential-in-club-colors)
+
+[<img src="/img/gallery/tutorials/leagues/international-basketball_9.png" alt="Five panels of bars, one each for the EuroLeague, Liga ACB, ABA League, KBL and B.League, with the logos of the six best 2025-26 records" loading="lazy"/><br/>The top of five leagues<br/><small>International basketball</small>](tutorials/leagues/international-basketball.md#4-the-top-of-five-leagues)
+
+[<img src="/img/gallery/tutorials/leagues/international-basketball_11.png" alt="Scatter plot of the 18 Liga ACB clubs&#x27; points scored against points allowed per game in 2025-26, drawn as logos, with dashed league-average lines" loading="lazy"/><br/>Liga ACB offense and defense<br/><small>International basketball</small>](tutorials/leagues/international-basketball.md#5-liga-acb-offense-against-defense)
+
+[<img src="/img/gallery/tutorials/leagues/international-basketball_21.png" alt="Scatter plot of the 20 EuroLeague clubs&#x27; first-half point margin against their first-half win percentage in 2025-26, drawn as crests around a fitted line" loading="lazy"/><br/>Whose first half was real?<br/><small>International basketball</small>](tutorials/leagues/international-basketball.md#5-the-chart)
+
 [<img src="/img/gallery/tutorials/leagues/mlb_16.png" alt="Horizontal bars of the ten 2026 MLB home run leaders, team logos at the base, headshots at the ends." loading="lazy"/><br/>MLB home run leaders with headshots<br/><small>MLB</small>](tutorials/leagues/mlb.md#6-home-run-leaders-with-headshots)
 
 [<img src="/img/gallery/tutorials/leagues/mlb_18.png" alt="Every 2026 regular-season home run by MLB&#x27;s home run leader plotted on a baseball field, colored by distance, with his team&#x27;s logo." loading="lazy"/><br/>Home run spray chart on a baseball field<br/><small>MLB</small>](tutorials/leagues/mlb.md#7-a-home-run-spray-chart-on-the-field)
@@ -97,6 +105,14 @@ Figures from the tutorials, cookbooks, recipes and leaderboards. Each card links
 [<img src="/img/gallery/tutorials/leagues/college-hockey_7.png" alt="Every Division I men&#x27;s team&#x27;s logo by opponent-adjusted goals for and against, 2025-26" loading="lazy"/><br/>College hockey adjusted ratings<br/><small>College hockey</small>](tutorials/leagues/college-hockey.md#3-opponent-adjusted-ratings)
 
 [<img src="/img/gallery/tutorials/leagues/college-hockey_21.png" alt="The top fifteen Division I women&#x27;s teams by net rating, 2025-26, logos on the axis" loading="lazy"/><br/>Women's college hockey ratings<br/><small>College hockey</small>](tutorials/leagues/college-hockey.md#8-womens-ratings-and-team-logos)
+
+[<img src="/img/gallery/tutorials/leagues/european-hockey_7.png" alt="Line chart of the 14 SHL teams&#x27; points over the 52 games of 2025-26, each line in the team&#x27;s color with its logo past the last game" loading="lazy"/><br/>The SHL points race<br/><small>European hockey</small>](tutorials/leagues/european-hockey.md#3-the-points-race)
+
+[<img src="/img/gallery/tutorials/leagues/european-hockey_9.png" alt="Scatter plot of the 14 SHL teams&#x27; goals scored against goals allowed per game in 2025-26, drawn as logos, with dashed league-average lines" loading="lazy"/><br/>SHL goals for and against<br/><small>European hockey</small>](tutorials/leagues/european-hockey.md#4-goals-for-and-against)
+
+[<img src="/img/gallery/tutorials/leagues/european-hockey_11.png" alt="Horizontal bars of the 12 Ligue Magnus teams&#x27; 2025-26 points, each in the team&#x27;s color with its logo at the end" loading="lazy"/><br/>Ligue Magnus points in team colors<br/><small>European hockey</small>](tutorials/leagues/european-hockey.md#5-ligue-magnus-points-in-team-colors)
+
+[<img src="/img/gallery/tutorials/leagues/european-hockey_21.png" alt="Bars showing how often SHL teams in each halfway place finished in the top six, topped by the 2025-26 teams&#x27; logos, faded for those that missed" loading="lazy"/><br/>Halfway places in the SHL, and who held on<br/><small>European hockey</small>](tutorials/leagues/european-hockey.md#4-the-chart)
 
 [<img src="/img/gallery/tutorials/leagues/soccer_16.png" alt="Twenty small panels of rolling five-match points, one per Premier League club in its ESPN color, with crests" loading="lazy"/><br/>Premier League form in club colors<br/><small>Soccer</small>](tutorials/leagues/soccer.md#5-form-club-by-club-in-club-colors)
 

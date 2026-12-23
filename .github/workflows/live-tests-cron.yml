@@ -6,10 +6,18 @@ on:
   schedule:
     - cron: "0 13 * * 1" # Every Monday at 13:00 UTC
   workflow_dispatch:
+    inputs:
+      only:
+        # A new notebook needs its rendered page in the same PR (tests/test_notebooks.py), and only a live run can
+        # render it: dispatch this on the PR's branch, then merge auto/render/<branch> into it.
+        description: >-
+          Render only these notebooks (space separated, e.g. leagues/nfl), on any branch. Skips the tests and pushes
+          the pages to auto/render/<branch>.
+        default: ""
 permissions:
   contents: read # each job below widens only what it needs
 concurrency:
-  group: live-tests-cron
+  group: live-tests-cron${{ inputs.only && format('-{0}', github.ref) || '' }}
   cancel-in-progress: false
 env:
   # Everything tools/render_notebooks.py and tools/home_figures.py write: the notebook pages of every section
@@ -54,6 +62,7 @@ jobs:
         run: uv sync --all-extras --all-groups --frozen
       - name: Run live tests
         id: run-pytest
+        if: ${{ !inputs.only }}
         env:
           SDVPLOT_LIVE_TESTS: "1"
         # --maxfail=10 keeps the report focused on the first cluster of
@@ -65,7 +74,7 @@ jobs:
           uv run --frozen pytest --maxfail=10 -rN 2>&1 | tee pytest-live.log
       - name: Run example notebooks (nbmake)
         # !cancelled(): run even when the live tests failed, so a drift week still gets the notebook signal.
-        if: ${{ !cancelled() }}
+        if: ${{ !cancelled() && !inputs.only }}
         # The example notebooks hit the same live APIs. Flakiness here shouldn't
         # mask the core live-test drift signal (the tracking issue keys off the
         # live tests and the tutorial render), so this leg is informational: continue-on-error with a
@@ -78,19 +87,26 @@ jobs:
           uv run --frozen pytest --nbmake --nbmake-timeout=600 examples/notebooks/ -q -rN 2>&1 | tee pytest-notebooks.log
       - name: Render the notebook pages
         # Re-execute every example notebook (examples/notebooks/**) and render it, with its outputs, to its
-        # section's pages, framed outputs and gallery cards. Only from main: a dispatch from another branch would
-        # otherwise build the refresh PR on top of that branch's unmerged commits.
+        # section's pages, framed outputs and gallery cards. All of them only from main: a dispatch from another
+        # branch would otherwise build the refresh PR on top of that branch's unmerged commits. With `only`, just
+        # those, on any branch.
         id: render
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        if: ${{ !cancelled() && (github.ref == 'refs/heads/main' || inputs.only) }}
         env:
           SDVPLOT_LIVE_TESTS: "1"
+          ONLY: ${{ inputs.only }}
         run: |
           # render_notebooks.py exits 1 if ANY notebook fails, but still writes the
           # pages that did render (a failed notebook keeps its prior page). Record
           # the failure for the drift issue instead of failing here, so one flake
           # never skips publishing the pages that did render.
           set -o pipefail
-          if ! uv run --frozen python tools/render_notebooks.py 2>&1 | tee render-notebooks.log; then
+          read -ra keys <<< "$ONLY"
+          if [ -n "$ONLY" ] && [ "${#keys[@]}" -eq 0 ]; then
+            echo "::error::only names no notebook, and without a key the renderer would run them all."
+            exit 1
+          fi
+          if ! uv run --frozen python tools/render_notebooks.py "${keys[@]/#/--only=}" 2>&1 | tee render-notebooks.log; then
             echo "failed=1" >> "$GITHUB_OUTPUT"
           fi
       - name: Draw the home page figures
@@ -98,7 +114,7 @@ jobs:
         # and their alt text. It writes nothing unless every figure drew, so a failure keeps the committed set;
         # the failure is recorded for the drift issue like the render's, and its log goes in the same file.
         id: figures
-        if: ${{ !cancelled() && github.ref == 'refs/heads/main' }}
+        if: ${{ !cancelled() && github.ref == 'refs/heads/main' && !inputs.only }}
         env:
           SDVPLOT_LIVE_TESTS: "1"
         run: |
@@ -114,6 +130,8 @@ jobs:
           mapfile -t paths <<< "$GENERATED_PATHS"
           if [ -n "$(git status --porcelain -- "${paths[@]}")" ]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No generated page changed, so this run pushes nothing (an older auto/ branch may still exist)."
           fi
       - name: Upload the generated pages
         if: ${{ !cancelled() && steps.tutorial-changes.outputs.has_changes == 'true' }}
@@ -148,6 +166,13 @@ jobs:
           path: pytest-live.log
           if-no-files-found: warn
           retention-days: 30
+      - name: Fail a branch render that lost a page
+        # On main a failed page opens the drift issue below; a branch has no issue, so the run itself must say so. Last,
+        # and `publish` runs either way, so the pages that did render still reach auto/render/<branch>.
+        if: ${{ !cancelled() && inputs.only && steps.render.outputs.failed == '1' }}
+        run: |
+          echo "::error::A notebook did not render: see the render step's log."
+          exit 1
 
   # Publishes the rendered tutorials on a fresh runner that executes no project code.
   publish:
@@ -176,6 +201,7 @@ jobs:
         # main is PR-only, so push a refresh branch and open/update a PR.
         env:
           GH_TOKEN: ${{ github.token }}
+          ONLY: ${{ inputs.only }}
         run: |
           mapfile -t paths <<< "$GENERATED_PATHS"
           if [ -z "$(git status --porcelain -- "${paths[@]}")" ]; then
@@ -183,6 +209,7 @@ jobs:
             exit 0
           fi
           branch="auto/tutorials-refresh"
+          if [ -n "$ONLY" ]; then branch="auto/render/$GITHUB_REF_NAME"; fi
           git config user.name "github-actions[bot]"
           git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
           git checkout -B "$branch"
@@ -192,6 +219,10 @@ jobs:
           done
           git commit -m "docs(tutorials): refresh executed notebook pages and home figures"
           git push -f origin "$branch"
+          if [ -n "$ONLY" ]; then # the branch's own PR takes the pages; no refresh PR
+            echo "::notice::Pushed the pages as $(git rev-parse HEAD) on $branch. A later run replaces them there."
+            exit 0
+          fi
           if [ -z "$(gh pr list --head "$branch" --state open --json number -q '.[0].number')" ]; then
             gh pr create --head "$branch" --base main \
               --title "docs(tutorials): weekly refresh of executed notebook pages and home figures" \
@@ -205,7 +236,7 @@ jobs:
   report:
     name: drift tracking issue
     needs: live
-    if: ${{ !cancelled() }}
+    if: ${{ !cancelled() && !inputs.only }}
     runs-on: ubuntu-latest
     permissions:
       issues: write # open / update / close the drift tracking issue

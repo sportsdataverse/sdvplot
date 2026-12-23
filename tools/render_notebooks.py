@@ -726,7 +726,10 @@ def main(argv: list[str] | None = None) -> int:
         try:
             render(book, execute=not args.no_execute)
         except Exception as e:  # noqa: BLE001 -- surface which notebook broke; it keeps its previous page
-            print(f"  FAILED {book.key}: {type(e).__name__}: {str(e)[:300]}", file=sys.stderr)
+            # nbclient's message is the cell's source, the traceback, then "ErrorName: message" last
+            text = str(e).strip()
+            cause = f" ... {text[300:].splitlines()[-1][-300:]}" if len(text) > 300 else ""
+            print(f"  FAILED {book.key}: {type(e).__name__}: {text[:300]}{cause}", file=sys.stderr)
             failures.append(book.key)
             continue
         print(f"  wrote {book.page.relative_to(ROOT).as_posix()}")

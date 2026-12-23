@@ -1,0 +1,33 @@
+{
+  "section": "tutorials/leagues",
+  "stem": "european-hockey",
+  "label": "European hockey",
+  "position": 44,
+  "page": "tutorials/leagues/european-hockey.md",
+  "items": [
+    {
+      "title": "The SHL points race",
+      "alt": "Line chart of the 14 SHL teams' points over the 52 games of 2025-26, each line in the team's color with its logo past the last game",
+      "image": "/img/gallery/tutorials/leagues/european-hockey_7.png",
+      "anchor": "3-the-points-race"
+    },
+    {
+      "title": "SHL goals for and against",
+      "alt": "Scatter plot of the 14 SHL teams' goals scored against goals allowed per game in 2025-26, drawn as logos, with dashed league-average lines",
+      "image": "/img/gallery/tutorials/leagues/european-hockey_9.png",
+      "anchor": "4-goals-for-and-against"
+    },
+    {
+      "title": "Ligue Magnus points in team colors",
+      "alt": "Horizontal bars of the 12 Ligue Magnus teams' 2025-26 points, each in the team's color with its logo at the end",
+      "image": "/img/gallery/tutorials/leagues/european-hockey_11.png",
+      "anchor": "5-ligue-magnus-points-in-team-colors"
+    },
+    {
+      "title": "Halfway places in the SHL, and who held on",
+      "alt": "Bars showing how often SHL teams in each halfway place finished in the top six, topped by the 2025-26 teams' logos, faded for those that missed",
+      "image": "/img/gallery/tutorials/leagues/european-hockey_21.png",
+      "anchor": "4-the-chart"
+    }
+  ]
+}

@@ -60,6 +60,9 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   only, each covering every tour, promotion or series ESPN has: they have no teams, so `teams()` does not list them (F1
   excepted). F1, NASCAR and IndyCar drivers share one ESPN id space. F1 drivers' Jolpica ids still need
   `id_system="league"`; without it a `driver_id` now gives None instead of an `InputError`.
+- Two league tutorials for the newer leagues: international basketball (EuroLeague, Liga ACB, ABA League, KBL and
+  B.League) and European hockey (SHL and Ligue Magnus). Each ends in a recipe tested on past seasons: whether a good
+  first half lasts, and when a top-six place is safe.
 
 ### Changed
 
