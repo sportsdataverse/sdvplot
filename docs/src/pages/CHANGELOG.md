@@ -60,6 +60,9 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   `plg` (Taiwan), `cba` (China), `nl` and `sihf` (Switzerland; both hold the National League's clubs), `liiga`
   (Finland), `del` (Germany), `icehl` (Austria), `eihl` (United Kingdom) and `metal` (Denmark). None has abbreviations
   yet. Two leagues gained teams: `cfb` (Davenport) and `soccer` (28 clubs and national sides).
+- Two league tutorials for the newer leagues: international basketball (EuroLeague, Liga ACB, ABA League, KBL and
+  B.League) and European hockey (SHL and Ligue Magnus). Each ends in a recipe tested on past seasons: whether a good
+  first half lasts, and when a top-six place is safe.
 
 ### Changed
 

@@ -110,6 +110,9 @@ Regenerate after changing any source, including a public function's docstring or
 fail the drift gates. doctoc rewrites a TOC after the changelog hook copies `CHANGELOG.md`: run the hooks until they
 pass (sync, doctoc, sync), or `test_docs_changelog_mirrors_the_root_changelog` fails.
 
+Rendering a pull request's notebooks without network access to the leagues: dispatch `live-tests-cron.yml` on the branch
+with `only="leagues/nfl leagues/nba"`. It pushes the pages to `auto/render/<branch>`; commit them on yours.
+
 Rendering notebooks: `render_notebooks.py` runs each kernel without `VSCODE_PID`, `POSITRON_VERSION`,
 `QUARTO_BIN_PATH` and `DATABRICKS_RUNTIME_VERSION` (great_tables picks its notebook CSS by them), so a render from a
 VS Code terminal matches the CI cron's. On Windows, run renders with `PYTHONIOENCODING=utf-8`. Never commit a

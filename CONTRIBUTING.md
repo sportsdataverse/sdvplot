@@ -131,6 +131,11 @@ renderer starts each kernel without `VSCODE_PID`, `POSITRON_VERSION`, `QUARTO_BI
 `DATABRICKS_RUNTIME_VERSION`, which change the CSS great_tables writes, so a render from an IDE terminal matches CI's.
 On Windows, set `PYTHONIOENCODING=utf-8` for a render.
 
+A maintainer can render a branch's notebooks on GitHub's runners, for a machine that can't reach the leagues or the
+logo archive: run the `live-tests-cron` workflow on that branch with `only` set to the notebooks' keys
+(`leagues/nfl leagues/nba`). It pushes the pages to `auto/render/<branch>`. Look at the figures, then commit the pages
+on your branch and delete `auto/render/<branch>`.
+
 ## Code standards for new modules
 
 - Python 3.10+, full type hints (`mypy` runs with `disallow_untyped_defs`), ruff with a 120-column limit.
