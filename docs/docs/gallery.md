@@ -106,6 +106,14 @@ Figures from the tutorials, cookbooks, recipes and leaderboards. Each card links
 
 [<img src="/img/gallery/tutorials/leagues/college-hockey_21.png" alt="The top fifteen Division I women&#x27;s teams by net rating, 2025-26, logos on the axis" loading="lazy"/><br/>Women's college hockey ratings<br/><small>College hockey</small>](tutorials/leagues/college-hockey.md#8-womens-ratings-and-team-logos)
 
+[<img src="/img/gallery/tutorials/leagues/european-hockey_7.png" alt="Line chart of the 14 SHL teams&#x27; points over the 52 games of 2025-26, each line in the team&#x27;s color with its logo past the last game" loading="lazy"/><br/>The SHL points race<br/><small>European hockey</small>](tutorials/leagues/european-hockey.md#3-the-points-race)
+
+[<img src="/img/gallery/tutorials/leagues/european-hockey_9.png" alt="Scatter plot of the 14 SHL teams&#x27; goals scored against goals allowed per game in 2025-26, drawn as logos, with dashed league-average lines" loading="lazy"/><br/>SHL goals for and against<br/><small>European hockey</small>](tutorials/leagues/european-hockey.md#4-goals-for-and-against)
+
+[<img src="/img/gallery/tutorials/leagues/european-hockey_11.png" alt="Horizontal bars of the 12 Ligue Magnus teams&#x27; 2025-26 points, each in the team&#x27;s color with its logo at the end" loading="lazy"/><br/>Ligue Magnus points in team colors<br/><small>European hockey</small>](tutorials/leagues/european-hockey.md#5-ligue-magnus-points-in-team-colors)
+
+[<img src="/img/gallery/tutorials/leagues/european-hockey_21.png" alt="Bars showing how often SHL teams in each halfway place finished in the top six, topped by the 2025-26 teams&#x27; logos, faded for those that missed" loading="lazy"/><br/>Halfway places in the SHL, and who held on<br/><small>European hockey</small>](tutorials/leagues/european-hockey.md#4-the-chart)
+
 [<img src="/img/gallery/tutorials/leagues/soccer_16.png" alt="Twenty small panels of rolling five-match points, one per Premier League club in its ESPN color, with crests" loading="lazy"/><br/>Premier League form in club colors<br/><small>Soccer</small>](tutorials/leagues/soccer.md#5-form-club-by-club-in-club-colors)
 
 [<img src="/img/gallery/tutorials/leagues/soccer_21.png" alt="Every Arsenal shot and goal of the 2025-26 Premier League on a sportypy half pitch, with the Arsenal crest" loading="lazy"/><br/>Soccer shot map on a pitch<br/><small>Soccer</small>](tutorials/leagues/soccer.md#7-the-champions-shots-on-a-pitch)
