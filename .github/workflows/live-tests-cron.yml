@@ -102,6 +102,10 @@ jobs:
           # never skips publishing the pages that did render.
           set -o pipefail
           read -ra keys <<< "$ONLY"
+          if [ -n "$ONLY" ] && [ "${#keys[@]}" -eq 0 ]; then
+            echo "::error::only names no notebook, and without a key the renderer would run them all."
+            exit 1
+          fi
           if ! uv run --frozen python tools/render_notebooks.py "${keys[@]/#/--only=}" 2>&1 | tee render-notebooks.log; then
             echo "failed=1" >> "$GITHUB_OUTPUT"
           fi
@@ -126,6 +130,8 @@ jobs:
           mapfile -t paths <<< "$GENERATED_PATHS"
           if [ -n "$(git status --porcelain -- "${paths[@]}")" ]; then
             echo "has_changes=true" >> "$GITHUB_OUTPUT"
+          else
+            echo "::notice::No generated page changed, so this run pushes nothing (an older auto/ branch may still exist)."
           fi
       - name: Upload the generated pages
         if: ${{ !cancelled() && steps.tutorial-changes.outputs.has_changes == 'true' }}
@@ -213,7 +219,10 @@ jobs:
           done
           git commit -m "docs(tutorials): refresh executed notebook pages and home figures"
           git push -f origin "$branch"
-          if [ -n "$ONLY" ]; then exit 0; fi  # the branch's own PR takes the pages; no refresh PR
+          if [ -n "$ONLY" ]; then # the branch's own PR takes the pages; no refresh PR
+            echo "::notice::Pushed the pages as $(git rev-parse HEAD) on $branch. A later run replaces them there."
+            exit 0
+          fi
           if [ -z "$(gh pr list --head "$branch" --state open --json number -q '.[0].number')" ]; then
             gh pr create --head "$branch" --base main \
               --title "docs(tutorials): weekly refresh of executed notebook pages and home figures" \

@@ -133,8 +133,9 @@ On Windows, set `PYTHONIOENCODING=utf-8` for a render.
 
 A maintainer can render a branch's notebooks on GitHub's runners, for a machine that can't reach the leagues or the
 logo archive: run the `live-tests-cron` workflow on that branch with `only` set to the notebooks' keys
-(`leagues/nfl leagues/nba`). It pushes the pages to `auto/render/<branch>`. Look at the figures, then commit the pages
-on your branch and delete `auto/render/<branch>`.
+(`leagues/nfl leagues/nba`). It pushes the pages to `auto/render/<branch>`, and the run's notice names the commit (or
+says that nothing changed). Look at the figures in that commit, take the pages from it onto your branch, and delete
+`auto/render/<branch>`; another run replaces what is there.
 
 ## Code standards for new modules
 
