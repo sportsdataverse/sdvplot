@@ -121,6 +121,26 @@ def test_a_4096_px_mark_is_decoded_no_bigger_than_it_is_drawn(mark_images):  # r
     assert sorted(img.size for img in _images._decoded.values()) == [(512, 512), (1280, 512)]
 
 
+def test_a_shrunken_mark_is_averaged_not_thinned(mark_images):  # OffsetImage's resample=False drops the thin lines
+    path = mark_images / "images" / "11" / f"{'1' * 64}.png"  # LV's logo
+    stripes = np.zeros((512, 512, 4), dtype=np.uint8)
+    stripes[..., 3] = 255
+    stripes[:, np.arange(512) % 8 < 4, :3] = 255  # black and white, 4 px each
+    Image.fromarray(stripes).save(path)
+    _images._clear_decoded()
+    fig = plt.figure(figsize=(4, 4), dpi=100)
+    ax = fig.add_axes((0, 0, 1, 1))
+    ax.set_axis_off()
+    sdvplot.add_logos(ax, [0.5], [0.5], ["LV"], league="nfl", height=0.1)  # 40 px: 13 image pixels each
+    smpl.title_image(ax, "LV", "", league="nfl", y=0.8)
+    fig.canvas.draw()
+    pixels = np.asarray(fig.canvas.buffer_rgba())[..., 0]
+    for box in ax.artists:
+        ext = box.offsetbox.get_window_extent(fig.canvas.get_renderer())
+        inner = pixels[round(400 - ext.y1) + 3 : round(400 - ext.y0) - 3, round(ext.x0) + 3 : round(ext.x1) - 3]
+        assert inner.size and 90 < inner.min() and inner.max() < 165  # an even grey; thinned, it is 0 and 255
+
+
 def test_a_figure_with_several_axes_names_the_fix(mark_images):
     fig, _ = plt.subplots(1, 2)
     with pytest.raises(ValueError, match=r"pass the Axes to draw on, e.g. fig.axes\[0\]"):

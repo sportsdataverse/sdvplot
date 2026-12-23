@@ -102,6 +102,8 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ### Fixed
 
+- Small logos, wordmarks and headshots on matplotlib, seaborn and plotnine charts are drawn smoothly. They were shrunk by
+  dropping pixels, so a thin line broke into dots (the Mercedes star, at 20 pixels, was a ring of specks).
 - sdvplot works with great-tables 1.3, and the `tables` extra allows `great_tables>=1.0,<1.4`. great-tables 1.3.0
   (2026-12-08) renders its CSS through custom properties and `light-dark()`, passes `cols_label_with()` the current
   label instead of the column name, and lets a table that sets no background color follow a dark page (VS Code,

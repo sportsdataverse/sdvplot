@@ -55,7 +55,7 @@ class _AxesFractionImage(OffsetImage):
     """An OffsetImage drawn at a fixed fraction of its Axes' height, whatever the dpi or figure size."""
 
     def __init__(self, arr: np.ndarray, ax: Axes, fraction: float, **kwargs: Any) -> None:
-        super().__init__(arr, **kwargs)
+        super().__init__(arr, resample=True, **kwargs)  # OffsetImage's default, False, drops pixels as it shrinks a mark
         self._sdv_ax, self._sdv_fraction = ax, fraction
         self._sdv_rows, self._sdv_cols = arr.shape[:2]
 
@@ -641,7 +641,7 @@ class _TitleImage(AnnotationBbox):
     def __init__(self, arr: np.ndarray, text: Text, side: str, height: float, align: Callable[[], float]) -> None:
         left = side == "left"
         super().__init__(
-            OffsetImage(arr, zoom=height / arr.shape[0]),  # OffsetImage sizes in points: rows * zoom
+            OffsetImage(arr, zoom=height / arr.shape[0], resample=True),  # OffsetImage sizes in points: rows * zoom
             (0.0, 0.5) if left else (1.0, 0.5),
             xycoords=text,  # a fraction of the text's bbox
             xybox=(-_TITLE_GAP if left else _TITLE_GAP, 0),
