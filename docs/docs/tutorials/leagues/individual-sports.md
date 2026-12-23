@@ -8,7 +8,7 @@ description: "Player photos for golf, tennis, MMA and racing: the PGA Tour's rep
 # Golf, tennis, UFC and NASCAR
 
 These sports have players instead of teams, so there are no logos or team colors to draw. What sdvplot has is the
-players' photos: pass an ESPN athlete id and `league="golf"`, `"tennis"`, `"mma"`, `"racing"` or `"f1"` to any headshot
+players' photos: pass an ESPN athlete id and `league="golf"`, `"tennis"`, `"mma"` or `"racing"` to any headshot
 function.
 
 It ends with a [recipe](#recipe-how-safe-is-a-54-hole-lead) that asks how often the golfer leading on Saturday night
@@ -484,8 +484,9 @@ in 161, so the field beats the leader about seven times in ten.
 **Before you rely on it:** four shots or more came up 64 times in eleven years, so "about four in five" could easily be
 seven in ten or nine in ten, and the true step from three shots to four is probably gentler than these bars. Lead size
 beat the plain guess in ten of the twelve seasons, not in 2016 or 2023. It is all this looks at: it doesn't know how
-good the leader is, who is chasing, or how many are close. Shared leads (110 of 461 past events) are left out. And big
-leads do go: Dustin Johnson led by six in Shanghai in 2017 and lost.
+good the leader is, who is chasing, or how many are close. Shared leads (110 of 461 past events) are left out. One of
+them wasn't shared: Jon Rahm led the 2021 Memorial by six but withdrew before the last round, and only players with four
+rounds count here. And big leads do go: Dustin Johnson led by six in Shanghai in 2017 and lost.
 
 These counts are from December 23, 2026. ESPN's old scoreboards sometimes come back a few events short, so your own run
 can differ by two or three leaders.
