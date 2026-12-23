@@ -536,6 +536,65 @@ class _Session:
         return _response(*(queue.pop(0) if len(queue) > 1 else queue[0]))
 
 
+class _Urls:
+    """Answers each URL (without scheme and query) from a dict of (status, body); anything else is an error."""
+
+    def __init__(self, answers):
+        self.answers, self.asked = answers, []
+
+    def get(self, url, timeout=None):
+        key = url.removeprefix("https://").split("?")[0]
+        self.asked.append(key)
+        return _response(*self.answers[key])
+
+
+def _listed(*teams):
+    return {"sports": [{"leagues": [{"teams": [{"team": t} for t in teams]}]}]}
+
+
+CORE = "sports.core.api.espn.com/v2/sports"
+
+
+def test_an_espn_list_is_completed_from_core_v2():
+    site, core = "a/apis/site/v2/sports/lacrosse/pll/teams", f"{CORE}/lacrosse/leagues/pll/teams"
+    refs = [{"$ref": f"http://{core}/{i}?lang=en"} for i in ("1", "2", "-2")]
+    s = _Urls(
+        {
+            site: (200, _listed({"id": "1", "displayName": "Boston Cannons"}, {"id": "-1", "displayName": "TBD"})),
+            core: (200, {"items": refs}),
+            f"{core}/2": (200, {"id": "2", "displayName": "Seattle University null", "abbreviation": "SEA"}),
+        }
+    )
+    rows = fs.fetch_espn_list(s, ["a"], "pll", "lacrosse", "pll")
+    # a bracket's "TBD" (a negative id) is no team, from either source; ESPN's "null" nickname is dropped
+    assert [(r["team_id"], r["display_name"]) for r in rows] == [("1", "Boston Cannons"), ("2", "Seattle University")]
+    assert f"{core}/1" not in s.asked  # the list has it: Core is asked only for the missing ones
+
+
+def test_an_espn_list_falls_back_to_the_next_host_and_stays_on_it():
+    path = "apis/site/v2/sports/football/nfl/teams"
+    s, hosts = _Urls({f"a/{path}": (403, {}), f"b/{path}": (200, _listed({"id": "12"}))}), ["a", "b"]
+    assert [r["team_id"] for r in fs.fetch_espn_list(s, hosts, "nfl", "football", "nfl")] == ["12"]
+    assert hosts == ["b"] and s.asked == [f"a/{path}", f"b/{path}"]  # and no Core list for a complete league
+
+
+def test_rugby_pools_every_competition_and_skips_one_with_no_season():
+    site, refs = (
+        "a/apis/site/v2/sports/rugby",
+        [{"$ref": f"http://{CORE}/rugby/leagues/{i}"} for i in (270557, 9, 180659)],
+    )
+    s = _Urls(
+        {
+            f"{CORE}/rugby/leagues": (200, {"items": refs}),
+            f"{site}/270557/teams": (200, _listed({"id": "25924", "displayName": "Leinster"})),
+            f"{site}/9/teams": (404, {}),
+            f"{site}/180659/teams": (200, _listed({"id": "1", "displayName": "England"}, {"id": "-1"})),
+        }
+    )
+    rows = fs.fetch_espn_rugby(s, ["a"])
+    assert [(r["league"], r["team_id"]) for r in rows] == [("rugby", "25924"), ("rugby", "1")]
+
+
 def _team(team_id, color=None, alt=None, location="Boston College"):
     return {"team": {"id": team_id, "displayName": f"{location} Eagles", "location": location, "color": color,
                      "alternateColor": alt}}  # fmt: skip

@@ -149,6 +149,8 @@ VS Code terminal matches the CI cron's. On Windows, run renders with `PYTHONIOEN
   other teams' ESPN ids (NHL stats ids 1-28; NCAA 513 is Notre Dame, ESPN 513 Dakota Wesleyan, which the index does not
   hold; Fox 25 is Ohio State, ESPN 25 California), so they are never tried under `"auto"`. Yahoo's
   dotted ids cannot collide, so `yahoo` is in `PRIORITY`.
+- Names no source gives go in `data-raw/curated/full_names.csv` (ESPN lists the NRL's clubs by nickname alone), former
+  ones in `former_aliases.csv` beside it; neither takes a value another team of the league has now.
 - A season disambiguates a reused code through the alias ranges; use OAK, SD or STL for relocations. Season bounds are
   the league's own.
 

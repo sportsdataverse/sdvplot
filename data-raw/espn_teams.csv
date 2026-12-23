@@ -1,4 +1,24 @@
 league,team_id,abbreviation,display_name,short_display_name,location,nickname,color,alternate_color
+afl,1,FRE,Fremantle,Fremantle,,Fremantle,5d368f,eeeeee
+afl,10,SUNS,Gold Coast SUNS,Gold Coast SUNS,,Gold Coast SUNS,b1212b,c09840
+afl,11,BL,Brisbane Lions,Brisbane Lions,,Brisbane Lions,6d144a,0e0e6d
+afl,12,RICH,Richmond,Richmond,,Richmond,e6b843,111111
+afl,13,HAW,Hawthorn,Hawthorn,,Hawthorn,462d22,ffa606
+afl,14,GEEL,Geelong Cats,Geelong Cats,,Geelong Cats,173246,eeeeee
+afl,15,ADEL,Adelaide Crows,Adelaide Crows,,Adelaide Crows,002a6f,ffaf25
+afl,16,ESS,Essendon,Essendon,,Essendon,b93535,353535
+afl,17,COLL,Collingwood,Collingwood,,Collingwood,222222,e2e2e2
+afl,18,STK,St Kilda,St Kilda,,St Kilda,b12526,333332
+afl,19,GCFC,Sydney Swans,Sydney Swans,,Sydney Swans,173246,353535
+afl,2,MELB,Melbourne,Melbourne,,Melbourne,00274d,ca1b09
+afl,21,,Fremantle,Fremantle,,Fremantle,,
+afl,3,WCE,West Coast Eagles,West Coast Eagles,,West Coast Eagles,24275a,fabd26
+afl,4,SYD,Sydney Swans,Sydney Swans,,Sydney Swans,b61300,e1e1e1
+afl,5,NMFC,North Melbourne,North Melbourne,,North Melbourne,124cb1,eeeeee
+afl,6,WB,Western Bulldogs,Western Bulldogs,,Western Bulldogs,25269f,b31419
+afl,7,PORT,Port Adelaide,Port Adelaide,,Port Adelaide,2498a5,eeeeee
+afl,8,GWS,GWS GIANTS,GWS GIANTS,,GWS GIANTS,F07947,4E4E4F
+afl,9,CARL,Carlton,Carlton,,Carlton,0d0e5f,0d0e5f
 cfb,101,ERKA,Eureka Red Devils,Eureka,Eureka,Red Devils,960a2c,c09a05
 cfb,101161,LYON,Lyon Scots,Lyon,Lyon,Scots,000000,
 cfb,101442,CTLA,Centenary (LA) Gentlemen,Centenary (LA),Centenary (LA),Gentlemen,000000,
@@ -1727,6 +1747,92 @@ ncaa_baseball,96,UNC,North Carolina Tar Heels,North Carolina,North Carolina,Tar 
 ncaa_baseball,97,WAKE,Wake Forest Demon Deacons,Wake Forest,Wake Forest,Demon Deacons,000000,
 ncaa_baseball,98,CREI,Creighton Bluejays,Creighton,Creighton,Bluejays,13299E,
 ncaa_baseball,99,NEB,Nebraska Cornhuskers,Nebraska,Nebraska,Cornhuskers,FE0D04,
+ncaa_fieldhockey,103,BC,Boston College Eagles,Boston College,Boston College,Eagles,111111,
+ncaa_fieldhockey,104,BU,Boston University Terriers,Boston University,Boston University,Terriers,cc0000,
+ncaa_fieldhockey,107,HC,Holy Cross Crusaders,Holy Cross,Holy Cross,Crusaders,0a0a0a,
+ncaa_fieldhockey,108,HARV,Harvard Crimson,Harvard,Harvard,Crimson,990000,
+ncaa_fieldhockey,111,NE,Northeastern Huskies,NORTHEASTERN,Northeastern,Huskies,CC0001,
+ncaa_fieldhockey,113,MASS,Massachusetts MInutewomen,Massachusetts,Massachusetts,MInutewomen,ac0d1e,
+ncaa_fieldhockey,119,TOW,Towson Tigers,Towson,Towson,Tigers,F3AE22,
+ncaa_fieldhockey,120,MD,Maryland Terrapins,Maryland,Maryland,Terrapins,d60039,
+ncaa_fieldhockey,123,ST.,St. Thomas Aquinas Spartans,Stac,St. Thomas Aquinas,Spartans,,
+ncaa_fieldhockey,127,MSU,Michigan State Spartans,Michigan State,Michigan State,Spartans,226b31,
+ncaa_fieldhockey,130,MICH,Michigan Wolverines,Michigan,Michigan,Wolverines,292942,
+ncaa_fieldhockey,139,SLU,Saint Louis Billikens,Saint Louis,Saint Louis,Billikens,00428c,
+ncaa_fieldhockey,150,DUKE,Duke Blue Devils,Duke,Duke,Blue Devils,004a7b,
+ncaa_fieldhockey,153,UNC,North Carolina Tar Heels,North Carolina,North Carolina,Tar Heels,002942,
+ncaa_fieldhockey,154,WAKE,Wake Forest Demon Deacons,Wake Forest,Wake Forest,Demon Deacons,000000,
+ncaa_fieldhockey,159,DART,Dartmouth Big Green,Dartmouth,Dartmouth,Big Green,005730,
+ncaa_fieldhockey,160,UNH,New Hampshire Wildcats,New Hampshire,New Hampshire,Wildcats,004371,
+ncaa_fieldhockey,163,PRIN,Princeton Tigers,Princeton,Princeton,Tigers,ff9408,
+ncaa_fieldhockey,164,RUTG,Rutgers Scarlet Knights,Rutgers,Rutgers,Scarlet Knights,000000,
+ncaa_fieldhockey,171,COLU,Columbia Lions,Columbia,Columbia,Lions,00295a,
+ncaa_fieldhockey,172,COR,Cornell Big Red,Cornell,Cornell,Big Red,d60027,
+ncaa_fieldhockey,183,SYR,Syracuse Orange,Syracuse,Syracuse,Orange,1A3E86,
+ncaa_fieldhockey,193,M-OH,Miami (OH) RedHawks,Miami (Oh),Miami (OH),RedHawks,ce2229,
+ncaa_fieldhockey,194,OSU,Ohio State Buckeyes,Ohio State,Ohio State,Buckeyes,de3129,
+ncaa_fieldhockey,195,OHIO,Ohio Bobcats,Ohio,Ohio,Bobcats,006342,
+ncaa_fieldhockey,2026,APP,App State Mountaineers,App State,App State,Mountaineers,000000,
+ncaa_fieldhockey,2050,BALL,Ball State Cardinals,BALL STATE,Ball State,Cardinals,de0000,
+ncaa_fieldhockey,2083,BUCK,Bucknell Bison,Bucknell,Bucknell,Bison,000060,
+ncaa_fieldhockey,209,LHU,Lock Haven Bald Eagles,Lock Haven,Lock Haven,Bald Eagles,,
+ncaa_fieldhockey,2117,CMU,Central Michigan Chippewas,Central Michigan,Central Michigan,Chippewas,7b0000,
+ncaa_fieldhockey,213,PSU,Penn State Nittany Lions,Penn State,Penn State,Nittany Lions,29294a,
+ncaa_fieldhockey,2142,COLG,Colgate Raiders,Colgate,Colgate,Raiders,910028,
+ncaa_fieldhockey,2166,DAV,Davidson Wildcats,Davidson,Davidson,Wildcats,000000,
+ncaa_fieldhockey,218,TEM,Temple Owls,Temple,Temple,Owls,bc0138,
+ncaa_fieldhockey,2182,DREX,Drexel Dragons,Drexel,Drexel,Dragons,020260,
+ncaa_fieldhockey,219,PENN,Pennsylvania Quakers,Pennsylvania,Pennsylvania,Quakers,B10021,
+ncaa_fieldhockey,2217,FAIR,Fairfield Stags,Fairfield,Fairfield,Stags,000000,
+ncaa_fieldhockey,222,VILL,Villanova Wildcats,Villanova,Villanova,Wildcats,006699,
+ncaa_fieldhockey,225,BRWN,Brown Bears,Brown,Brown,Bears,54413a,
+ncaa_fieldhockey,2275,HOF,Hofstra Pride,Hofstra,Hofstra,Pride,27297c,
+ncaa_fieldhockey,2291,IU ,IU Pennsylvania Crimson Hawks,Iup,IU Pennsylvania,Crimson Hawks,,
+ncaa_fieldhockey,2294,IOWA,Iowa Hawkeyes,Iowa,Iowa,Hawkeyes,000000,
+ncaa_fieldhockey,2309,KENT,Kent State Golden Flashes,Kent State,Kent State,Golden Flashes,212142,
+ncaa_fieldhockey,2325,LAS,La Salle Explorers,La Salle,La Salle,Explorers,000063,
+ncaa_fieldhockey,2329,LEH,Lehigh Mountain Hawks,Lehigh,Lehigh,Mountain Hawks,6c2b2a,
+ncaa_fieldhockey,2335,LIB,Liberty Flames,Liberty,Liberty,Flames,000073,
+ncaa_fieldhockey,2341,LIU,Long Island University Sharks,Long Island,Long Island University,Sharks,000000,
+ncaa_fieldhockey,2344,LONG,Longwood Lancers,Longwood,Longwood,Lancers,003273,
+ncaa_fieldhockey,2349,UML,UMass Lowell River Hawks,UMass Lowell,UMass Lowell,River Hawks,,
+ncaa_fieldhockey,2385,MERC,Mercyhurst Lakers,Mercyhurst,Mercyhurst,Lakers,,
+ncaa_fieldhockey,24,STAN,Stanford Cardinal,Stanford,Stanford,Cardinal,b72931,
+ncaa_fieldhockey,2405,MONM,Monmouth Hawks,Monmouth,Monmouth,Hawks,0d217b,
+ncaa_fieldhockey,2441,NHVN,New Haven Chargers,New Haven,New Haven,Chargers,,
+ncaa_fieldhockey,25,CAL,California Golden Bears,California,California,Golden Bears,002942,
+ncaa_fieldhockey,2507,PROV,Providence Friars,Providence,Providence,Friars,000000,
+ncaa_fieldhockey,2511,QUC,Queens University Royals,Queens University,Queens University,Royals,,
+ncaa_fieldhockey,2514,QUIN,Quinnipiac Bobcats,Quinnipiac,Quinnipiac,Bobcats,002162,
+ncaa_fieldhockey,2520,RID,Rider Broncs,Rider,Rider,Broncs,c82223,
+ncaa_fieldhockey,2529,SHU,Sacred Heart Pioneers,Sacred Heart,Sacred Heart,Pioneers,bb003a,
+ncaa_fieldhockey,256,JMU,James Madison Dukes,James Madison,James Madison,Dukes,0f1358,
+ncaa_fieldhockey,257,RICH,Richmond Spiders,Richmond,Richmond,Spiders,004371,
+ncaa_fieldhockey,258,UVA,Virginia Cavaliers,Virginia,Virginia,Cavaliers,000066,
+ncaa_fieldhockey,2598,SFPA,Saint Francis Red Wolves,Saint Francis,Saint Francis,Red Wolves,a20012,
+ncaa_fieldhockey,2603,JOES,Saint Joseph's Hawks,Saint Joseph's,Saint Joseph's,Hawks,BB003A,
+ncaa_fieldhockey,261,UVM,Vermont Catamounts,Vermont,Vermont,Catamounts,204631,
+ncaa_fieldhockey,2670,VCU,VCU Rams,VCU,VCU,Rams,929292,
+ncaa_fieldhockey,2681,WAG,Wagner Seahawks,Wagner,Wagner,Seahawks,003e22,
+ncaa_fieldhockey,2729,W&M,William & Mary Tribe,William & Mary,William & Mary,Tribe,00423e,
+ncaa_fieldhockey,2771,MRMK,Merrimack Warriors,Merrimack,Merrimack,Warriors,,
+ncaa_fieldhockey,2803,BRY,Bryant Bulldogs,Bryant,Bryant,Bulldogs,,
+ncaa_fieldhockey,284,STO,Stonehill Skyhawks,Stonehill,Stonehill,Skyhawks,,
+ncaa_fieldhockey,295,ODU,Old Dominion Monarchs,Old Dominion,Old Dominion,Monarchs,00507d,
+ncaa_fieldhockey,302,UCD,UC Davis Aggies,UC Davis,UC Davis,Aggies,103670,
+ncaa_fieldhockey,310,MUMO,Maryville (MO) Saints,Maryville (MO),Maryville (MO),Saints,,
+ncaa_fieldhockey,311,ME,Maine Black Bears,Maine,Maine,Black Bears,000000,
+ncaa_fieldhockey,322,LAF,Lafayette Leopards,Lafayette,Lafayette,Leopards,790000,
+ncaa_fieldhockey,399,UALB,UAlbany Great Danes,UAlbany,UAlbany,Great Danes,56438E,
+ncaa_fieldhockey,41,CONN,UConn Huskies,UConn,UConn,Huskies,0A1E5B,
+ncaa_fieldhockey,43,YALE,Yale Bulldogs,Yale,Yale,Bulldogs,004a81,
+ncaa_fieldhockey,44,AMER,American University Eagles,American,American University,Eagles,c41130,
+ncaa_fieldhockey,46,GTWN,Georgetown Hoyas,Georgetown,Georgetown,Hoyas,38427a,
+ncaa_fieldhockey,48,DEL,Delaware Fightin' Blue Hens,Delaware,Delaware,Fightin' Blue Hens,285998,
+ncaa_fieldhockey,77,NU,Northwestern Wildcats,Northwestern,Northwestern,Wildcats,372286,
+ncaa_fieldhockey,84,IU,Indiana Hoosiers,Indiana,Indiana,Hoosiers,580000,
+ncaa_fieldhockey,91,BELL,Bellarmine Knights,Bellarmine,Bellarmine,Knights,,
+ncaa_fieldhockey,97,LOU,Louisville Cardinals,Louisville,Louisville,Cardinals,de0018,
 ncaa_mhockey,1,UAA,Alaska Anchorage Seawolves,Alaska Anchorage,Alaska Anchorage,Seawolves,,
 ncaa_mhockey,103,BC,Boston College Eagles,Boston College,Boston College,Eagles,,
 ncaa_mhockey,104,BU,Boston University Terriers,Boston University,Boston University,Terriers,,
@@ -1843,6 +1949,180 @@ ncaa_mhockey,6887,NICC,Nichols Bison,Nichols,Nichols,Bison,,
 ncaa_mhockey,7536,CORTLAND,SUNY Cortland Red Dragons,SUNY Cortland,SUNY Cortland,Red Dragons,,
 ncaa_mhockey,87,ND,Notre Dame Fighting Irish,Notre Dame,Notre Dame,Fighting Irish,,
 ncaa_mhockey,9,ASU,Arizona State Sun Devils,Arizona State,Arizona State,Sun Devils,,
+ncaa_mlacrosse,104,BU,Boston University Terriers,Boston University,Boston University,Terriers,cc0000,
+ncaa_mlacrosse,107,HC,Holy Cross Crusaders,Holy Cross,Holy Cross,Crusaders,0a0a0a,
+ncaa_mlacrosse,108,HARV,Harvard Crimson,Harvard,Harvard,Crimson,990000,
+ncaa_mlacrosse,113,MASS,Massachusetts MInutewomen,Massachusetts,Massachusetts,MInutewomen,ac0d1e,
+ncaa_mlacrosse,116,MSM,Mount St. Mary's Mountaineers,Mount St. Marys,Mount St. Mary's,Mountaineers,001259,
+ncaa_mlacrosse,118,JHU,Johns Hopkins Blue Jays,Johns Hopkins,Johns Hopkins,Blue Jays,,
+ncaa_mlacrosse,119,TOW,Towson Tigers,Towson,Towson,Tigers,F3AE22,
+ncaa_mlacrosse,120,MD,Maryland Terrapins,Maryland,Maryland,Terrapins,d60039,
+ncaa_mlacrosse,130,MICH,Michigan Wolverines,Michigan,Michigan,Wolverines,292942,
+ncaa_mlacrosse,150,DUKE,Duke Blue Devils,Duke,Duke,Blue Devils,004a7b,
+ncaa_mlacrosse,153,UNC,North Carolina Tar Heels,North Carolina,North Carolina,Tar Heels,002942,
+ncaa_mlacrosse,159,DART,Dartmouth Big Green,Dartmouth,Dartmouth,Big Green,005730,
+ncaa_mlacrosse,163,PRIN,Princeton Tigers,Princeton,Princeton,Tigers,ff9408,
+ncaa_mlacrosse,164,RUTG,Rutgers Scarlet Knights,Rutgers,Rutgers,Scarlet Knights,000000,
+ncaa_mlacrosse,172,COR,Cornell Big Red,Cornell,Cornell,Big Red,d60027,
+ncaa_mlacrosse,174,HBRT,Hobart Statesmen,Hobart,Hobart,Statesmen,,
+ncaa_mlacrosse,179,SBU,St. Bonaventure Bonnies,St Bonaventure,St. Bonaventure,Bonnies,712A1B,
+ncaa_mlacrosse,183,SYR,Syracuse Orange,Syracuse,Syracuse,Orange,1A3E86,
+ncaa_mlacrosse,194,OSU,Ohio State Buckeyes,Ohio State,Ohio State,Buckeyes,de3129,
+ncaa_mlacrosse,2005,AF,Air Force Falcons,Air Force,Air Force,Falcons,004a7b,
+ncaa_mlacrosse,2066,BING,Binghamton Bearcats,Binghamton,Binghamton,Bearcats,00614A,
+ncaa_mlacrosse,2083,BUCK,Bucknell Bison,Bucknell,Bucknell,Bison,000060,
+ncaa_mlacrosse,2099,CAN,Canisius Griffins,Canisius,Canisius,Griffins,004a81,
+ncaa_mlacrosse,213,PSU,Penn State Nittany Lions,Penn State,Penn State,Nittany Lions,29294a,
+ncaa_mlacrosse,2142,COLG,Colgate Raiders,Colgate,Colgate,Raiders,910028,
+ncaa_mlacrosse,2172,DEN,Denver Pioneers,Denver,Denver,Pioneers,9c143d,
+ncaa_mlacrosse,2174,DETM,Detroit Mercy Titans,Detroit Mercy,Detroit Mercy,Titans,165b9e,
+ncaa_mlacrosse,2182,DREX,Drexel Dragons,Drexel,Drexel,Dragons,020260,
+ncaa_mlacrosse,219,PENN,Pennsylvania Quakers,Pennsylvania,Pennsylvania,Quakers,B10021,
+ncaa_mlacrosse,2217,FAIR,Fairfield Stags,Fairfield,Fairfield,Stags,000000,
+ncaa_mlacrosse,222,VILL,Villanova Wildcats,Villanova,Villanova,Wildcats,006699,
+ncaa_mlacrosse,225,BRWN,Brown Bears,Brown,Brown,Bears,54413a,
+ncaa_mlacrosse,2261,HAMP,Hampton Pirates,Hampton,Hampton,Pirates,0067AC,
+ncaa_mlacrosse,2272,HPU,High Point Panthers,High Point,High Point,Panthers,b0b7bc,
+ncaa_mlacrosse,2275,HOF,Hofstra Pride,Hofstra,Hofstra,Pride,27297c,
+ncaa_mlacrosse,2329,LEH,Lehigh Mountain Hawks,Lehigh,Lehigh,Mountain Hawks,6c2b2a,
+ncaa_mlacrosse,2330,LEM,Le Moyne Dolphins,Le Moyne,Le Moyne,Dolphins,,
+ncaa_mlacrosse,2341,LIU,Long Island University Sharks,Long Island,Long Island University,Sharks,000000,
+ncaa_mlacrosse,2349,UML,UMass Lowell River Hawks,UMass Lowell,UMass Lowell,River Hawks,,
+ncaa_mlacrosse,2352,L-MD,Loyola Maryland Greyhounds,Loyola Maryland,Loyola Maryland,Greyhounds,76a7a0,
+ncaa_mlacrosse,2363,MAN,Manhattan Jaspers,Manhattan,Manhattan,Jaspers,4f8537,
+ncaa_mlacrosse,2368,MRST,Marist Red Foxes,Marist,Marist,Red Foxes,e53730,
+ncaa_mlacrosse,2378,UMBC,UMBC Retrievers,UMBC,UMBC,Retrievers,000000,
+ncaa_mlacrosse,2382,MER,Mercer Bears,Mercer,Mercer,Bears,ff7f29,
+ncaa_mlacrosse,2385,MERC,Mercyhurst Lakers,Mercyhurst,Mercyhurst,Lakers,,
+ncaa_mlacrosse,2405,MONM,Monmouth Hawks,Monmouth,Monmouth,Hawks,0d217b,
+ncaa_mlacrosse,2426,NAVY,Navy Midshipmen,Navy,Navy,Midshipmen,0f1021,
+ncaa_mlacrosse,2507,PROV,Providence Friars,Providence,Providence,Friars,000000,
+ncaa_mlacrosse,2511,QUC,Queens University Royals,Queens University,Queens University,Royals,,
+ncaa_mlacrosse,2514,QUIN,Quinnipiac Bobcats,Quinnipiac,Quinnipiac,Bobcats,002162,
+ncaa_mlacrosse,2523,RMU,Robert Morris Colonials,Robert Morris,Robert Morris,Colonials,3d4262,
+ncaa_mlacrosse,2529,SHU,Sacred Heart Pioneers,Sacred Heart,Sacred Heart,Pioneers,bb003a,
+ncaa_mlacrosse,254,UTAH,Utah Utes,Utah,Utah,Utes,ce4242,
+ncaa_mlacrosse,2561,SIE,Siena Saints,Siena,Siena,Saints,006953,
+ncaa_mlacrosse,257,RICH,Richmond Spiders,Richmond,Richmond,Spiders,004371,
+ncaa_mlacrosse,258,UVA,Virginia Cavaliers,Virginia,Virginia,Cavaliers,000066,
+ncaa_mlacrosse,2599,SJU,St. John's Red Storm,St. John's,St. John's,Red Storm,e24552,
+ncaa_mlacrosse,2603,JOES,Saint Joseph's Hawks,Saint Joseph's,Saint Joseph's,Hawks,BB003A,
+ncaa_mlacrosse,261,UVM,Vermont Catamounts,Vermont,Vermont,Catamounts,204631,
+ncaa_mlacrosse,2619,STBK,Stony Brook Seawolves,Stony Brook,Stony Brook,Seawolves,003559,
+ncaa_mlacrosse,2678,VMI,VMI Keydets,VMI,VMI,Keydets,000000,
+ncaa_mlacrosse,2681,WAG,Wagner Seahawks,Wagner,Wagner,Seahawks,003e22,
+ncaa_mlacrosse,269,MARQ,Marquette Golden Eagles,Marquette,Marquette,Golden Eagles,083963,
+ncaa_mlacrosse,2771,MRMK,Merrimack Warriors,Merrimack,Merrimack,Warriors,,
+ncaa_mlacrosse,2803,BRY,Bryant Bulldogs,Bryant,Bryant,Bulldogs,,
+ncaa_mlacrosse,2885,NJIT,NJIT Highlanders,NJIT,NJIT,Highlanders,,
+ncaa_mlacrosse,294,JAX,Jacksonville Dolphins,Jacksonville,Jacksonville,Dolphins,008568,
+ncaa_mlacrosse,314,IONA,Iona Gaels,Iona,Iona,Gaels,8c001a,
+ncaa_mlacrosse,322,LAF,Lafayette Leopards,Lafayette,Lafayette,Leopards,790000,
+ncaa_mlacrosse,325,CLE,Cleveland State Vikings,Cleveland State,Cleveland State,Vikings,006633,
+ncaa_mlacrosse,349,ARMY,Army Black Knights,Army,Army,Black Knights,ce9c00,
+ncaa_mlacrosse,399,UALB,UAlbany Great Danes,UAlbany,UAlbany,Great Danes,56438E,
+ncaa_mlacrosse,43,YALE,Yale Bulldogs,Yale,Yale,Bulldogs,004a81,
+ncaa_mlacrosse,46,GTWN,Georgetown Hoyas,Georgetown,Georgetown,Hoyas,38427a,
+ncaa_mlacrosse,48,DEL,Delaware Fightin' Blue Hens,Delaware,Delaware,Fightin' Blue Hens,285998,
+ncaa_mlacrosse,87,ND,Notre Dame Fighting Irish,Notre Dame,Notre Dame,Fighting Irish,313a98,
+ncaa_mlacrosse,91,BELL,Bellarmine Knights,Bellarmine,Bellarmine,Knights,,
+ncaa_mvolleyball,108,HARV,Harvard Crimson,Harvard,Harvard,Crimson,990000,dbdbdb
+ncaa_mvolleyball,111369,CUI,Concordia University Irvine Golden Eagles,Concordia Irv,Concordia University Irvine,Golden Eagles,,
+ncaa_mvolleyball,116459,SUCA,Simpson (CA) Red Hawks,Simpson (CA),Simpson (CA),Red Hawks,,
+ncaa_mvolleyball,117485,EDW,Edward Waters Tigers,Edward Waters,Edward Waters,Tigers,,
+ncaa_mvolleyball,118348,MNLO,Menlo Oaks,Menlo,Menlo,Oaks,,
+ncaa_mvolleyball,119333,VANG,Vanguard Lions,Vanguard,Vanguard,Lions,,
+ncaa_mvolleyball,119676,TMOR,Thomas More Saints,Thomas More,Thomas More,Saints,,
+ncaa_mvolleyball,121117,JSP,Jessup Warriors,Jessup,Jessup,Warriors,,
+ncaa_mvolleyball,121290,RSVT,Roosevelt Lakers,Roosevelt,Roosevelt,Lakers,,
+ncaa_mvolleyball,121312,UCME,UC Merced Bobcats,UC Merced,UC Merced,Bobcats,,
+ncaa_mvolleyball,122556,UCWV,Charleston (WV) Golden Eagles,Charleston WV,Charleston (WV),Golden Eagles,,
+ncaa_mvolleyball,123,STAC,St. Thomas Aquinas Spartans,St Thm Aquinas,St. Thomas Aquinas,Spartans,,
+ncaa_mvolleyball,123447,LMUT,Lincoln Memorial Railsplitters,Lincoln Mem,Lincoln Memorial,Railsplitters,,
+ncaa_mvolleyball,123448,QUC,Queens University Royals,Queens,Queens University,Royals,,
+ncaa_mvolleyball,125228,NGU,North Greenville Trailblazers,N Greenville,North Greenville,Trailblazers,,
+ncaa_mvolleyball,125254,MUMO,Maryville (MO) Saints,Maryville (MO),Maryville (MO),Saints,,
+ncaa_mvolleyball,125314,DMN,Daemen Wildcats,Daemen,Daemen,Wildcats,,
+ncaa_mvolleyball,125353,CNSU,Central State Marauders,Central St,Central State,Marauders,,
+ncaa_mvolleyball,125354,LIU,Long Island University Sharks,Long Island,Long Island University,Sharks,,
+ncaa_mvolleyball,125583,FDU,Fairleigh Dickinson Knights,FDU,Fairleigh Dickinson,Knights,,
+ncaa_mvolleyball,125660,EUGA,Emmanuel (GA) Lions,Emmanuel (GA),Emmanuel (GA),Lions,,
+ncaa_mvolleyball,125665,TUSC,Tusculum Pioneers,Tusculum,Tusculum,Pioneers,,
+ncaa_mvolleyball,127262,MRMK,Merrimack Warriors,Merrimack,Merrimack,Warriors,,
+ncaa_mvolleyball,127336,MS&T,Missouri S&T Miners,Missouri S&T,Missouri S&T,Miners,,
+ncaa_mvolleyball,127650,AIC,American International Yellow Jackets,American Int'l,American International,Yellow Jackets,,
+ncaa_mvolleyball,128930,FVSU,Fort Valley State Wildcats,Fort Valley St,Fort Valley State,Wildcats,,
+ncaa_mvolleyball,128989,KYSU,Kentucky State Thorobreds,Kentucky St,Kentucky State,Thorobreds,,
+ncaa_mvolleyball,129349,DMNY,Dominican (NY) Chargers,Dominican (NY),Dominican (NY),Chargers,,
+ncaa_mvolleyball,130474,BARR,Barry Buccaneers,Barry,Barry,Buccaneers,,
+ncaa_mvolleyball,130478,DYU,D'Youville Saints,D'Youville,D'Youville,Saints,,
+ncaa_mvolleyball,130481,RWC,Roberts Wesleyan Redhawks,Roberts Wslyn,Roberts Wesleyan,Redhawks,,
+ncaa_mvolleyball,130731,ECMA,Emmanuel (MA) Saints,Emmanuel (MA),Emmanuel (MA),Saints,,
+ncaa_mvolleyball,132126,SPLD,Spalding Golden Eagles,Spalding,Spalding,Golden Eagles,,
+ncaa_mvolleyball,132127,WCMO,Westminster (MO) Blue Jays,Westminster MO,Westminster (MO),Blue Jays,,
+ncaa_mvolleyball,132171,ERKA,Eureka Red Devils,Eureka,Eureka,Red Devils,,
+ncaa_mvolleyball,132366,,Vcu Vcu,Vcu,Vcu,Vcu,,
+ncaa_mvolleyball,132367,RCU,Rochester Christian Warriors,Rchster Chrstn,Rochester Christian,Warriors,,
+ncaa_mvolleyball,134868,SPTB,Spartanburg Methodist Pioneers,Spartanburg,Spartanburg Methodist,Pioneers,,
+ncaa_mvolleyball,163,PRIN,Princeton Tigers,Princeton,Princeton,Tigers,ff9408,ff6000
+ncaa_mvolleyball,164,RUTG,Rutgers Scarlet Knights,Rutgers,Rutgers,Scarlet Knights,000000,ffffff
+ncaa_mvolleyball,194,OSU,Ohio State Buckeyes,Ohio State,Ohio State,Buckeyes,de3129,505056
+ncaa_mvolleyball,2050,BALL,Ball State Cardinals,Ball State,Ball State,Cardinals,de0000,ffffff
+ncaa_mvolleyball,2054,BART,Barton Bulldogs,Barton,Barton,Bulldogs,,000000
+ncaa_mvolleyball,2058,BMTA,Belmont Abbey Crusaders,Belmont Abbey,Belmont Abbey,Crusaders,,b5b6b3
+ncaa_mvolleyball,2059,BEN,Benedict Tigers,Benedict,Benedict,Tigers,,
+ncaa_mvolleyball,2107,CAT,Catawba Indians,Catawba,Catawba,Indians,,cb152f
+ncaa_mvolleyball,213,PSU,Penn State Nittany Lions,Penn State,Penn State,Nittany Lions,29294a,002e5c
+ncaa_mvolleyball,2215,ERSK,Erskine Flying Fleet,Erskine,Erskine,Flying Fleet,,000000
+ncaa_mvolleyball,2233,FRKL,Franklin Grizzlies,Franklin,Franklin,Grizzlies,,fdd106
+ncaa_mvolleyball,2244,GMU,George Mason Patriots,George Mason,George Mason,Patriots,016600,ecb010
+ncaa_mvolleyball,2253,GCU,Grand Canyon Lopes,Grand Canyon,Grand Canyon,Lopes,,ffffff
+ncaa_mvolleyball,2327,LMCR,Lees McRae Bobcats,Lees McRae,Lees McRae,Bobcats,,
+ncaa_mvolleyball,2332,LEW,Lewis Flyers,Lewis,Lewis,Flyers,,
+ncaa_mvolleyball,2350,LUC,Loyola Chicago Ramblers,Loyola Chicago,Loyola Chicago,Ramblers,9d1244,
+ncaa_mvolleyball,2363,MAN,Manhattan Jaspers,Manhattan,Manhattan,Jaspers,4f8537,b5b7ba
+ncaa_mvolleyball,2379,UMES,Maryland-Eastern Shore Hawks,MD-Eastern,Maryland-Eastern Shore,Hawks,5c2301,b5b7ba
+ncaa_mvolleyball,2384,MERCY,Mercy Flyers,Mercy,Mercy,Flyers,0b335e,aa9b8d
+ncaa_mvolleyball,24,STAN,Stanford Cardinal,Stanford,Stanford,Cardinal,b72931,ffffff
+ncaa_mvolleyball,2418,UMO,Mount Olive Trojans,Mount Olive,Mount Olive,Trojans,,
+ncaa_mvolleyball,2444,NBRY,Newberry Wolves,Newberry,Newberry,Wolves,,8a8c8f
+ncaa_mvolleyball,2463,CSUN,Cal State Northridge Matadors,CSU Northridge,Cal State Northridge,Matadors,b50000,
+ncaa_mvolleyball,2474,OCU,Oakland City Mighty Oaks,Oakland City,Oakland City,Mighty Oaks,,
+ncaa_mvolleyball,2492,PEPP,Pepperdine Waves,Pepperdine,Pepperdine,Waves,009c98,dc762f
+ncaa_mvolleyball,2503,PRM,Puerto Rico-Mayaguez Bulldogs,PR-Mayaguez,Puerto Rico-Mayaguez,Bulldogs,,
+ncaa_mvolleyball,252,BYU,BYU Cougars,BYU,BYU,Cougars,002942,ffffff
+ncaa_mvolleyball,2525,RCKH,Rockhurst Hawks,Rockhurst,Rockhurst,Hawks,,
+ncaa_mvolleyball,2529,SHU,Sacred Heart Pioneers,Sacred Heart,Sacred Heart,Pioneers,bb003a,c29472
+ncaa_mvolleyball,2540,UCSB,UC Santa Barbara Gauchos,Santa Barbara,UC Santa Barbara,Gauchos,101084,febc11
+ncaa_mvolleyball,2586,SWBU,Southwest Baptist Bearcats,SW Baptist,Southwest Baptist,Bearcats,,
+ncaa_mvolleyball,2598,SFPA,Saint Francis Red Wolves,Saint Francis,Saint Francis,Red Wolves,a20012,000000
+ncaa_mvolleyball,26,UCLA,UCLA Bruins,UCLA,UCLA,Bruins,005a94,f2a900
+ncaa_mvolleyball,279,PAC,Pacific Tigers,Pacific,Pacific,Tigers,ff5109,c2c3c0
+ncaa_mvolleyball,28,UCSD,UC San Diego Tritons,UC San Diego,UC San Diego,Tritons,,ffcd00
+ncaa_mvolleyball,2815,LIN,Lindenwood Lions,Lindenwood,Lindenwood,Lions,,
+ncaa_mvolleyball,2816,MCK,McKendree Bearcats,McKendree,McKendree,Bearcats,,
+ncaa_mvolleyball,2825,QUI,Quincy Hawks,Quincy,Quincy,Hawks,,
+ncaa_mvolleyball,2870,PFW,Purdue Fort Wayne Mastodons,Purdue FW,Purdue Fort Wayne,Mastodons,00378A,000000
+ncaa_mvolleyball,2885,NJIT,NJIT Highlanders,NJIT,NJIT,Highlanders,,df3e2e
+ncaa_mvolleyball,2889,PRB,Puerto Rico-Bayamon Pirates,PR-Bayamon,Puerto Rico-Bayamon,Pirates,,
+ncaa_mvolleyball,2917,LEMO,LeMoyne-Owen Magicians,LeMoyne-Owen,LeMoyne-Owen,Magicians,,
+ncaa_mvolleyball,2939,UJ,Jamestown Jimmies,Jamestown,Jamestown,Jimmies,,
+ncaa_mvolleyball,299,LBSU,Long Beach State Beach,Long Beach St,Long Beach State,Beach,000000,f1f2f3
+ncaa_mvolleyball,30,USC,USC Trojans,USC,USC,Trojans,a50010,ffcc00
+ncaa_mvolleyball,300,UCI,UC Irvine Anteaters,UC Irvine,UC Irvine,Anteaters,00108c,fec52e
+ncaa_mvolleyball,3259,KNG,King (TN) KING UNIVERSITY,King (TN),King (TN),KING UNIVERSITY,,
+ncaa_mvolleyball,435,PRRP,Puerto Rico-Rio Piedras PUERTO RICO-RIO PIEDRAS,PR-Rio Piedras,Puerto Rico-Rio Piedras,PUERTO RICO-RIO PIEDRAS,,
+ncaa_mvolleyball,62,HAW,Hawai'i Rainbow Warriors,Hawai'i,Hawai'i,Rainbow Warriors,004231,ffffff
+ncaa_mvolleyball,85,IUIN,IU Indianapolis Jaguars,IU Indy,IU Indianapolis,Jaguars,ca3a44,d59f0f
+ncaa_mvolleyball,94,NKU,Northern Kentucky Norse,N Kentucky,Northern Kentucky,Norse,,000000
+ncaa_mwaterpolo,163,PRIN,Princeton Tigers,Princeton,Princeton,Tigers,ff9408,
+ncaa_mwaterpolo,2230,FOR,Fordham Rams,Fordham,Fordham,Rams,a50019,
+ncaa_mwaterpolo,2351,LMU,Loyola Marymount Lions,Loyola Marymount,Loyola Marymount,Lions,880029,
+ncaa_mwaterpolo,24,STAN,Stanford Cardinal,Stanford,Stanford,Cardinal,b72931,
+ncaa_mwaterpolo,25,CAL,California Golden Bears,California,California,Golden Bears,002942,
+ncaa_mwaterpolo,26,UCLA,UCLA Bruins,UCLA,UCLA,Bruins,005a94,
+ncaa_mwaterpolo,299,LBSU,Long Beach State 49ers,Long Beach State,Long Beach State,49ers,000000,
+ncaa_mwaterpolo,506,CUI,Concordia University Irvine Eagles,Concordia,Concordia University Irvine,Eagles,,
 ncaa_softball,1080,KY,Louisville KY,LVKENTUCKY,Louisville KY,Louisville KY,,
 ncaa_softball,1104,CBU,California Baptist Lancers,CA Baptist,California Baptist,Lancers,000000,
 ncaa_softball,1106,UNA,North Alabama Lions,North Alabama,North Alabama,Lions,000000,
@@ -2337,6 +2617,504 @@ ncaa_whockey,315,NIA,Niagara Purple Eagles,Niagara,Niagara,Purple Eagles,,
 ncaa_whockey,41,CONN,UConn Huskies,UConn,UConn,Huskies,,
 ncaa_whockey,43,YALE,Yale Bulldogs,Yale,Yale,Bulldogs,,
 ncaa_whockey,430,POST,Post Eagles,Post,Post,Eagles,,
+ncaa_wlacrosse,103,BC,Boston College Eagles,Boston College,Boston College,Eagles,111111,
+ncaa_wlacrosse,104,BU,Boston University Terriers,Boston University,Boston University,Terriers,cc0000,
+ncaa_wlacrosse,107,HC,Holy Cross Crusaders,Holy Cross,Holy Cross,Crusaders,0a0a0a,
+ncaa_wlacrosse,108,HARV,Harvard Crimson,Harvard,Harvard,Crimson,990000,
+ncaa_wlacrosse,113,MASS,Massachusetts MInutewomen,Massachusetts,Massachusetts,MInutewomen,ac0d1e,
+ncaa_wlacrosse,116,MSM,Mount St. Mary's Mountaineers,Mount St. Marys,Mount St. Mary's,Mountaineers,001259,
+ncaa_wlacrosse,118,JHU,Johns Hopkins Blue Jays,Johns Hopkins,Johns Hopkins,Blue Jays,,
+ncaa_wlacrosse,119,TOW,Towson Tigers,Towson,Towson,Tigers,F3AE22,
+ncaa_wlacrosse,120,MD,Maryland Terrapins,Maryland,Maryland,Terrapins,d60039,
+ncaa_wlacrosse,130,MICH,Michigan Wolverines,Michigan,Michigan,Wolverines,292942,
+ncaa_wlacrosse,150,DUKE,Duke Blue Devils,Duke,Duke,Blue Devils,004a7b,
+ncaa_wlacrosse,151,ECU,East Carolina Pirates,East Carolina,East Carolina,Pirates,4b1869,
+ncaa_wlacrosse,153,UNC,North Carolina Tar Heels,North Carolina,North Carolina,Tar Heels,002942,
+ncaa_wlacrosse,159,DART,Dartmouth Big Green,Dartmouth,Dartmouth,Big Green,005730,
+ncaa_wlacrosse,160,UNH,New Hampshire Wildcats,New Hampshire,New Hampshire,Wildcats,004371,
+ncaa_wlacrosse,161,FDU,Fairleigh Dickinson Knights,Fairleigh Dickinson,Fairleigh Dickinson,Knights,00449C,
+ncaa_wlacrosse,163,PRIN,Princeton Tigers,Princeton,Princeton,Tigers,ff9408,
+ncaa_wlacrosse,164,RUTG,Rutgers Scarlet Knights,Rutgers,Rutgers,Scarlet Knights,000000,
+ncaa_wlacrosse,171,COLU,Columbia Lions,Columbia,Columbia,Lions,00295a,
+ncaa_wlacrosse,172,COR,Cornell Big Red,Cornell,Cornell,Big Red,d60027,
+ncaa_wlacrosse,179,SBU,St. Bonaventure Bonnies,St Bonaventure,St. Bonaventure,Bonnies,712A1B,
+ncaa_wlacrosse,183,SYR,Syracuse Orange,Syracuse,Syracuse,Orange,1A3E86,
+ncaa_wlacrosse,194,OSU,Ohio State Buckeyes,Ohio State,Ohio State,Buckeyes,de3129,
+ncaa_wlacrosse,2006,AKR,Akron Zips,Akron,Akron,Zips,0A1E5B,
+ncaa_wlacrosse,2046,APSU,Austin Peay Govs,Austin Peay,Austin Peay,Govs,8e0b0b,
+ncaa_wlacrosse,2066,BING,Binghamton Bearcats,Binghamton,Binghamton,Bearcats,00614A,
+ncaa_wlacrosse,2083,BUCK,Bucknell Bison,Bucknell,Bucknell,Bison,000060,
+ncaa_wlacrosse,2086,BTLR,Butler Bulldogs,Butler,Butler,Bulldogs,0d1361,
+ncaa_wlacrosse,2097,CAM,Campbell Fighting Camels,Campbell,Campbell,Fighting Camels,000000,
+ncaa_wlacrosse,2099,CAN,Canisius Griffins,Canisius,Canisius,Griffins,004a81,
+ncaa_wlacrosse,21,SDSU,San Diego State Aztecs,San Diego State,San Diego State,Aztecs,d60039,
+ncaa_wlacrosse,2115,CCSU,Central Connecticut Blue Devils,Central Connecticut,Central Connecticut,Blue Devils,1e489c,
+ncaa_wlacrosse,2117,CMU,Central Michigan Chippewas,Central Michigan,Central Michigan,Chippewas,7b0000,
+ncaa_wlacrosse,213,PSU,Penn State Nittany Lions,Penn State,Penn State,Nittany Lions,29294a,
+ncaa_wlacrosse,2132,CIN,Cincinnati Bearcats,Cincinnati,Cincinnati,Bearcats,000000,
+ncaa_wlacrosse,2142,COLG,Colgate Raiders,Colgate,Colgate,Raiders,910028,
+ncaa_wlacrosse,2166,DAV,Davidson Wildcats,Davidson,Davidson,Wildcats,000000,
+ncaa_wlacrosse,2169,DSU,Delaware State Hornets,Delaware State,Delaware State,Hornets,FF3630,
+ncaa_wlacrosse,2172,DEN,Denver Pioneers,Denver,Denver,Pioneers,9c143d,
+ncaa_wlacrosse,2174,DETM,Detroit Mercy Titans,Detroit Mercy,Detroit Mercy,Titans,165b9e,
+ncaa_wlacrosse,218,TEM,Temple Owls,Temple,Temple,Owls,bc0138,
+ncaa_wlacrosse,2182,DREX,Drexel Dragons,Drexel,Drexel,Dragons,020260,
+ncaa_wlacrosse,2184,DUQ,Duquesne Dukes,Duquesne,Duquesne,Dukes,283a61,
+ncaa_wlacrosse,219,PENN,Pennsylvania Quakers,Pennsylvania,Pennsylvania,Quakers,B10021,
+ncaa_wlacrosse,2199,EMU,Eastern Michigan Eagles,Eastern Michigan,Eastern Michigan,Eagles,217038,
+ncaa_wlacrosse,221,PITT,Pittsburgh Panthers,Pittsburgh,Pittsburgh,Panthers,313169,
+ncaa_wlacrosse,2210,ELON,Elon Phoenix,Elon,Elon,Phoenix,020303,
+ncaa_wlacrosse,2217,FAIR,Fairfield Stags,Fairfield,Fairfield,Stags,000000,
+ncaa_wlacrosse,222,VILL,Villanova Wildcats,Villanova,Villanova,Wildcats,006699,
+ncaa_wlacrosse,2241,GWEB,Gardner-Webb Runnin' Bulldogs,Gardner-Webb,Gardner-Webb,Runnin' Bulldogs,CF0000,
+ncaa_wlacrosse,2244,GMU,George Mason Patriots,George Mason,George Mason,Patriots,016600,
+ncaa_wlacrosse,225,BRWN,Brown Bears,Brown,Brown,Bears,54413a,
+ncaa_wlacrosse,227,URI,Rhode Island Rams,Rhode Island,Rhode Island,Rams,003559,
+ncaa_wlacrosse,2272,HPU,High Point Panthers,High Point,High Point,Panthers,b0b7bc,
+ncaa_wlacrosse,2275,HOF,Hofstra Pride,Hofstra,Hofstra,Pride,27297c,
+ncaa_wlacrosse,228,CLEM,Clemson Tigers,Clemson,Clemson,Tigers,f35b0f,
+ncaa_wlacrosse,2309,KENT,Kent State Golden Flashes,Kent State,Kent State,Golden Flashes,212142,
+ncaa_wlacrosse,231,FUR,Furman Paladins,Furman,Furman,Paladins,4A2184,
+ncaa_wlacrosse,2325,LAS,La Salle Explorers,La Salle,La Salle,Explorers,000063,
+ncaa_wlacrosse,2329,LEH,Lehigh Mountain Hawks,Lehigh,Lehigh,Mountain Hawks,6c2b2a,
+ncaa_wlacrosse,2330,LEM,Le Moyne Dolphins,Le Moyne,Le Moyne,Dolphins,,
+ncaa_wlacrosse,2335,LIB,Liberty Flames,Liberty,Liberty,Flames,000073,
+ncaa_wlacrosse,2341,LIU,Long Island University Sharks,Long Island,Long Island University,Sharks,000000,
+ncaa_wlacrosse,2344,LONG,Longwood Lancers,Longwood,Longwood,Lancers,003273,
+ncaa_wlacrosse,2349,UML,UMass Lowell River Hawks,UMass Lowell,UMass Lowell,River Hawks,,
+ncaa_wlacrosse,2352,L-MD,Loyola Maryland Greyhounds,Loyola Maryland,Loyola Maryland,Greyhounds,76a7a0,
+ncaa_wlacrosse,2363,MAN,Manhattan Jaspers,Manhattan,Manhattan,Jaspers,4f8537,
+ncaa_wlacrosse,2368,MRST,Marist Red Foxes,Marist,Marist,Red Foxes,e53730,
+ncaa_wlacrosse,2378,UMBC,UMBC Retrievers,UMBC,UMBC,Retrievers,000000,
+ncaa_wlacrosse,238,VAN,Vanderbilt Commodores,Vanderbilt,Vanderbilt,Commodores,000000,
+ncaa_wlacrosse,2382,MER,Mercer Bears,Mercer,Mercer,Bears,ff7f29,
+ncaa_wlacrosse,2385,MERC,Mercyhurst Lakers,Mercyhurst,Mercyhurst,Lakers,,
+ncaa_wlacrosse,24,STAN,Stanford Cardinal,Stanford,Stanford,Cardinal,b72931,
+ncaa_wlacrosse,2405,MONM,Monmouth Hawks,Monmouth,Monmouth,Hawks,0d217b,
+ncaa_wlacrosse,2426,NAVY,Navy Midshipmen,Navy,Navy,Midshipmen,0f1021,
+ncaa_wlacrosse,2429,CLT,Charlotte 49ers,Charlotte,Charlotte,49ers,0C562D,
+ncaa_wlacrosse,2441,NHVN,New Haven Chargers,New Haven,New Haven,Chargers,,
+ncaa_wlacrosse,2483,ORE,Oregon Ducks,Oregon,Oregon,Ducks,044520,
+ncaa_wlacrosse,25,CAL,California Golden Bears,California,California,Golden Bears,002942,
+ncaa_wlacrosse,2506,PRES,Presbyterian Blue Hose,Presbyterian,Presbyterian,Blue Hose,,
+ncaa_wlacrosse,2511,QUC,Queens University Royals,Queens University,Queens University,Royals,,
+ncaa_wlacrosse,2514,QUIN,Quinnipiac Bobcats,Quinnipiac,Quinnipiac,Bobcats,002162,
+ncaa_wlacrosse,2515,RAD,Radford Highlanders,Radford,Radford,Highlanders,bd1818,
+ncaa_wlacrosse,2520,RID,Rider Broncs,Rider,Rider,Broncs,c82223,
+ncaa_wlacrosse,2523,RMU,Robert Morris Colonials,Robert Morris,Robert Morris,Colonials,3d4262,
+ncaa_wlacrosse,2529,SHU,Sacred Heart Pioneers,Sacred Heart,Sacred Heart,Pioneers,bb003a,
+ncaa_wlacrosse,256,JMU,James Madison Dukes,James Madison,James Madison,Dukes,0f1358,
+ncaa_wlacrosse,2561,SIE,Siena Saints,Siena,Siena,Saints,006953,
+ncaa_wlacrosse,257,RICH,Richmond Spiders,Richmond,Richmond,Spiders,004371,
+ncaa_wlacrosse,258,UVA,Virginia Cavaliers,Virginia,Virginia,Cavaliers,000066,
+ncaa_wlacrosse,2583,SOU,Southern Connecticut State Owls,Southern Connecticut State,Southern Connecticut State,Owls,,
+ncaa_wlacrosse,259,VT,Virginia Tech Hokies,Virginia Tech,Virginia Tech,Hokies,7b2129,
+ncaa_wlacrosse,2603,JOES,Saint Joseph's Hawks,Saint Joseph's,Saint Joseph's,Hawks,BB003A,
+ncaa_wlacrosse,261,UVM,Vermont Catamounts,Vermont,Vermont,Catamounts,204631,
+ncaa_wlacrosse,2619,STBK,Stony Brook Seawolves,Stony Brook,Stony Brook,Seawolves,003559,
+ncaa_wlacrosse,2670,VCU,VCU Rams,VCU,VCU,Rams,929292,
+ncaa_wlacrosse,2681,WAG,Wagner Seahawks,Wagner,Wagner,Seahawks,003e22,
+ncaa_wlacrosse,269,MARQ,Marquette Golden Eagles,Marquette,Marquette,Golden Eagles,083963,
+ncaa_wlacrosse,2729,W&M,William & Mary Tribe,William & Mary,William & Mary,Tribe,00423e,
+ncaa_wlacrosse,2737,WIN,Winthrop Eagles,Winthrop,Winthrop,Eagles,9e0b0e,
+ncaa_wlacrosse,2747,WOF,Wofford Terriers,Wofford,Wofford,Terriers,000000,
+ncaa_wlacrosse,2752,XAV,Xavier Muskateers,Xavier,Xavier,Muskateers,004B80,
+ncaa_wlacrosse,2754,YSU,Youngstown State Penguins,Youngstown State,Youngstown State,Penguins,961f22,
+ncaa_wlacrosse,2771,MRMK,Merrimack Warriors,Merrimack,Merrimack,Warriors,,
+ncaa_wlacrosse,2803,BRY,Bryant Bulldogs,Bryant,Bryant,Bulldogs,,
+ncaa_wlacrosse,2815,LIN,Lindenwood Lions,Lindenwood,Lindenwood,Lions,,
+ncaa_wlacrosse,284,STO,Stonehill Skyhawks,Stonehill,Stonehill,Skyhawks,,
+ncaa_wlacrosse,294,JAX,Jacksonville Dolphins,Jacksonville,Jacksonville,Dolphins,008568,
+ncaa_wlacrosse,295,ODU,Old Dominion Monarchs,Old Dominion,Old Dominion,Monarchs,00507d,
+ncaa_wlacrosse,30,USC,USC Trojans,USC,USC,Trojans,a50010,
+ncaa_wlacrosse,302,UCD,UC Davis Aggies,UC Davis,UC Davis,Aggies,103670,
+ncaa_wlacrosse,314,IONA,Iona Gaels,Iona,Iona,Gaels,8c001a,
+ncaa_wlacrosse,315,NIA,Niagara Purple Eagles,Niagara,Niagara,Purple Eagles,641460,
+ncaa_wlacrosse,322,LAF,Lafayette Leopards,Lafayette,Lafayette,Leopards,790000,
+ncaa_wlacrosse,324,CCU,Coastal Carolina Chanticleers,Coastal Carolina,Coastal Carolina,Chanticleers,59a0a0,
+ncaa_wlacrosse,338,KENN,Kennesaw State Owls,Kennesaw State,Kennesaw State,Owls,,
+ncaa_wlacrosse,349,ARMY,Army Black Knights,Army,Army,Black Knights,ce9c00,
+ncaa_wlacrosse,38,COLO,Colorado Buffaloes,Colorado,Colorado,Buffaloes,bd9c00,
+ncaa_wlacrosse,399,UALB,UAlbany Great Danes,UAlbany,UAlbany,Great Danes,56438E,
+ncaa_wlacrosse,41,CONN,UConn Huskies,UConn,UConn,Huskies,0A1E5B,
+ncaa_wlacrosse,43,YALE,Yale Bulldogs,Yale,Yale,Bulldogs,004a81,
+ncaa_wlacrosse,44,AMER,American University Eagles,American,American University,Eagles,c41130,
+ncaa_wlacrosse,45,GW,George Washington Revolutionaries,George Washington,George Washington,Revolutionaries,002843,
+ncaa_wlacrosse,46,GTWN,Georgetown Hoyas,Georgetown,Georgetown,Hoyas,38427a,
+ncaa_wlacrosse,47,HOW,Howard Bison,Howard,Howard,Bison,9e0b0e,
+ncaa_wlacrosse,48,DEL,Delaware Fightin' Blue Hens,Delaware,Delaware,Fightin' Blue Hens,285998,
+ncaa_wlacrosse,52,FSU,Florida State Seminoles,FSU,Florida State,Seminoles,b72931,
+ncaa_wlacrosse,550,LIFE,Life University Running Eagles,Life,Life University,Running Eagles,,
+ncaa_wlacrosse,56,STET,Stetson Hatters,Stetson,Stetson,Hatters,18581c,
+ncaa_wlacrosse,57,FLA,Florida Gators,Florida,Florida,Gators,2a42ce,
+ncaa_wlacrosse,58,USF,South Florida Bulls,South Florida,South Florida,Bulls,004231,
+ncaa_wlacrosse,77,NU,Northwestern Wildcats,Northwestern,Northwestern,Wildcats,372286,
+ncaa_wlacrosse,87,ND,Notre Dame Fighting Irish,Notre Dame,Notre Dame,Fighting Irish,313a98,
+ncaa_wlacrosse,9,ASU,Arizona State Sun Devils,Arizona State,Arizona State,Sun Devils,942139,
+ncaa_wlacrosse,97,LOU,Louisville Cardinals,Louisville,Louisville,Cardinals,de0018,
+ncaa_wvolleyball,103,BC,Boston College Eagles,Boston College,Boston College,Eagles,111111,dbcca6
+ncaa_wvolleyball,107,HC,Holy Cross Crusaders,Holy Cross,Holy Cross,Crusaders,0a0a0a,ffffff
+ncaa_wvolleyball,108,HARV,Harvard Crimson,Harvard,Harvard,Crimson,990000,dbdbdb
+ncaa_wvolleyball,111,NE,Northeastern Huskies,Northeastern,Northeastern,Huskies,CC0001,c2c3c0
+ncaa_wvolleyball,119,TOW,Towson Tigers,Towson,Towson,Tigers,F3AE22,
+ncaa_wvolleyball,12,ARIZ,Arizona Wildcats,Arizona,Arizona,Wildcats,102142,ab0520
+ncaa_wvolleyball,120,MD,Maryland Terrapins,Maryland,Maryland,Terrapins,d60039,ffcd00
+ncaa_wvolleyball,122886,TAR,Tarleton State Texans,Tarleton St,Tarleton State,Texans,,
+ncaa_wvolleyball,127,MSU,Michigan State Spartans,Michigan St,Michigan State,Spartans,226b31,ffffff
+ncaa_wvolleyball,13,CP,Cal Poly Mustangs,Cal Poly,Cal Poly,Mustangs,083808,eed897
+ncaa_wvolleyball,130,MICH,Michigan Wolverines,Michigan,Michigan,Wolverines,292942,ffcb05
+ncaa_wvolleyball,133918,FOR,Fort Valley State Wildcats,Fort Valley St,Fort Valley State,Wildcats,,
+ncaa_wvolleyball,133921,RUT,Rutgers-Camden Scarlet Raptors,Rutgers-Camden,Rutgers-Camden,Scarlet Raptors,,
+ncaa_wvolleyball,134238,,Central Florida Central Fl,Central Fl,Central Florida,Central Fl,,
+ncaa_wvolleyball,134243,,Spokane Spokane,Spokane,Spokane,Spokane,,
+ncaa_wvolleyball,134244,,Xavier (LA) Xavier (La,Xavier (La,Xavier (LA),Xavier (La,,
+ncaa_wvolleyball,135,MINN,Minnesota Golden Gophers,Minnesota,Minnesota,Golden Gophers,752132,fab41c
+ncaa_wvolleyball,139,SLU,Saint Louis Billikens,Saint Louis,Saint Louis,Billikens,00428c,ebebeb
+ncaa_wvolleyball,140,KC,Kansas City Kangaroos,Kansas City,Kansas City,Kangaroos,004A8B,ffc72c
+ncaa_wvolleyball,142,MIZ,Missouri Tigers,Missouri,Missouri,Tigers,000000,000000
+ncaa_wvolleyball,145,MISS,Ole Miss Rebels,Ole Miss,Ole Miss,Rebels,101894,c8102e
+ncaa_wvolleyball,147,MTST,Montana State Bobcats,Montana St,Montana State,Bobcats,010670,bc955c
+ncaa_wvolleyball,149,MONT,Montana Grizzlies,Montana,Montana,Grizzlies,63104a,666666
+ncaa_wvolleyball,150,DUKE,Duke Blue Devils,Duke,Duke,Blue Devils,004a7b,ffffff
+ncaa_wvolleyball,151,ECU,East Carolina Pirates,East Carolina,East Carolina,Pirates,4b1869,f0907b
+ncaa_wvolleyball,152,NCSU,NC State Wolfpack,NC State,NC State,Wolfpack,d60039,ffffff
+ncaa_wvolleyball,153,UNC,North Carolina Tar Heels,North Carolina,North Carolina,Tar Heels,002942,13294b
+ncaa_wvolleyball,154,WAKE,Wake Forest Demon Deacons,Wake Forest,Wake Forest,Demon Deacons,000000,ceb888
+ncaa_wvolleyball,155,UND,North Dakota Fighting Hawks,North Dakota,North Dakota,Fighting Hawks,,c2c3c0
+ncaa_wvolleyball,156,CREI,Creighton Bluejays,Creighton,Creighton,Bluejays,13299e,6cadde
+ncaa_wvolleyball,158,NEB,Nebraska Cornhuskers,Nebraska,Nebraska,Cornhuskers,fe0d04,ffffff
+ncaa_wvolleyball,159,DART,Dartmouth Big Green,Dartmouth,Dartmouth,Big Green,005730,000000
+ncaa_wvolleyball,16,SAC,Sacramento State Hornets,Sacramento St,Sacramento State,Hornets,145f52,cdb97d
+ncaa_wvolleyball,160,UNH,New Hampshire Wildcats,New Hampshire,New Hampshire,Wildcats,004371,c3c4c6
+ncaa_wvolleyball,161,FDU,Fairleigh Dickinson Knights,FDU,Fairleigh Dickinson,Knights,00449C,28334a
+ncaa_wvolleyball,163,PRIN,Princeton Tigers,Princeton,Princeton,Tigers,ff9408,ff6000
+ncaa_wvolleyball,164,RUTG,Rutgers Scarlet Knights,Rutgers,Rutgers,Scarlet Knights,000000,ffffff
+ncaa_wvolleyball,166,NMSU,New Mexico State Aggies,New Mexico St,New Mexico State,Aggies,730000,000000
+ncaa_wvolleyball,167,UNM,New Mexico Lobos,New Mexico,New Mexico,Lobos,000000,231f20
+ncaa_wvolleyball,171,COLU,Columbia Lions,Columbia,Columbia,Lions,00295a,183863
+ncaa_wvolleyball,172,COR,Cornell Big Red,Cornell,Cornell,Big Red,d60027,101010
+ncaa_wvolleyball,183,SYR,Syracuse Orange,Syracuse,Syracuse,Orange,1A3E86,000e54
+ncaa_wvolleyball,189,BGSU,Bowling Green Falcons,Bowling Green,Bowling Green,Falcons,663300,492000
+ncaa_wvolleyball,193,M-OH,Miami (OH) RedHawks,Miami OH,Miami (OH),RedHawks,ce2229,f0f0f0
+ncaa_wvolleyball,194,OSU,Ohio State Buckeyes,Ohio State,Ohio State,Buckeyes,de3129,505056
+ncaa_wvolleyball,195,OHIO,Ohio Bobcats,Ohio,Ohio,Bobcats,006342,e4bb85
+ncaa_wvolleyball,196,NOR,Northeastern State RiverHawks,Northeastern S,Northeastern State,RiverHawks,,
+ncaa_wvolleyball,198,ORU,Oral Roberts Golden Eagles,Oral Roberts,Oral Roberts,Golden Eagles,002955,dac792
+ncaa_wvolleyball,2,AUB,Auburn Tigers,Auburn,Auburn,Tigers,182942,f26522
+ncaa_wvolleyball,2000,ACU,Abilene Christian Wildcats,Abilene Chrstn,Abilene Christian,Wildcats,,b1b3b3
+ncaa_wvolleyball,2005,AF,Air Force Falcons,Air Force,Air Force,Falcons,004a7b,ffffff
+ncaa_wvolleyball,2006,AKR,Akron Zips,Akron,Akron,Zips,0A1E5B,84754e
+ncaa_wvolleyball,201,OU,Oklahoma Sooners,Oklahoma,Oklahoma,Sooners,7b0000,ffffff
+ncaa_wvolleyball,2010,AAMU,Alabama A&M Bulldogs,Alabama A&M,Alabama A&M,Bulldogs,790000,ffffff
+ncaa_wvolleyball,2011,ALST,Alabama State Hornets,Alabama St,Alabama State,Hornets,603913,0a0a0a
+ncaa_wvolleyball,2016,ALCN,Alcorn State Braves,Alcorn St,Alcorn State,Braves,C1B881,46166a
+ncaa_wvolleyball,202,TLSA,Tulsa Golden Hurricane,Tulsa,Tulsa,Golden Hurricane,004273,d0b787
+ncaa_wvolleyball,2026,APP,App State Mountaineers,App State,App State,Mountaineers,000000,ffcd00
+ncaa_wvolleyball,2029,UAPB,Arkansas-Pine Bluff Golden Lions,AR-Pine Bluff,Arkansas-Pine Bluff,Golden Lions,000000,eaaa00
+ncaa_wvolleyball,2031,LR,Little Rock Trojans,Little Rock,Little Rock,Trojans,AD0000,898d8f
+ncaa_wvolleyball,2032,ARST,Arkansas State Red Wolves,Arkansas St,Arkansas State,Red Wolves,e81018,000000
+ncaa_wvolleyball,204,ORST,Oregon State Beavers,Oregon St,Oregon State,Beavers,000000,d73f09
+ncaa_wvolleyball,2046,APSU,Austin Peay Governors,Austin Peay,Austin Peay,Governors,8e0b0b,
+ncaa_wvolleyball,2050,BALL,Ball State Cardinals,Ball State,Ball State,Cardinals,de0000,ffffff
+ncaa_wvolleyball,2057,BEL,Belmont Bruins,Belmont,Belmont,Bruins,182142,c9262d
+ncaa_wvolleyball,2065,BCU,Bethune-Cookman Wildcats,Bethune,Bethune-Cookman,Wildcats,7b1831,e9aa12
+ncaa_wvolleyball,2066,BING,Binghamton Bearcats,Binghamton,Binghamton,Bearcats,00614A,f0f0f0
+ncaa_wvolleyball,2075,BOW,Bowie State Bulldogs,Bowie State,Bowie State,Bulldogs,,
+ncaa_wvolleyball,2083,BUCK,Bucknell Bison,Bucknell,Bucknell,Bison,000060,00316e
+ncaa_wvolleyball,2084,BUF,Buffalo Bulls,Buffalo,Buffalo,Bulls,004a84,ebebeb
+ncaa_wvolleyball,2086,BTLR,Butler Bulldogs,Butler,Butler,Bulldogs,0d1361,00a3e0
+ncaa_wvolleyball,2097,CAM,Campbell Fighting Camels,Campbell,Campbell,Fighting Camels,000000,
+ncaa_wvolleyball,2099,CAN,Canisius Golden Griffins,Canisius,Canisius,Golden Griffins,004a81,dda50f
+ncaa_wvolleyball,21,SDSU,San Diego State Aztecs,San Diego St,San Diego State,Aztecs,d60039,000000
+ncaa_wvolleyball,2110,CARK,Central Arkansas Bears,C Arkansas,Central Arkansas,Bears,,8e959a
+ncaa_wvolleyball,2113,CENT,Centenary Gentlemen,Centenary,Centenary,Gentlemen,a20b36,
+ncaa_wvolleyball,2115,CCSU,Central Connecticut Blue Devils,C Connecticut,Central Connecticut,Blue Devils,1e489c,d1d5d8
+ncaa_wvolleyball,2116,UCF,UCF Knights,UCF,UCF,Knights,000000,b4a269
+ncaa_wvolleyball,2117,CMU,Central Michigan Chippewas,C Michigan,Central Michigan,Chippewas,7b0000,ffc82e
+ncaa_wvolleyball,2127,CHSO,Charleston Southern Buccaneers,Charleston So,Charleston Southern,Buccaneers,2e3192,ded090
+ncaa_wvolleyball,213,PSU,Penn State Nittany Lions,Penn State,Penn State,Nittany Lions,29294a,002e5c
+ncaa_wvolleyball,2130,CHST,Chicago State Cougars,Chicago St,Chicago State,Cougars,006700,
+ncaa_wvolleyball,2132,CIN,Cincinnati Bearcats,Cincinnati,Cincinnati,Bearcats,000000,717073
+ncaa_wvolleyball,2142,COLG,Colgate Raiders,Colgate,Colgate,Raiders,910028,ffffff
+ncaa_wvolleyball,2154,COPP,Coppin State Eagles,Coppin St,Coppin State,Eagles,2e3192,ffd204
+ncaa_wvolleyball,2166,DAV,Davidson Wildcats,Davidson,Davidson,Wildcats,000000,e51837
+ncaa_wvolleyball,2168,DAY,Dayton Flyers,Dayton,Dayton,Flyers,e50b0d,ffffff
+ncaa_wvolleyball,2169,DSU,Delaware State Hornets,Delaware St,Delaware State,Hornets,FF3630,d51c28
+ncaa_wvolleyball,2172,DEN,Denver Pioneers,Denver,Denver,Pioneers,9c143d,a8996e
+ncaa_wvolleyball,218,TEM,Temple Owls,Temple,Temple,Owls,bc0138,a7a9ac
+ncaa_wvolleyball,2181,DRKE,Drake Bulldogs,Drake,Drake,Bulldogs,0d1361,bec0c2
+ncaa_wvolleyball,2184,DUQ,Duquesne Dukes,Duquesne,Duquesne,Dukes,283a61,b90b2e
+ncaa_wvolleyball,219,PENN,Pennsylvania Quakers,Penn,Pennsylvania,Quakers,B10021,a6163d
+ncaa_wvolleyball,2193,ETSU,East Tennessee State Buccaneers,ETSU,East Tennessee State,Buccaneers,070674,ffc423
+ncaa_wvolleyball,2197,EIU,Eastern Illinois Panthers,E Illinois,Eastern Illinois,Panthers,000000,bebab9
+ncaa_wvolleyball,2198,EKU,Eastern Kentucky Colonels,E Kentucky,Eastern Kentucky,Colonels,800000,f0f0f0
+ncaa_wvolleyball,2199,EMU,Eastern Michigan Eagles,E Michigan,Eastern Michigan,Eagles,217038,f0f0f0
+ncaa_wvolleyball,2206,EDW,Edward Waters Tigers,Edward Waters,Edward Waters,Tigers,,
+ncaa_wvolleyball,221,PITT,Pittsburgh Panthers,Pitt,Pittsburgh,Panthers,313169,231f20
+ncaa_wvolleyball,2210,ELON,Elon Phoenix,Elon,Elon,Phoenix,020303,b59a57
+ncaa_wvolleyball,2217,FAIR,Fairfield Stags,Fairfield,Fairfield,Stags,000000,ebebeb
+ncaa_wvolleyball,222,VILL,Villanova Wildcats,Villanova,Villanova,Wildcats,006699,13b5ea
+ncaa_wvolleyball,2226,FAU,Florida Atlantic Owls,FAU,Florida Atlantic,Owls,000099,d31245
+ncaa_wvolleyball,2229,FIU,Florida International Panthers,FIU,Florida International,Panthers,091731,c5960c
+ncaa_wvolleyball,2230,FOR,Fordham Rams,Fordham,Fordham,Rams,a50019,909090
+ncaa_wvolleyball,2239,CSUF,Cal State Fullerton Titans,Fullerton,Cal State Fullerton,Titans,10219c,ff8300
+ncaa_wvolleyball,2241,GWEB,Gardner-Webb Runnin' Bulldogs,Gardner-Webb,Gardner-Webb,Runnin' Bulldogs,CF0000,909090
+ncaa_wvolleyball,2244,GMU,George Mason Patriots,George Mason,George Mason,Patriots,016600,ecb010
+ncaa_wvolleyball,2247,GAST,Georgia State Panthers,Georgia St,Georgia State,Panthers,1e539a,ebebeb
+ncaa_wvolleyball,225,BRWN,Brown Bears,Brown,Brown,Bears,54413a,949300
+ncaa_wvolleyball,2250,GONZ,Gonzaga Bulldogs,Gonzaga,Gonzaga,Bulldogs,37225f,c8102e
+ncaa_wvolleyball,2253,GCU,Grand Canyon Lopes,Grand Canyon,Grand Canyon,Lopes,,ffffff
+ncaa_wvolleyball,2261,HAMP,Hampton Pirates,Hampton,Hampton,Pirates,0067AC,
+ncaa_wvolleyball,227,URI,Rhode Island Rams,Rhode Island,Rhode Island,Rams,003559,5ab3e8
+ncaa_wvolleyball,2272,HPU,High Point Panthers,High Point,High Point,Panthers,b0b7bc,ebebeb
+ncaa_wvolleyball,2275,HOF,Hofstra Pride,Hofstra,Hofstra,Pride,27297c,ffc72c
+ncaa_wvolleyball,2277,HCU,Houston Christian Huskies,Hou Christian,Houston Christian,Huskies,,
+ncaa_wvolleyball,228,CLEM,Clemson Tigers,Clemson,Clemson,Tigers,f35b0f,522d80
+ncaa_wvolleyball,2287,ILST,Illinois State Redbirds,Illinois St,Illinois State,Redbirds,d72d35,ffe716
+ncaa_wvolleyball,2294,IOWA,Iowa Hawkeyes,Iowa,Iowa,Hawkeyes,000000,fcd116
+ncaa_wvolleyball,2296,JKST,Jackson State Tigers,Jackson St,Jackson State,Tigers,123297,b5b7ba
+ncaa_wvolleyball,23,SJSU,San José State Spartans,San José St,San José State,Spartans,005a94,fdba31
+ncaa_wvolleyball,2305,KU,Kansas Jayhawks,Kansas,Kansas,Jayhawks,0337b4,e8000d
+ncaa_wvolleyball,2306,KSU,Kansas State Wildcats,Kansas St,Kansas State,Wildcats,633194,e2e3e4
+ncaa_wvolleyball,2309,KENT,Kent State Golden Flashes,Kent State,Kent State,Golden Flashes,212142,efab00
+ncaa_wvolleyball,231,FUR,Furman Paladins,Furman,Furman,Paladins,4A2184,ffffff
+ncaa_wvolleyball,232,COFC,Charleston Cougars,Charleston,Charleston,Cougars,9c8456,9e8959
+ncaa_wvolleyball,2329,LEH,Lehigh Mountain Hawks,Lehigh,Lehigh,Mountain Hawks,6c2b2a,b69e70
+ncaa_wvolleyball,233,SDAK,South Dakota Coyotes,South Dakota,South Dakota,Coyotes,,f0f0f0
+ncaa_wvolleyball,2330,LEM,Le Moyne Dolphins,Le Moyne,Le Moyne,Dolphins,,
+ncaa_wvolleyball,2335,LIB,Liberty Flames,Liberty,Liberty,Flames,000073,a61f21
+ncaa_wvolleyball,2341,LIU,Long Island University Sharks,Long Island,Long Island University,Sharks,000000,
+ncaa_wvolleyball,2348,LT,Louisiana Tech Bulldogs,Louisiana Tech,Louisiana Tech,Bulldogs,3129e7,d3313a
+ncaa_wvolleyball,235,MEM,Memphis Tigers,Memphis,Memphis,Tigers,29299c,8e908f
+ncaa_wvolleyball,2350,LUC,Loyola Chicago Ramblers,Loyola Chicago,Loyola Chicago,Ramblers,9d1244,
+ncaa_wvolleyball,2351,LMU,Loyola Marymount Lions,LMU,Loyola Marymount,Lions,880029,00345b
+ncaa_wvolleyball,2352,L-MD,Loyola Maryland Greyhounds,Loyola MD,Loyola Maryland,Greyhounds,76a7a0,c9cbca
+ncaa_wvolleyball,236,UTC,Chattanooga Mocs,Chattanooga,Chattanooga,Mocs,253b81,dca71d
+ncaa_wvolleyball,2363,MAN,Manhattan Jaspers,Manhattan,Manhattan,Jaspers,4f8537,b5b7ba
+ncaa_wvolleyball,2368,MRST,Marist Red Foxes,Marist,Marist,Red Foxes,e53730,f0f0f0
+ncaa_wvolleyball,2377,MCN,McNeese Cowboys,McNeese,McNeese,Cowboys,003366,ffd204
+ncaa_wvolleyball,2378,UMBC,UMBC Retrievers,UMBC,UMBC,Retrievers,000000,ad860a
+ncaa_wvolleyball,2379,UMES,Maryland Eastern Shore Hawks,MD Eastern,Maryland Eastern Shore,Hawks,5c2301,b5b7ba
+ncaa_wvolleyball,2382,MER,Mercer Bears,Mercer,Mercer,Bears,ff7f29,080808
+ncaa_wvolleyball,2385,MERC,Mercyhurst Lakers,Mercyhurst,Mercyhurst,Lakers,,
+ncaa_wvolleyball,239,BAY,Baylor Bears,Baylor,Baylor,Bears,00844a,ffb81c
+ncaa_wvolleyball,2390,MIA,Miami Hurricanes,Miami,Miami,Hurricanes,004325,f47321
+ncaa_wvolleyball,2393,MTSU,Middle Tennessee Blue Raiders,MTSU,Middle Tennessee,Blue Raiders,1842d6,ffffff
+ncaa_wvolleyball,24,STAN,Stanford Cardinal,Stanford,Stanford,Cardinal,b72931,ffffff
+ncaa_wvolleyball,2400,MVSU,Mississippi Valley State Delta Devils,Miss Valley St,Mississippi Valley State,Delta Devils,054105,cf2d34
+ncaa_wvolleyball,2410,MON,Montreat Cavaliers,Montreat,Montreat,Cavaliers,,
+ncaa_wvolleyball,2413,MORE,Morehead State Eagles,Morehead St,Morehead State,Eagles,29109c,fed91a
+ncaa_wvolleyball,2415,MORG,Morgan State Bears,Morgan St,Morgan State,Bears,0505aa,f47937
+ncaa_wvolleyball,242,RICE,Rice Owls,Rice,Rice,Owls,00315a,c1c6c8
+ncaa_wvolleyball,2426,NAVY,Navy Midshipmen,Navy,Navy,Midshipmen,0f1021,b5a67c
+ncaa_wvolleyball,2427,UNCA,UNC Asheville Bulldogs,UNC Asheville,UNC Asheville,Bulldogs,092575,ffffff
+ncaa_wvolleyball,2428,NCCU,North Carolina Central Eagles,NC Central,North Carolina Central,Eagles,,c2c3c0
+ncaa_wvolleyball,2429,CLT,Charlotte 49ers,Charlotte,Charlotte,49ers,0C562D,cfab7a
+ncaa_wvolleyball,2430,UNCG,UNC Greensboro Spartans,UNC Greensboro,UNC Greensboro,Spartans,21467b,ffd90a
+ncaa_wvolleyball,2433,ULM,UL Monroe Warhawks,UL Monroe,UL Monroe,Warhawks,98012e,b18445
+ncaa_wvolleyball,2437,OMA,Omaha Mavericks,Omaha,Omaha,Mavericks,,474648
+ncaa_wvolleyball,2439,UNLV,UNLV Rebels,UNLV,UNLV,Rebels,000000,ffffff
+ncaa_wvolleyball,2440,NEV,Nevada Wolf Pack,Nevada,Nevada,Wolf Pack,084a73,ffffff
+ncaa_wvolleyball,2441,NHVN,New Haven Chargers,New Haven,New Haven,Chargers,,ffc425
+ncaa_wvolleyball,2443,NOLA,LSU New Orleans Privateers,LSU N Orleans,LSU New Orleans,Privateers,2b3986,a2a9ae
+ncaa_wvolleyball,2447,NICH,Nicholls Colonels,Nicholls,Nicholls,Colonels,2a5074,f0f0f0
+ncaa_wvolleyball,2448,NCAT,North Carolina A&T Aggies,NC A&T,North Carolina A&T,Aggies,0505aa,004684
+ncaa_wvolleyball,2449,NDSU,North Dakota State Bison,N Dakota St,North Dakota State,Bison,,ffffff
+ncaa_wvolleyball,245,TA&M,Texas A&M Aggies,Texas A&M,Texas A&M,Aggies,6A3333,ffffff
+ncaa_wvolleyball,2450,NORF,Norfolk State Spartans,Norfolk St,Norfolk State,Spartans,08614f,fdb813
+ncaa_wvolleyball,2453,UNA,North Alabama Lions,North Alabama,North Alabama,Lions,,
+ncaa_wvolleyball,2454,UNF,North Florida Ospreys,North Florida,North Florida,Ospreys,,babcbe
+ncaa_wvolleyball,2458,UNCO,Northern Colorado Bears,N Colorado,Northern Colorado,Bears,003399,ffc533
+ncaa_wvolleyball,2459,NIU,Northern Illinois Huskies,N Illinois,Northern Illinois,Huskies,e73139,cc0000
+ncaa_wvolleyball,2460,UNI,Northern Iowa Panthers,Northern Iowa,Northern Iowa,Panthers,130671,ffffff
+ncaa_wvolleyball,2463,CSUN,Cal State Northridge Matadors,CSU Northridge,Cal State Northridge,Matadors,b50000,
+ncaa_wvolleyball,2464,NAU,Northern Arizona Lumberjacks,N Arizona,Northern Arizona,Lumberjacks,001894,1b3069
+ncaa_wvolleyball,2466,NWST,Northwestern State Demons,N'Western St,Northwestern State,Demons,68565f,ed6118
+ncaa_wvolleyball,2473,OAK,Oakland Golden Grizzlies,Oakland,Oakland,Golden Grizzlies,04091c,bc955c
+ncaa_wvolleyball,248,HOU,Houston Cougars,Houston,Houston,Cougars,e73139,ffffff
+ncaa_wvolleyball,2483,ORE,Oregon Ducks,Oregon,Oregon,Ducks,044520,fee11a
+ncaa_wvolleyball,249,UNT,North Texas Mean Green,North Texas,North Texas,Mean Green,006342,000000
+ncaa_wvolleyball,2492,PEPP,Pepperdine Waves,Pepperdine,Pepperdine,Waves,009c98,dc762f
+ncaa_wvolleyball,25,CAL,California Golden Bears,California,California,Golden Bears,002942,ffc423
+ncaa_wvolleyball,250,UTA,UT Arlington Mavericks,UT Arlington,UT Arlington,Mavericks,004b7c,f58024
+ncaa_wvolleyball,2501,PORT,Portland Pilots,Portland,Portland,Pilots,4200a0,a8b3ba
+ncaa_wvolleyball,2502,PRST,Portland State Vikings,Portland St,Portland State,Vikings,005e60,ebebeb
+ncaa_wvolleyball,2504,PV,Prairie View A&M Panthers,Prairie View,Prairie View A&M,Panthers,4d0960,eaaa00
+ncaa_wvolleyball,2506,PRES,Presbyterian Blue Hose,Presbyterian,Presbyterian,Blue Hose,,990134
+ncaa_wvolleyball,2507,PROV,Providence Friars,Providence,Providence,Friars,000000,a3a19e
+ncaa_wvolleyball,2509,PUR,Purdue Boilermakers,Purdue,Purdue,Boilermakers,211818,cfb991
+ncaa_wvolleyball,251,TEX,Texas Longhorns,Texas,Texas,Longhorns,ef7321,ffffff
+ncaa_wvolleyball,2511,QUC,Queens University Royals,Queens,Queens University,Royals,,
+ncaa_wvolleyball,2514,QUIN,Quinnipiac Bobcats,Quinnipiac,Quinnipiac,Bobcats,002162,
+ncaa_wvolleyball,2515,RAD,Radford Highlanders,Radford,Radford,Highlanders,bd1818,c2c3c0
+ncaa_wvolleyball,252,BYU,BYU Cougars,BYU,BYU,Cougars,002942,ffffff
+ncaa_wvolleyball,2520,RID,Rider Broncs,Rider,Rider,Broncs,c82223,ebebeb
+ncaa_wvolleyball,2523,RMU,Robert Morris Colonials,Robert Morris,Robert Morris,Colonials,3d4262,a21d2b
+ncaa_wvolleyball,2529,SHU,Sacred Heart Pioneers,Sacred Heart,Sacred Heart,Pioneers,bb003a,c29472
+ncaa_wvolleyball,253,SUU,Southern Utah Thunderbirds,Southern Utah,Southern Utah,Thunderbirds,d10000,000000
+ncaa_wvolleyball,2534,SHSU,Sam Houston Bearkats,Sam Houston,Sam Houston,Bearkats,FF7800,000000
+ncaa_wvolleyball,2535,SAM,Samford Bulldogs,Samford,Samford,Bulldogs,005485,bc0023
+ncaa_wvolleyball,2539,SF,San Francisco Dons,San Francisco,San Francisco,Dons,083123,ffffff
+ncaa_wvolleyball,254,UTAH,Utah Utes,Utah,Utah,Utes,ce4242,ffffff
+ncaa_wvolleyball,2540,UCSB,UC Santa Barbara Gauchos,Santa Barbara,UC Santa Barbara,Gauchos,101084,febc11
+ncaa_wvolleyball,2541,SCU,Santa Clara Broncos,Santa Clara,Santa Clara,Broncos,690b0b,101010
+ncaa_wvolleyball,2545,SELA,SE Louisiana Lions,SE Louisiana,SE Louisiana,Lions,205228,ffc72c
+ncaa_wvolleyball,2546,SEMO,Southeast Missouri State Redhawks,SE Missouri,Southeast Missouri State,Redhawks,cc0000,000000
+ncaa_wvolleyball,2548,SEAP,Seattle Pacific Falcons,Seattle Pac,Seattle Pacific,Falcons,,
+ncaa_wvolleyball,2550,HALL,Seton Hall Pirates,Seton Hall,Seton Hall,Pirates,3142ad,8a8d8f
+ncaa_wvolleyball,256,JMU,James Madison Dukes,James Madison,James Madison,Dukes,0f1358,b5a068
+ncaa_wvolleyball,2561,SIE,Siena Saints,Siena,Siena,Saints,006953,eea60f
+ncaa_wvolleyball,2565,SIUE,SIU Edwardsville Cougars,SIUE,SIU Edwardsville,Cougars,,080808
+ncaa_wvolleyball,2567,SMU,SMU Mustangs,SMU,SMU,Mustangs,e73139,cc0035
+ncaa_wvolleyball,2569,SCST,South Carolina State Bulldogs,SC State,South Carolina State,Bulldogs,7d1315,104897
+ncaa_wvolleyball,2571,SDST,South Dakota State Jackrabbits,S Dakota St,South Dakota State,Jackrabbits,,ffd100
+ncaa_wvolleyball,2572,USM,Southern Miss Golden Eagles,Southern Miss,Southern Miss,Golden Eagles,FFAA3C,ffc423
+ncaa_wvolleyball,2579,SC,South Carolina Gamecocks,South Carolina,South Carolina,Gamecocks,000000,ffffff
+ncaa_wvolleyball,258,UVA,Virginia Cavaliers,Virginia,Virginia,Cavaliers,000066,f84c1e
+ncaa_wvolleyball,2582,SOU,Southern Jaguars,Southern,Southern,Jaguars,291b4c,ffc82d
+ncaa_wvolleyball,259,VT,Virginia Tech Hokies,Virginia Tech,Virginia Tech,Hokies,7b2129,cf4520
+ncaa_wvolleyball,2599,SJU,St. John's Red Storm,St John's,St. John's,Red Storm,e24552,101010
+ncaa_wvolleyball,26,UCLA,UCLA Bruins,UCLA,UCLA,Bruins,005a94,f2a900
+ncaa_wvolleyball,2608,SMC,Saint Mary's Gaels,Saint Mary's,Saint Mary's,Gaels,000063,003057
+ncaa_wvolleyball,2612,SPU,Saint Peter's Peacocks,Saint Peter's,Saint Peter's,Peacocks,001555,
+ncaa_wvolleyball,2617,SFA,Stephen F. Austin Lumberjacks,SF Austin,Stephen F. Austin,Lumberjacks,230d3c,bec0c2
+ncaa_wvolleyball,2619,STBK,Stony Brook Seawolves,Stony Brook,Stony Brook,Seawolves,003559,
+ncaa_wvolleyball,2628,TCU,TCU Horned Frogs,TCU,TCU,Horned Frogs,201852,f1f2f3
+ncaa_wvolleyball,2630,UTM,UT Martin Skyhawks,UT Martin,UT Martin,Skyhawks,000099,102a5c
+ncaa_wvolleyball,2633,TENN,Tennessee Volunteers,Tennessee,Tennessee,Volunteers,EE9627,58595b
+ncaa_wvolleyball,2634,TNST,Tennessee State Tigers,Tennessee St,Tennessee State,Tigers,21398c,f0f0f0
+ncaa_wvolleyball,2635,TNTC,Tennessee Tech Golden Eagles,Tennessee Tech,Tennessee Tech,Golden Eagles,440e62,ffde00
+ncaa_wvolleyball,2636,UTSA,UTSA Roadrunners,UTSA,UTSA,Roadrunners,113b7d,f47321
+ncaa_wvolleyball,2638,UTEP,UTEP Miners,UTEP,UTEP,Miners,ff7339,041e42
+ncaa_wvolleyball,264,WASH,Washington Huskies,Washington,Washington,Huskies,3E3468,e8d3a2
+ncaa_wvolleyball,2640,TXSO,Texas Southern Tigers,Texas Southern,Texas Southern,Tigers,680100,ffffff
+ncaa_wvolleyball,2641,TTU,Texas Tech Red Raiders,Texas Tech,Texas Tech,Red Raiders,d60039,da291c
+ncaa_wvolleyball,2643,CIT,The Citadel Bulldogs,The Citadel,The Citadel,Bulldogs,000000,002856
+ncaa_wvolleyball,2649,TOL,Toledo Rockets,Toledo,Toledo,Rockets,00275D,ffcd00
+ncaa_wvolleyball,265,WSU,Washington State Cougars,Washington St,Washington State,Cougars,94022a,ffffff
+ncaa_wvolleyball,2653,TROY,Troy Trojans,Troy,Troy,Trojans,843131,88898c
+ncaa_wvolleyball,2655,TULN,Tulane Green Wave,Tulane,Tulane,Green Wave,084a38,468ac9
+ncaa_wvolleyball,2657,TUS,Tuskegee Golden Tigers,Tuskegee,Tuskegee,Golden Tigers,,
+ncaa_wvolleyball,2670,VCU,VCU Rams,VCU,VCU,Rams,929292,000000
+ncaa_wvolleyball,2674,VAL,Valparaiso VALPARAISO,Valparaiso,Valparaiso,VALPARAISO,000000,
+ncaa_wvolleyball,269,MARQ,Marquette Golden Eagles,Marquette,Marquette,Golden Eagles,083963,ffcc00
+ncaa_wvolleyball,2692,WEB,Weber State Wildcats,Weber St,Weber State,Wildcats,18005a,ebebeb
+ncaa_wvolleyball,2698,WGA,West Georgia Wolves,West Georgia,West Georgia,Wolves,,db1a21
+ncaa_wvolleyball,27,UCR,UC Riverside Highlanders,UC Riverside,UC Riverside,Highlanders,13214E,
+ncaa_wvolleyball,270,MILW,Milwaukee Panthers,Milwaukee,Milwaukee,Panthers,000000,ffc20e
+ncaa_wvolleyball,2710,WIU,Western Illinois Leathernecks,W Illinois,Western Illinois,Leathernecks,4e1e8a,ffc90a
+ncaa_wvolleyball,2711,WMU,Western Michigan Broncos,W Michigan,Western Michigan,Broncos,825229,8b7f79
+ncaa_wvolleyball,2717,WCU,Western Carolina Catamounts,W Carolina,Western Carolina,Catamounts,6e268b,bf9e70
+ncaa_wvolleyball,2724,WICH,Wichita State Shockers,Wichita St,Wichita State,Shockers,0d0a03,ffc41e
+ncaa_wvolleyball,2728,WIL,Wiley Wildcats,Wiley,Wiley,Wildcats,,
+ncaa_wvolleyball,2729,W&M,William & Mary Tribe,William & Mary,William & Mary,Tribe,00423e,f0b323
+ncaa_wvolleyball,2737,WIN,Winthrop Eagles,Winthrop,Winthrop,Eagles,9e0b0e,fdb41e
+ncaa_wvolleyball,2739,GB,Green Bay Phoenix,Green Bay,Green Bay,Phoenix,006633,ffffff
+ncaa_wvolleyball,2747,WOF,Wofford Terriers,Wofford,Wofford,Terriers,000000,f0f0f0
+ncaa_wvolleyball,275,WIS,Wisconsin Badgers,Wisconsin,Wisconsin,Badgers,c32122,ffffff
+ncaa_wvolleyball,2750,WRST,Wright State Raiders,Wright St,Wright State,Raiders,a36209,cba052
+ncaa_wvolleyball,2751,WYO,Wyoming Cowboys,Wyoming,Wyoming,Cowboys,523921,ffc425
+ncaa_wvolleyball,2752,XAV,Xavier Musketeers,Xavier,Xavier,Musketeers,004B80,a5a7a8
+ncaa_wvolleyball,2754,YSU,Youngstown State Penguins,Youngstown St,Youngstown State,Penguins,961f22,690717
+ncaa_wvolleyball,2755,GRAM,Grambling Tigers,Grambling,Grambling,Tigers,ee8601,ffd10a
+ncaa_wvolleyball,276,MRSH,Marshall Thundering Herd,Marshall,Marshall,Thundering Herd,186329,be854c
+ncaa_wvolleyball,277,WVU,West Virginia Mountaineers,West Virginia,West Virginia,Mountaineers,395ab5,eaaa00
+ncaa_wvolleyball,278,FRES,Fresno State Bulldogs,Fresno St,Fresno State,Bulldogs,e73139,13284c
+ncaa_wvolleyball,279,PAC,Pacific Tigers,Pacific,Pacific,Tigers,ff5109,c2c3c0
+ncaa_wvolleyball,2803,BRY,Bryant Bulldogs,Bryant,Bryant,Bulldogs,,9f8343
+ncaa_wvolleyball,2815,LIN,Lindenwood Lions,Lindenwood,Lindenwood,Lions,,
+ncaa_wvolleyball,282,INST,Indiana State Sycamores,Indiana St,Indiana State,Sycamores,00669a,f0f0f0
+ncaa_wvolleyball,2837,ETAM,East Texas A&M Lions,East Texas A&M,East Texas A&M,Lions,,
+ncaa_wvolleyball,284,STO,Stonehill Skyhawks,Stonehill,Stonehill,Skyhawks,,
+ncaa_wvolleyball,2856,CBU,California Baptist Lancers,CA Baptist,California Baptist,Lancers,,
+ncaa_wvolleyball,2870,PFW,Purdue Fort Wayne Mastodons,Purdue FW,Purdue Fort Wayne,Mastodons,00378A,000000
+ncaa_wvolleyball,288,LIP,Lipscomb Bisons,Lipscomb,Lipscomb,Bisons,20366C,f6b734
+ncaa_wvolleyball,2885,NJIT,NJIT Highlanders,NJIT,NJIT,Highlanders,,df3e2e
+ncaa_wvolleyball,2892,RUST,Rust Bearcats,Rust,Rust,Bearcats,,
+ncaa_wvolleyball,290,GASO,Georgia Southern Eagles,GA Southern,Georgia Southern,Eagles,0a3861,f0f0f0
+ncaa_wvolleyball,2900,STMN,St. Thomas Tommies,St Thomas,St. Thomas,Tommies,,
+ncaa_wvolleyball,2908,UPST,South Carolina Upstate Spartans,SC Upstate,South Carolina Upstate,Spartans,,000000
+ncaa_wvolleyball,2916,UIW,Incarnate Word Cardinals,Incarnate Word,Incarnate Word,Cardinals,,080808
+ncaa_wvolleyball,292,RGV,UT Rio Grande Valley Vaqueros,UT Rio Grande,UT Rio Grande Valley,Vaqueros,dc6000,e1732d
+ncaa_wvolleyball,2934,CSUB,Cal State Bakersfield Roadrunners,Bakersfield,Cal State Bakersfield,Roadrunners,,
+ncaa_wvolleyball,294,JAX,Jacksonville Dolphins,Jacksonville,Jacksonville,Dolphins,008568,
+ncaa_wvolleyball,299,LBSU,Long Beach State 49ers,Long Beach St,Long Beach State,49ers,000000,f1f2f3
+ncaa_wvolleyball,30,USC,USC Trojans,USC,USC,Trojans,a50010,ffcc00
+ncaa_wvolleyball,300,UCI,UC Irvine Anteaters,UC Irvine,UC Irvine,Anteaters,00108c,fec52e
+ncaa_wvolleyball,301,USD,San Diego Toreros,San Diego,San Diego,Toreros,0d1361,2f99d4
+ncaa_wvolleyball,302,UCD,UC Davis Aggies,UC Davis,UC Davis,Aggies,103670,c3c4c6
+ncaa_wvolleyball,304,IDST,Idaho State Bengals,Idaho St,Idaho State,Bengals,ef8c00,e9a126
+ncaa_wvolleyball,305,DEP,DePaul Blue Demons,DePaul,DePaul,Blue Demons,2d649c,ce1125
+ncaa_wvolleyball,3084,UVU,Utah Valley Wolverines,Utah Valley,Utah Valley,Wolverines,702d07,e1c736
+ncaa_wvolleyball,309,UL,Louisiana Ragin' Cajuns,Louisiana,Louisiana,Ragin' Cajuns,ce2842,ffffff
+ncaa_wvolleyball,3101,UTU,Utah Tech Trailblazers,Utah Tech,Utah Tech,Trailblazers,,
+ncaa_wvolleyball,314,IONA,Iona Gaels,Iona,Iona,Gaels,8c001a,f0ab00
+ncaa_wvolleyball,315,NIA,Niagara Purple Eagles,Niagara,Niagara,Purple Eagles,641460,f0f0f0
+ncaa_wvolleyball,322,LAF,Lafayette Leopards,Lafayette,Lafayette,Leopards,790000,a59474
+ncaa_wvolleyball,324,CCU,Coastal Carolina Chanticleers,Coastal,Coastal Carolina,Chanticleers,59a0a0,876447
+ncaa_wvolleyball,325,CLE,Cleveland State Vikings,Cleveland St,Cleveland State,Vikings,006633,231f20
+ncaa_wvolleyball,326,TXST,Texas State Bobcats,Texas St,Texas State,Bobcats,94314a,b4975a
+ncaa_wvolleyball,328,USU,Utah State Aggies,Utah State,Utah State,Aggies,020767,949ca1
+ncaa_wvolleyball,331,EWU,Eastern Washington Eagles,E Washington,Eastern Washington,Eagles,d72d35,abb4bc
+ncaa_wvolleyball,333,ALA,Alabama Crimson Tide,Alabama,Alabama,Crimson Tide,a42d47,ffffff
+ncaa_wvolleyball,338,KENN,Kennesaw State Owls,Kennesaw St,Kennesaw State,Owls,,000000
+ncaa_wvolleyball,339,EVAN,Evansville Purple Aces,Evansville,Evansville,Purple Aces,663399,ef6f00
+ncaa_wvolleyball,344,MSST,Mississippi State Bulldogs,Mississippi St,Mississippi State,Bulldogs,531122,c1c6c8
+ncaa_wvolleyball,349,ARMY,Army Black Knights,Army,Army,Black Knights,ce9c00,231f20
+ncaa_wvolleyball,350,UNCW,UNC Wilmington Seahawks,UNC Wilmington,UNC Wilmington,Seahawks,1d2f68,ffda00
+ncaa_wvolleyball,356,ILL,Illinois Fighting Illini,Illinois,Illinois,Fighting Illini,f77329,13294b
+ncaa_wvolleyball,357,AMCC,Texas A&M-Corpus Christi Islanders,Texas A&M-CC,Texas A&M-Corpus Christi,Islanders,00639c,007f3e
+ncaa_wvolleyball,36,CSU,Colorado State Rams,Colorado St,Colorado State,Rams,008c73,c8c372
+ncaa_wvolleyball,38,COLO,Colorado Buffaloes,Colorado,Colorado,Buffaloes,bd9c00,cfb87c
+ncaa_wvolleyball,399,UALB,UAlbany Great Danes,UAlbany,UAlbany,Great Danes,56438E,ffffff
+ncaa_wvolleyball,41,CONN,UConn Huskies,UConn,UConn,Huskies,0A1E5B,f1f2f3
+ncaa_wvolleyball,43,YALE,Yale Bulldogs,Yale,Yale,Bulldogs,004a81,286dc0
+ncaa_wvolleyball,44,AMER,American University Eagles,American,American University,Eagles,c41130,c8102e
+ncaa_wvolleyball,45,GW,George Washington Revolutionaries,G Washington,George Washington,Revolutionaries,002843,e8d2a1
+ncaa_wvolleyball,46,GTWN,Georgetown Hoyas,Georgetown,Georgetown,Hoyas,38427a,001c58
+ncaa_wvolleyball,47,HOW,Howard Bison,Howard,Howard,Bison,9e0b0e,e51937
+ncaa_wvolleyball,5,UAB,UAB Blazers,UAB,UAB,Blazers,000000,ffc845
+ncaa_wvolleyball,50,FAMU,Florida A&M Rattlers,Florida A&M,Florida A&M,Rattlers,ff7329,00843d
+ncaa_wvolleyball,52,FSU,Florida State Seminoles,Florida St,Florida State,Seminoles,b72931,ceb888
+ncaa_wvolleyball,526,FGCU,Florida Gulf Coast Eagles,FGCU,Florida Gulf Coast,Eagles,,076c3b
+ncaa_wvolleyball,55,JXST,Jacksonville State Gamecocks,Jax State,Jacksonville State,Gamecocks,c61018,b5b7ba
+ncaa_wvolleyball,56,STET,Stetson Hatters,Stetson,Stetson,Hatters,18581c,56854e
+ncaa_wvolleyball,57,FLA,Florida Gators,Florida,Florida,Gators,2a42ce,fa4616
+ncaa_wvolleyball,58,USF,South Florida Bulls,South Florida,South Florida,Bulls,004231,231f20
+ncaa_wvolleyball,59,GT,Georgia Tech Yellow Jackets,Georgia Tech,Georgia Tech,Yellow Jackets,000000,b3a369
+ncaa_wvolleyball,6,USA,South Alabama Jaguars,South Alabama,South Alabama,Jaguars,004a7b,
+ncaa_wvolleyball,61,UGA,Georgia Bulldogs,Georgia,Georgia,Bulldogs,d60022,ffffff
+ncaa_wvolleyball,610,,Seattle University,Seattle University,Seattle University,,,
+ncaa_wvolleyball,62,HAW,Hawai'i Rainbow Warriors,Hawai'i,Hawai'i,Rainbow Warriors,004231,ffffff
+ncaa_wvolleyball,66,ISU,Iowa State Cyclones,Iowa State,Iowa State,Cyclones,d62949,fdca2f
+ncaa_wvolleyball,68,BOIS,Boise State Broncos,Boise St,Boise State,Broncos,29299c,fa4616
+ncaa_wvolleyball,70,IDHO,Idaho Vandals,Idaho,Idaho,Vandals,000000,8c6e4a
+ncaa_wvolleyball,71,BRAD,Bradley Braves,Bradley,Bradley,Braves,b70002,c0c0c0
+ncaa_wvolleyball,77,NU,Northwestern Wildcats,Northwestern,Northwestern,Wildcats,372286,ffffff
+ncaa_wvolleyball,79,SIU,Southern Illinois Salukis,S Illinois,Southern Illinois,Salukis,85283D,c2c3c0
+ncaa_wvolleyball,8,ARK,Arkansas Razorbacks,Arkansas,Arkansas,Razorbacks,9c1831,ffffff
+ncaa_wvolleyball,82,UIC,UIC Flames,UIC,UIC,Flames,234077,d50032
+ncaa_wvolleyball,84,IU,Indiana Hoosiers,Indiana,Indiana,Hoosiers,580000,edebeb
+ncaa_wvolleyball,85,IUIN,IU Indianapolis Jaguars,IU Indy,IU Indianapolis,Jaguars,ca3a44,d59f0f
+ncaa_wvolleyball,87,ND,Notre Dame Fighting Irish,Notre Dame,Notre Dame,Fighting Irish,313a98,c99700
+ncaa_wvolleyball,88,USI,Southern Indiana Screaming Eagles,S Indiana,Southern Indiana,Screaming Eagles,,
+ncaa_wvolleyball,9,ASU,Arizona State Sun Devils,Arizona St,Arizona State,Sun Devils,942139,ffc72c
+ncaa_wvolleyball,91,BELL,Bellarmine Knights,Bellarmine,Bellarmine,Knights,,
+ncaa_wvolleyball,93,MUR,Murray State Racers,Murray St,Murray State,Racers,182356,000e00
+ncaa_wvolleyball,94,NKU,Northern Kentucky Norse,N Kentucky,Northern Kentucky,Norse,,000000
+ncaa_wvolleyball,96,UK,Kentucky Wildcats,Kentucky,Kentucky,Wildcats,003399,ffffff
+ncaa_wvolleyball,97,LOU,Louisville Cardinals,Louisville,Louisville,Cardinals,de0018,000000
+ncaa_wvolleyball,98,WKU,Western Kentucky Hilltoppers,Western KY,Western Kentucky,Hilltoppers,000000,b3b5b8
+ncaa_wvolleyball,99,LSU,LSU Tigers,LSU,LSU,Tigers,2B0D57,fdd023
+ncaa_wwaterpolo,108,HARV,Harvard Crimson,Harvard,Harvard,Crimson,990000,
+ncaa_wwaterpolo,2351,LMU,Loyola Marymount Lions,Loyola Marymount,Loyola Marymount,Lions,880029,
+ncaa_wwaterpolo,24,STAN,Stanford Cardinal,Stanford,Stanford,Cardinal,b72931,
+ncaa_wwaterpolo,25,CAL,California Golden Bears,California,California,Golden Bears,002942,
+ncaa_wwaterpolo,26,UCLA,UCLA Bruins,UCLA,UCLA,Bruins,005a94,
+ncaa_wwaterpolo,2681,WAG,Wagner Seahawks,Wagner,Wagner,Seahawks,003e22,
+ncaa_wwaterpolo,30,USC,USC Trojans,USC,USC,Trojans,a50010,
+ncaa_wwaterpolo,506,CUI,Concordia University Irvine Eagles,Concordia,Concordia University Irvine,Eagles,,
+ncaa_wwaterpolo,62,HAW,Hawai'i Rainbow Warriors,Hawai''i,Hawai'i,Rainbow Warriors,004231,
 nfl,1,ATL,Atlanta Falcons,Falcons,Atlanta,Falcons,a71930,000000
 nfl,10,TEN,Tennessee Titans,Titans,Tennessee,Titans,4495d2,001532
 nfl,11,IND,Indianapolis Colts,Colts,Indianapolis,Colts,003b75,ffffff
@@ -2401,6 +3179,221 @@ nhl,6,EDM,Edmonton Oilers,Oilers,Edmonton,Oilers,00205b,ff4c00
 nhl,7,CAR,Carolina Hurricanes,Hurricanes,Carolina,Hurricanes,e30426,000000
 nhl,8,LA,Los Angeles Kings,Kings,Los Angeles,Kings,121212,a2aaad
 nhl,9,DAL,Dallas Stars,Stars,Dallas,Stars,20864c,000000
+nll,125422,COL,Colorado Mammoth,Mammoth,Colorado,Mammoth,8a2432,a3aaae
+nll,125423,CGY,Calgary Roughnecks,Roughnecks,Calgary,Roughnecks,97999b,101010
+nll,125424,OSH,Oshawa FireWolves,FireWolves,Oshawa,FireWolves,7a303f,d0b787
+nll,125425,GA,Georgia Swarm,Swarm,Georgia,Swarm,002855,ffb81c
+nll,125426,HFX,Halifax Thunderbirds,Thunderbirds,Halifax,Thunderbirds,582c83,dc582e
+nll,125428,ROC,Rochester Knighthawks,Knighthawks,Rochester,Knighthawks,4d5a31,bd9a5e
+nll,125429,BUF,Buffalo Bandits,Bandits,Buffalo,Bandits,ff671f,440099
+nll,125430,PHI,Philadelphia Wings,Wings,Philadelphia,Wings,c5b783,54585a
+nll,125431,SAS,Saskatchewan Rush,Rush,Saskatchewan,Rush,70bf4a,010101
+nll,125432,VAN,Vancouver Warriors,Warriors,Vancouver,Warriors,b3a168,010101
+nll,125433,TOR,Toronto Rock,Rock,Toronto,Rock,003da5,da291c
+nll,125435,SD,San Diego Seals,Seals,San Diego,Seals,62269e,ffb819
+nll,127110,LV,Las Vegas Desert Dogs,Desert Dogs,Las Vegas,Desert Dogs,010101,ffffff
+nll,130222,OTT,Ottawa Black Bears,Black Bears,Ottawa,Black Bears,c8102e,3d3935
+nrl,289194,PAR,Eels,Eels,,Eels,,
+nrl,289195,BRI,Broncos,Broncos,,Broncos,,
+nrl,289196,MAN,Sea Eagles,Sea Eagles,,Sea Eagles,,
+nrl,289197,CAN,Bulldogs,Bulldogs,,Bulldogs,,
+nrl,289198,CAN,Raiders,Raiders,,Raiders,,
+nrl,289199,PEN,Panthers,Panthers,,Panthers,,
+nrl,289200,WES,Wests Tigers,Wests Tigers,,Wests Tigers,,
+nrl,289201,NEW,Warriors,Warriors,,Warriors,,
+nrl,289202,NOR,Cowboys,Cowboys,,Cowboys,,
+nrl,289203,CRO,Sharks,Sharks,,Sharks,,
+nrl,289204,SYD,Roosters,Roosters,,Roosters,,
+nrl,289205,SOU,Rabbitohs,Rabbitohs,,Rabbitohs,,
+nrl,289206,GOL,Titans,Titans,,Titans,,
+nrl,289207,NEW,Knights,Knights,,Knights,,
+nrl,289208,MEL,Storm,Storm,,Storm,,
+nrl,289209,ST.,Dragons,Dragons,,Dragons,,
+nrl,289317,NEW,New South Wales,New South Wales,,New South Wales,,
+nrl,289318,QUE,Queensland,Queensland,,Queensland,,
+nrl,289346,DOL,Dolphins,Dolphins,,Dolphins,,
+pll,122896,OUT,Denver Outlaws,Outlaws,Denver,Outlaws,ff4d00,b3b3b3
+pll,122997,CAN,Boston Cannons,Cannons,Boston,Cannons,011e41,c62030
+pll,127631,ARC,Utah Archers,Archers,Utah,Archers,072442,ff5216
+pll,127632,ATL,New York Atlas,Atlas,New York,Atlas,011e41,00b1ff
+pll,127634,CHA,Carolina Chaos,Chaos,Carolina,Chaos,ff0000,000000
+pll,127636,RED,California Redwoods,Redwoods,California,Redwoods,004b37,ffce00
+pll,127637,WAT,Philadelphia Waterdogs,Waterdogs,Philadelphia,Waterdogs,000000,6c20c4
+pll,127638,WHP,Maryland Whipsnakes,Whipsnakes,Maryland,Whipsnakes,ff0000,000000
+pll,131095,EAST,East,East,East,,,
+pll,131096,WEST,West,West,West,,,
+pll,131276,IZZY,Team Izzy,Team Izzy,Team Izzy,,,
+pll,131277,NORTH,Team North,Team North,Team North,,,
+pll,135063,UNI,USA United States (M),United States (M),USA,United States (M),,
+pll,135064,CAN,CAN Canada (M),Canada (M),CAN,Canada (M),,
+pll,135065,HAU,HAU Haudenosaunee (M),Haudenosaunee (M),HAU,Haudenosaunee (M),,
+pll,135066,AUS,AUS Australia (M),Australia (M),AUS,Australia (M),,
+pll,135091,UNI,USA United States (W),United States (W),USA,United States (W),,
+pll,135092,CAN,CAN Canada (W),Canada (W),CAN,Canada (W),,
+pll,135093,AUS,AUS Australia (W),Australia (W),AUS,Australia (W),,
+pll,135094,HAU,HAU Haudenosaunee (W),Haudenosaunee (W),HAU,Haudenosaunee (W),,
+rugby,1,ENG,England,England,,England,FF0000,
+rugby,10,ARG,Argentina,Argentina,,Argentina,0099FF,
+rugby,11,USA,United States of America,United States of America,,United States of America,FF0000,
+rugby,116227,EXE,Exeter Chiefs,Exeter Chiefs,,Exeter Chiefs,999999,
+rugby,119318,STA,La Rochelle,La Rochelle,,La Rochelle,FFCC00,
+rugby,11935,REG,Regatas Bella Vista,Regatas Bella Vista,,Regatas Bella Vista,#000000,
+rugby,12,ROM,Romania,Romania,,Romania,0000CC,
+rugby,14,FIJ,Fiji,Fiji,,Fiji,000000,
+rugby,143736,LYO,Lyon,Lyon,,Lyon,CC0000,
+rugby,143737,UNI,Bordeaux Begles,Bordeaux Begles,,Bordeaux Begles,000099,
+rugby,15,SAM,Samoa,Samoa,,Samoa,0000FF,
+rugby,16,TON,Tonga,Tonga,,Tonga,FF0000,
+rugby,167124,ZEB,Zebre,Zebre,,Zebre,000000,
+rugby,182,QUE,Queensland Reds,Queensland Reds,,Queensland Reds,CC0000,
+rugby,190153,OYO,Oyonnax,Oyonnax,,Oyonnax,CC0000,
+rugby,2,SCO,Scotland,Scotland,,Scotland,003366,
+rugby,20,ITA,Italy,Italy,,Italy,3366FF,
+rugby,227,NSW,New South Wales Waratahs,New South Wales Waratahs,,New South Wales Waratahs,003399,
+rugby,23,JPN,Japan,Japan,,Japan,FF0000,
+rugby,25,CAN,Canada,Canada,,Canada,000000,
+rugby,25889,ACT,Brumbies,Brumbies,,Brumbies,FFCC00,
+rugby,25893,WES,Western Force,Western Force,,Western Force,0000FF,
+rugby,25894,MEL,Melbourne Rebels,Melbourne Rebels,,Melbourne Rebels,0000FF,
+rugby,25898,BAT,Bath Rugby,Bath Rugby,,Bath Rugby,000099,
+rugby,25899,BRI,Bristol Rugby,Bristol Rugby,,Bristol Rugby,,
+rugby,25900,GLO,Gloucester Rugby,Gloucester Rugby,,Gloucester Rugby,FF0000,
+rugby,25901,HAR,Harlequins,Harlequins,,Harlequins,CCCCCC,
+rugby,25903,LEI,Leicester Tigers,Leicester Tigers,,Leicester Tigers,006633,
+rugby,25906,NEW,Newcastle Falcons,Newcastle Falcons,,Newcastle Falcons,000000,
+rugby,25907,NOR,Northampton Saints,Northampton Saints,,Northampton Saints,006633,
+rugby,25908,SAL,Sale Sharks,Sale Sharks,,Sale Sharks,003366,
+rugby,25909,SAR,Saracens,Saracens,,Saracens,CC0000,
+rugby,25912,BAY,Bayonne,Bayonne,,Bayonne,6699CC,
+rugby,25916,CAS,Castres Olympique,Castres Olympique,,Castres Olympique,000066,
+rugby,25917,ASM,Clermont Auvergne,Clermont Auvergne,,Clermont Auvergne,FFCC00,
+rugby,25918,MON,Montpellier Herault,Montpellier Herault,,Montpellier Herault,0000FF,
+rugby,25920,USA,Perpignan,Perpignan,,Perpignan,FF6600,
+rugby,25921,STA,Stade Francais Paris,Stade Francais Paris,,Stade Francais Paris,CC0066,
+rugby,25922,STA,Stade Toulousain,Stade Toulousain,,Stade Toulousain,000000,
+rugby,25923,CON,Connacht,Connacht,,Connacht,006633,
+rugby,25924,LEI,Leinster,Leinster,,Leinster,0000FF,
+rugby,25925,MUN,Munster,Munster,,Munster,FF0000,
+rugby,25926,ULS,Ulster,Ulster,,Ulster,000000,
+rugby,25927,BEN,Benetton Treviso,Benetton Treviso,,Benetton Treviso,33CC00,
+rugby,25930,AUC,Auckland,Auckland,,Auckland,000033,
+rugby,25931,BAY,Bay of Plenty,Bay of Plenty,,Bay of Plenty,FFCC00,
+rugby,25932,BLU,Blues,Blues,,Blues,003366,
+rugby,25933,CAN,Canterbury,Canterbury,,Canterbury,CC0000,
+rugby,25934,CHI,Chiefs,Chiefs,,Chiefs,000000,
+rugby,25935,COU,Counties Manukau,Counties Manukau,,Counties Manukau,FF0000,
+rugby,25936,CRU,Crusaders,Crusaders,,Crusaders,FF0000,
+rugby,25937,HAW,Hawke's Bay,Hawke's Bay,,Hawke's Bay,000000,
+rugby,25938,HIG,Highlanders,Highlanders,,Highlanders,000099,
+rugby,25939,HUR,Hurricanes,Hurricanes,,Hurricanes,FFCC00,
+rugby,25940,MAN,Manawatu,Manawatu,,Manawatu,339900,
+rugby,25941,NOR,North Harbour,North Harbour,,North Harbour,000000,
+rugby,25942,NOR,Northland,Northland,,Northland,33CCCC,
+rugby,25943,OTA,Otago,Otago,,Otago,330099,
+rugby,25944,SOU,Southland,Southland,,Southland,990033,
+rugby,25945,TAR,Taranaki,Taranaki,,Taranaki,FFFF33,
+rugby,25946,TAS,Tasman,Tasman,,Tasman,FF0000,
+rugby,25947,WAI,Waikato,Waikato,,Waikato,000000,
+rugby,25948,WEL,Wellington,Wellington,,Wellington,FFCC00,
+rugby,25951,EDI,Edinburgh,Edinburgh,,Edinburgh,000000,
+rugby,25952,GLA,Glasgow Warriors,Glasgow Warriors,,Glasgow Warriors,000033,
+rugby,25953,BUL,Bulls,Bulls,,Bulls,003366,
+rugby,25955,CHE,Cheetahs,Cheetahs,,Cheetahs,FFCC00,
+rugby,25958,LIO,Lions,Lions,,Lions,CC0000,
+rugby,25961,SHA,Sharks,Sharks,,Sharks,000000,
+rugby,25962,STO,Stormers,Stormers,,Stormers,003366,
+rugby,25965,CAR,Cardiff Blues,Cardiff Blues,,Cardiff Blues,0000FF,
+rugby,25966,SCA,Scarlets,Scarlets,,Scarlets,CC0000,
+rugby,25967,DRA,Dragons,Dragons,,Dragons,CC0000,
+rugby,25968,OSP,Ospreys,Ospreys,,Ospreys,000000,
+rugby,25986,RC,Toulon,Toulon,,Toulon,CC0000,
+rugby,27,POR,Portugal,Portugal,,Portugal,FF0000,
+rugby,270567,SEC,Pau,Pau,,Pau,FF0001,
+rugby,276691,SUNWO,Sunwolves,Sunwolves,,Sunwolves,,
+rugby,289214,AUS,Australia 7s,Australia 7s,,Australia 7s,,
+rugby,289215,FRA,France 7s,France 7s,,France 7s,,
+rugby,289216,SOU,South Africa 7s,South Africa 7s,,South Africa 7s,,
+rugby,289219,KEN,Kenya 7s,Kenya 7s,,Kenya 7s,,
+rugby,289220,NEW,New Zealand 7s,New Zealand 7s,,New Zealand 7s,,
+rugby,289221,JPN,Japan 7s,Japan 7s,,Japan 7s,,
+rugby,289222,USA,USA 7s,USA 7s,,USA 7s,,
+rugby,289223,ARG,Argentina 7s,Argentina 7s,,Argentina 7s,,
+rugby,289224,FIJ,Fiji 7s,Fiji 7s,,Fiji 7s,,
+rugby,289226,FRA,France Women 7s,France Women 7s,,France Women 7s,,
+rugby,289228,NEW,New Zealand Women 7s,New Zealand Women 7s,,New Zealand Women 7s,,
+rugby,289230,GRE,Great Britain Women 7s,Great Britain Women 7s,,Great Britain Women 7s,,
+rugby,289231,BRA,Brazil Women 7s,Brazil Women 7s,,Brazil Women 7s,,
+rugby,289232,CAN,Canada Women 7s,Canada Women 7s,,Canada Women 7s,,
+rugby,289233,JPN,Japan Women 7s,Japan Women 7s,,Japan Women 7s,,
+rugby,289234,USA,USA Women 7s,USA Women 7s,,USA Women 7s,,
+rugby,289235,FIJ,Fiji Women 7s,Fiji Women 7s,,Fiji Women 7s,,
+rugby,289236,AUS,Australia Women 7s,Australia Women 7s,,Australia Women 7s,,
+rugby,289243,CHI,Chile,Chile,,Chile,,
+rugby,289244,CAN,Canada Women,Canada Women,,Canada Women,,
+rugby,289246,WAL,Wales Women,Wales Women,,Wales Women,,
+rugby,289247,NEW,New Zealand Women,New Zealand Women,,New Zealand Women,,
+rugby,289249,ENG,England Women,England Women,,England Women,,
+rugby,289250,ITA,Italy Women,Italy Women,,Italy Women,,
+rugby,289251,USA,USA Women,USA Women,,USA Women,,
+rugby,289252,AUS,Australia Women,Australia Women,,Australia Women,,
+rugby,289254,FRA,France Women,France Women,,France Women,,
+rugby,289255,JPN,Japan Women,Japan Women,,Japan Women,,
+rugby,289270,NOL,Nola Gold,Nola Gold,,Nola Gold,,
+rugby,289272,SEA,Seattle Seawolves,Seattle Seawolves,,Seattle Seawolves,,
+rugby,289273,HOU,Houston SaberCats,Houston SaberCats,,Houston SaberCats,,
+rugby,289274,TOR,Toronto Arrows,Toronto Arrows,,Toronto Arrows,,
+rugby,289275,RUG,Rugby New York Ironworkers,Rugby New York Ironworkers,,Rugby New York Ironworkers,,
+rugby,289278,UTA,Utah Warriors,Utah Warriors,,Utah Warriors,,
+rugby,289310,NEW,New England Free Jacks,New England Free Jacks,,New England Free Jacks,,
+rugby,289312,RUG,RFCLA,RFCLA,,RFCLA,,
+rugby,289319,MOA,Moana Pasifika,Moana Pasifika,,Moana Pasifika,,
+rugby,289320,SOU,South Africa Women,South Africa Women,,South Africa Women,,
+rugby,289321,FIJ,Fiji Women,Fiji Women,,Fiji Women,,
+rugby,289322,DAL,Dallas Jackals,Dallas Jackals,,Dallas Jackals,,
+rugby,289327,CHN,China Women 7s,China Women 7s,,China Women 7s,,
+rugby,289334,IRE,Ireland 7s,Ireland 7s,,Ireland 7s,,
+rugby,289338,FIJ,Fijian Drua,Fijian Drua,,Fijian Drua,,
+rugby,289339,CLU,Club Atletico del Rosario,Club Atletico del Rosario,,Club Atletico del Rosario,,
+rugby,289340,SCO,Scotland Women,Scotland Women,,Scotland Women,,
+rugby,289351,CHI,Chicago Hounds,Chicago Hounds,,Chicago Hounds,,
+rugby,289460,BLA,Black Lion,Black Lion,,Black Lion,,
+rugby,289469,AUN,AUNZ XV,AUNZ XV,,AUNZ XV,,
+rugby,289491,CHA,Champagnat,Champagnat,,Champagnat,,
+rugby,289531,URU,Uruguay 7s,Uruguay 7s,,Uruguay 7s,,
+rugby,289532,SAM,Samoa 7s,Samoa 7s,,Samoa 7s,,
+rugby,289533,IRL,Ireland Women 7s,Ireland Women 7s,,Ireland Women 7s,,
+rugby,289534,SOU,South Africa Women 7s,South Africa Women 7s,,South Africa Women 7s,,
+rugby,289773,CAL,California Legion,California Legion,,California Legion,,
+rugby,289841,OLD G,Old Glory DC,Old Glory DC,,Old Glory DC,,
+rugby,29,URU,Uruguay,Uruguay,,Uruguay,0066CC,
+rugby,3,IRE,Ireland,Ireland,,Ireland,009900,
+rugby,32,LIONS,British and Irish Lions,British and Irish Lions,,British and Irish Lions,FF0000,
+rugby,33,BRA,Brazil,Brazil,,Brazil,,
+rugby,4,WAL,Wales,Wales,,Wales,FF0000,
+rugby,5,SOU,South Africa,South Africa,,South Africa,336600,
+rugby,57,RUS,Russia,Russia,,Russia,FF0000,
+rugby,6,AUS,Australia,Australia,,Australia,FFCC00,
+rugby,6447,ALU,Alumni,Alumni,,Alumni,,
+rugby,6453,NEW,Newman,Newman,,Newman,,
+rugby,6455,CLU,CASI,CASI,,CASI,,
+rugby,6459,HIN,Hindú,Hindú,,Hindú,,
+rugby,6461,SAN,SIC,SIC,,SIC,,
+rugby,6481,BUE,B.A.C.R.C.,B.A.C.R.C.,,B.A.C.R.C.,,
+rugby,6534,BEL,Belgrano AC,Belgrano AC,,Belgrano AC,,
+rugby,6536,SAN,San Luis,San Luis,,San Luis,,
+rugby,6537,CLU,CUBA,CUBA,,CUBA,,
+rugby,8,NZL,New Zealand,New Zealand,,New Zealand,000000,
+rugby,81,GEO,Georgia,Georgia,,Georgia,000000,
+rugby,82,NAM,Namibia,Namibia,,Namibia,000099,
+rugby,9,FRA,France,France,,France,0000CC,
+rugby,99855,RAC,Racing 92,Racing 92,,Racing 92,3399FF,
+tgl,130349,ATL,Atlanta Drive GC,Atlanta,,Atlanta Drive GC,E4002B,DBDBDB
+tgl,130350,BOS,Boston Common Golf,Boston,,Boston Common Golf,004203,AFFF1B
+tgl,130351,JUP,Jupiter Links Golf Club,Jupiter,,Jupiter Links Golf Club,1E3A4B,BA0C2F
+tgl,130352,LA,Los Angeles Golf Club,Los Angeles,,Los Angeles Golf Club,000000,FFF4E5
+tgl,130353,NY,New York Golf Club,New York,,New York Golf Club,0B0032,277EFC
+tgl,130354,BAY,The Bay Golf Club,The Bay,,The Bay Golf Club,28443F,89BFB6
+tgl,133932,MC,Motor City Golf Club,Motor City,,Motor City Golf Club,0A0941,FFFFFF
 ufl,112646,DC,DC DEFENDERS,DEFENDERS,DC,DEFENDERS,c8102e,ffffff
 ufl,112647,DAL,Dallas Renegades,Renegades,Dallas,Renegades,69b3e7,000000
 ufl,112651,STL,St. Louis Battlehawks,Battlehawks,St. Louis,Battlehawks,002677,a2aaad
@@ -2787,3 +3780,8 @@ wnba,5,IND,Indiana Fever,Fever,Indiana,Fever,002d62,e03a3e
 wnba,6,LA,Los Angeles Sparks,Sparks,Los Angeles,Sparks,552583,fdb927
 wnba,8,MIN,Minnesota Lynx,Lynx,Minnesota,Lynx,266092,79bc43
 wnba,9,NY,New York Liberty,Liberty,New York,Liberty,86cebc,000000
+wtgl,134431,BOS,Boston Common Golf,Boston,,Boston Common Golf,004203,AFFF1B
+wtgl,134432,LA,Los Angeles Golf Club,Los Angeles,,Los Angeles Golf Club,000000,FFF4E5
+wtgl,134433,MC,Motor City Golf Club,Motor City,,Motor City Golf Club,0A0941,FFFFFF
+wtgl,134697,ATL,Atlanta Drive GC,Atlanta,,Atlanta Drive GC,E4002B,DBDBDB
+wtgl,134698,NY,New York Golf Club,New York,,New York Golf Club,0B0032,277EFC

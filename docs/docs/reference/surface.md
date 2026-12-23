@@ -28,11 +28,11 @@ Draw the league's playing surface with sportypy, in a team's colors.
 
 | Name | Type | Description |
 |---|---|---|
-| `league` | `str` | The SDV surface key: a team league ("nfl", "nba", "nhl", "pwhl", "cfb", "mlb", "ncaa_softball", "cfl", the national teams' "fiba" and "iihf", "soccer" (a 105 x 68 m pitch, the frame pitch_coords() returns), ...) or a surface without team identities ("fifa", "epl", "little_league", the lacrosse "nll", "pll", "ncaa_mlacrosse", the tennis "atp", "wta", "ncaa_tennis", the volleyball "fivb", "ncaa_volleyball", the curling "wcf", "curling_canada", ...). Every sportyR surface has a key; an unknown one lists them. |
-| `team` | `Any` | A team to color the surface by (end zones, lane and apron, center line and boards; baseball, softball and soccer stay in their regulation colors, so the team shows through ``center_logo``); None for the plain surface. Only for a key that is an SDV team league. |
+| `league` | `str` | The SDV surface key: a team league ("nfl", "nba", "nhl", "pwhl", "cfb", "mlb", "ncaa_softball", "cfl", the lacrosse "pll", "nll", "ncaa_mlacrosse", the national teams' "fiba" and "iihf", "soccer" (a 105 x 68 m pitch, the frame pitch_coords() returns), ...) or a surface without team identities ("fifa", "epl", "little_league", "world_lacrosse", the tennis "atp", "wta", "ncaa_tennis", the volleyball "fivb", "ncaa_volleyball", the curling "wcf", "curling_canada", ...). Every sportyR surface has a key; an unknown one lists them. |
+| `team` | `Any` | A team to color the surface by (end zones, lane and apron, center line and boards; baseball, softball, soccer and lacrosse stay in their regulation colors, so the team shows through ``center_logo``); None for the plain surface. Only for a key that is an SDV team league. |
 | `season` | `Any` | The season, for teams whose colors changed. |
 | `ax` | `Any` | The matplotlib Axes to draw on; None makes a new figure. |
-| `center_logo` | `bool \| float` | True to draw the team's logo at center ice / court / field (0.25 of the Axes height), or a height fraction. A baseball or softball field's origin is home plate, so there the logo goes in shallow center field, as in sdvplotR: at x = 0, midway between second base (``baseline_distance * sqrt(2)``) and the center-field fence, 0.15 x ``center_field_distance`` across (True; a fraction still sets the height), from the league's field parameters and ``field_updates``. On grass (football, soccer, baseball, softball) the logo is the team's dark-background variant, as in sdvplotR. |
+| `center_logo` | `bool \| float` | True to draw the team's logo at center ice / court / field (0.25 of the Axes height), or a height fraction. A baseball or softball field's origin is home plate, so there the logo goes in shallow center field, as in sdvplotR: at x = 0, midway between second base (``baseline_distance * sqrt(2)``) and the center-field fence, 0.15 x ``center_field_distance`` across (True; a fraction still sets the height), from the league's field parameters and ``field_updates``. On grass (football, soccer, baseball, softball, lacrosse) the logo is the team's dark-background variant, as in sdvplotR. |
 | `**sportypy_kwargs` | `Any` | Passed to sportypy: ``display_range``, ``xlim``, ``ylim`` and ``rotation`` go to ``draw()``; the rest (``field_updates``, ``color_updates``, ``units``, ...) to the surface class. sportypy's ``x_trans`` / ``y_trans`` only shift the data plotted through sportypy's own surface methods onto the drawn surface; they do not move the surface or its center logo (unlike sportyR and sdvplotR, where they move the surface), so data drawn on the returned Axes must be in the surface's own frame. |
 
 ## Returns
@@ -107,11 +107,11 @@ The 59 keys `league` takes, in `sdvplot._surface.SURFACES`' order: the sport, th
 | `mls` | soccer | `sportypy.surfaces.soccer.MLSPitch` | no |
 | `nwsl` | soccer | `sportypy.surfaces.soccer.NWSLPitch` | no |
 | `ncaa_soccer` | soccer | `sportypy.surfaces.soccer.NCAAPitch` | no |
-| `nll` | lacrosse | `sportypy.surfaces.lacrosse.NLLField` | no |
-| `pll` | lacrosse | `sportypy.surfaces.lacrosse.PLLField` | no |
+| `nll` | lacrosse | `sportypy.surfaces.lacrosse.NLLField` | yes |
+| `pll` | lacrosse | `sportypy.surfaces.lacrosse.PLLField` | yes |
 | `world_lacrosse` | lacrosse | `sportypy.surfaces.lacrosse.WorldLacrosseField` | no |
-| `ncaa_mlacrosse` | lacrosse | `sportypy.surfaces.lacrosse.NCAAMLacrosseField` | no |
-| `ncaa_wlacrosse` | lacrosse | `sportypy.surfaces.lacrosse.NCAAWLacrosseField` | no |
+| `ncaa_mlacrosse` | lacrosse | `sportypy.surfaces.lacrosse.NCAAMLacrosseField` | yes |
+| `ncaa_wlacrosse` | lacrosse | `sportypy.surfaces.lacrosse.NCAAWLacrosseField` | yes |
 | `usa_mlacrosse` | lacrosse | `sportypy.surfaces.lacrosse.USAMLacrosseField` | no |
 | `usa_wlacrosse` | lacrosse | `sportypy.surfaces.lacrosse.USAWLacrosseField` | no |
 | `atp` | tennis | `sportypy.surfaces.tennis.ATPCourt` | no |

@@ -70,10 +70,10 @@ sdvplot.team_colors("nfl", "KC", which="secondary")  # '#ffb612'
 | `color_source` | Where the colors come from | Leagues (bundled index) |
 |---|---|---|
 | `nflverse` | nflverse's team table | the NFL |
-| `espn` | ESPN: its teams lists, else its per-team endpoint by the team's ESPN id. A college team with no color in its own sport takes its school's ESPN colors from another sport: the same school id at the same location, or, for college baseball and softball (which number their teams apart from the school), an exact display name and location that no other ESPN team has | MLB, NBA, NHL, WNBA, the UFL and Australia's NBL; most teams of soccer, the `fiba` national teams, CFB, MBB, WBB, the NBA G League, college baseball and softball, and the XFL; about half of college hockey |
+| `espn` | ESPN: its teams lists, else its per-team endpoint by the team's ESPN id. A college team with no color in its own sport takes its school's ESPN colors from another sport: the same school id at the same location, or, for college baseball and softball (which number their teams apart from the school), an exact display name and location that no other ESPN team has | MLB, NBA, NHL, WNBA, the UFL, Australia's NBL, the AFL, the NLL, TGL and WTGL; most teams of soccer, the `fiba` national teams, CFB, MBB, WBB, the NBA G League, college baseball and softball, lacrosse, volleyball, field hockey and water polo, and the XFL; about half of college hockey and of rugby union (one coarse shade per team, no secondary) |
 | `openf1` | [OpenF1](https://openf1.org/)'s `team_colour` from its latest session (one color, no secondary) | the F1 constructors since 2023 |
-| `logo` | the two dominant colors of the team's current archived logo, for a team no source publishes colors for | the HockeyTech leagues (PWHL, AHL, ECHL, OHL, WHL, QMJHL, USHL and the 13 junior and minor ones), MiLB, cricket, the PHF, the AAF, the USFL, the CFL, CEBL, EASL, LBA, TPBL, P. LEAGUE+, the CBA, the National League (`nl`, `sihf`), Liiga, DEL, ICEHL, EIHL and Metal Ligaen, the `iihf` national teams and the 2002-2022 F1 constructors, and the remaining teams of the leagues above |
-| `cbbplotR` | [cbbplotR](https://cbbplotr.aweatherman.com/)'s conference colors, through sdvplotR, on the conference rows `teams(include_conferences=True)` adds | 147 of the 247 conference and league rows (CFB, MBB, WBB, college baseball, softball and hockey) |
+| `logo` | the two dominant colors of the team's current archived logo, for a team no source publishes colors for | the HockeyTech leagues (PWHL, AHL, ECHL, OHL, WHL, QMJHL, USHL and the 13 junior and minor ones), MiLB, cricket, the PHF, the AAF, the USFL, the CFL, the NRL, CEBL, EASL, LBA, TPBL, P. LEAGUE+, the CBA, the National League (`nl`, `sihf`), Liiga, DEL, ICEHL, EIHL and Metal Ligaen, the `iihf` national teams and the 2002-2022 F1 constructors, and the remaining teams of the leagues above |
+| `cbbplotR` | [cbbplotR](https://cbbplotr.aweatherman.com/)'s conference colors, through sdvplotR, on the conference rows `teams(include_conferences=True)` adds | 147 of the 254 conference and league rows (CFB, MBB, WBB, college baseball, softball and hockey) |
 | `fallback` | a placeholder | no team; the AFC, NFC, NFL, the four CFB conference rows cbbplotR has no color for, and the pro, NHL division, AAF and NCAA rows |
 
 **ESPN's stand-in colors are not a team's.** ESPN gives hundreds of newer or smaller college programs black and
@@ -84,7 +84,7 @@ color of its own is kept.
 **Logo colors are derived, not published.** The opaque pixels of the team's current default logo are grouped into a
 dozen colors. The largest colored group is the primary and the next clearly different one the secondary; black, grays
 and then white count only when the logo has too few colors. Where a team also has published colors, the logo's primary
-is close to one of them (RGB distance under 60) for 68% of 4,214 teams, and for 94% of the 139 NFL, NBA, MLB, NHL and
+is close to one of them (RGB distance under 60) for 68% of 5,019 teams (rugby union aside), and for 94% of the 139 NFL, NBA, MLB, NHL and
 WNBA teams. A logo can lead with a color the team does not: the Steelers' logo is red, blue and yellow.
 
 **Fallback colors are placeholders, not team colors.** They come from a fixed colorblind-safe palette of ten colors.

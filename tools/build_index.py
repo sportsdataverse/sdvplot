@@ -373,6 +373,7 @@ def _fill_fallback(t: pl.DataFrame) -> pl.DataFrame:
 # the pro leagues' and the NCAA's): one line per (row, mark), the mark named by its manifest key
 DEPARTED = "curated/departed_espn_teams.csv"
 FORMER = "curated/former_aliases.csv"
+FULL_NAMES = "curated/full_names.csv"
 NON_TEAM_ROWS = "curated/non_team_rows.csv"
 MARK_KEY = ["level", "mark_league", "source", "entity_id"]
 
@@ -1027,8 +1028,10 @@ def build_aliases(raw: Path, teams: pl.DataFrame, conf: pl.DataFrame) -> pl.Data
         )
         a = pl.concat([a, sdvr.cast(ALIAS_SCHEMA)])
     a = pl.concat([a, cfbplotr_aliases(raw, teams, a)])  # after every other source: it only fills gaps
-    if (raw / FORMER).exists():
-        a = pl.concat([a, former_aliases(_csv(raw, FORMER), a)])
+    # full_names.csv: names ESPN never gives a team (its NRL list says only "Broncos", never Brisbane)
+    for path in (FORMER, FULL_NAMES):
+        if (raw / path).exists():
+            a = pl.concat([a, former_aliases(_csv(raw, path), a, path)])
     a = date_reused_codes(a)
     mk = mark_aliases(_csv(raw, "manifest_marks.csv"), known, a, _csv(raw, "nhl_teams.csv"), espn)
     _report_marks(mk)
@@ -1054,7 +1057,7 @@ def build_aliases(raw: Path, teams: pl.DataFrame, conf: pl.DataFrame) -> pl.Data
     return a.unique().sort("league", "id_system", "value", "team_id", "valid_from", "valid_to", nulls_last=True)
 
 
-def former_aliases(former: pl.DataFrame, a: pl.DataFrame) -> pl.DataFrame:
+def former_aliases(former: pl.DataFrame, a: pl.DataFrame, source: str = FORMER) -> pl.DataFrame:
     """The names and abbreviations a source gave a team before it changed them (data-raw/curated/former_aliases.csv),
     for data written with the old one: ESPN's college baseball HPAC (now HPU), the archive's "PWHL Detroit" (now the
     Detroit Clutch). The sources hold today's only. A value another team of the league has now, in any id system, is
@@ -1062,7 +1065,7 @@ def former_aliases(former: pl.DataFrame, a: pl.DataFrame) -> pl.DataFrame:
     key = _norm(pl.col("value")).alias("_key")
     now = a.select("league", "id_system", key, "team_id").unique()
     gone = former.join(now, on=["league", "team_id"], how="anti")
-    assert gone.is_empty(), f"former_aliases.csv names teams the index lacks: {gone}"
+    assert gone.is_empty(), f"{source} names teams the index lacks: {gone}"
     f = former.with_columns(key)
     other = f.join(now.rename({"team_id": "_other"}).drop("id_system"), on=["league", "_key"]).filter(
         pl.col("_other") != pl.col("team_id")

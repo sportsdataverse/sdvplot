@@ -397,6 +397,10 @@ COLOR_FLOORS = {
     "f1": (14, 17), "fiba": (24, 6), "gojhl": (0, 45), "iihf": (0, 16), "kijhl": (0, 23), "lba": (0, 24), "mhl": (0, 13),
     "mjhl": (0, 19), "nbl": (10, 0), "nojhl": (0, 27), "ojhl": (0, 28), "sjhl": (0, 13), "sphl": (0, 16),
     "vijhl": (0, 12),
+    # the ESPN leagues of the 2026-12-23 capture: NRL has no ESPN colors
+    "afl": (18, 0), "ncaa_fieldhockey": (80, 4), "ncaa_mlacrosse": (72, 5), "ncaa_mvolleyball": (40, 16),
+    "ncaa_mwaterpolo": (7, 1), "ncaa_wlacrosse": (128, 6), "ncaa_wvolleyball": (330, 17), "ncaa_wwaterpolo": (8, 1),
+    "nll": (14, 0), "nrl": (0, 19), "pll": (8, 12), "rugby": (65, 70), "tgl": (7, 0), "wtgl": (5, 0),
 }  # fmt: skip
 
 
@@ -443,18 +447,23 @@ def test_espn_colors_from_another_sport_come_only_from_school_keyed_leagues():
     # college baseball and softball number their own teams: an id there is not the school's id in football
     ec = pl.read_csv(Path(__file__).parents[1] / "data-raw" / "espn_colors.csv", infer_schema_length=0)
     cross = ec.filter(pl.col("league") != pl.col("espn_league"))
-    school = {"cfb", "mbb", "wbb", "ncaa_mhockey", "ncaa_whockey"}
+    school = {"cfb", "mbb", "wbb", "ncaa_mhockey", "ncaa_whockey", "ncaa_mlacrosse", "ncaa_wlacrosse",
+              "ncaa_mvolleyball", "ncaa_wvolleyball", "ncaa_fieldhockey", "ncaa_mwaterpolo", "ncaa_wwaterpolo"}  # fmt: skip
     assert cross.height > 0 and set(cross["league"]) <= school and set(cross["espn_league"]) <= school
 
 
 def test_logo_colors_agree_with_published_ones_where_both_exist():
     """The logo method, measured where a team also has published colors: its primary is within RGB distance 60 of
-    one of them for 68% of 4,214 teams, and 94% of the 139 in the five big leagues (ESPN's small-college and soccer
-    colors are often a shade the logo does not use)."""
+    one of them for 68% of 5,019 teams, and 94% of the 139 in the five big leagues (ESPN's small-college and soccer
+    colors are often a shade the logo does not use). Rugby union is measured apart: ESPN gives its teams one coarse
+    web-safe shade each (Leinster #0000ff, Harlequins #cccccc), which says nothing about the logo method."""
     logo = pl.read_csv(Path(__file__).parents[1] / "data-raw" / "logo_colors.csv", infer_schema_length=0)
     both = (
         sdvplot.teams().filter(pl.col("color_source").is_in(["nflverse", "espn"])).join(logo, on=["league", "team_id"])
     )
+    rugby = both.filter(pl.col("league") == "rugby")
+    assert rugby["color_primary"].str.contains(r"^#(00|33|66|99|cc|ff){3}$").mean() > 0.95
+    both = both.filter(pl.col("league") != "rugby")
 
     def rgb(c):
         return [int(c[i : i + 2], 16) for i in (1, 3, 5)]
@@ -542,24 +551,26 @@ def test_college_teams_carry_their_conference(league):  # plan gap (c): baseball
 # conferences, the AFC, NFC and NFL, then the pro leagues, their conferences, the NHL's division marks, the NCAA's, and
 # the college baseball, softball and men's hockey conferences that reuse an mbb / wbb mark; the NHL's Eastern and
 # Western Conference Final marks; cfb's D-II / D-III conferences (Wayback-pinned site logos), five of which baseball
-# and softball reuse; the hockey-only conferences (Wayback-pinned site logos); the CFL
-COUNTS = [("aaf", 1), ("cfb", 70), ("cfl", 1), ("mbb", 33), ("mlb", 3), ("nba", 3), ("ncaa_baseball", 34),
-          ("ncaa_mhockey", 9), ("ncaa_softball", 37), ("ncaa_whockey", 6), ("nfl", 3), ("nhl", 11), ("wbb", 33),
-          ("wnba", 3)]  # fmt: skip
+# and softball reuse; the hockey-only conferences (Wayback-pinned site logos); the CFL; the December 2026 leagues and F1
+COUNTS = [("aaf", 1), ("afl", 1), ("cfb", 70), ("cfl", 1), ("f1", 1), ("mbb", 33), ("mlb", 3), ("nba", 3),
+          ("ncaa_baseball", 34), ("ncaa_mhockey", 9), ("ncaa_softball", 37), ("ncaa_whockey", 6), ("nfl", 3),
+          ("nhl", 11), ("nll", 1), ("nrl", 1), ("pll", 1), ("tgl", 1), ("wbb", 33), ("wnba", 3), ("wtgl", 1)]  # fmt: skip
 
 
 def test_conference_rows_are_sdvplotrs_opt_in_and_never_teams():
     everything = sdvplot.teams(include_conferences=True)
     conf = everything.filter(pl.col("program").is_in(_index.NON_TEAM))
-    assert conf.group_by("league").len().sort("league").rows() == COUNTS and conf.height == 247
+    assert conf.group_by("league").len().sort("league").rows() == COUNTS and conf.height == 254
     assert set(conf["program"]) == {
         "conference",
         "league",
     }  # a division mark's row is a "conference" one
     leagues = conf.filter(pl.col("program") == "league").select("league", "abbr").sort("league").rows()
-    assert leagues == [("aaf", "AAF"), ("cfb", "NCAA"), ("cfl", "CFL"), ("mbb", "NCAA"), ("mlb", "MLB"), ("nba", "NBA"),
-                       ("ncaa_baseball", "NCAA"), ("ncaa_mhockey", "NCAA"), ("ncaa_softball", "NCAA"),
-                       ("ncaa_whockey", "NCAA"), ("nfl", "NFL"), ("nhl", "NHL"), ("wbb", "NCAA"), ("wnba", "WNBA")]  # fmt: skip
+    assert leagues == [("aaf", "AAF"), ("afl", "AFL"), ("cfb", "NCAA"), ("cfl", "CFL"), ("f1", "F1"), ("mbb", "NCAA"),
+                       ("mlb", "MLB"), ("nba", "NBA"), ("ncaa_baseball", "NCAA"), ("ncaa_mhockey", "NCAA"),
+                       ("ncaa_softball", "NCAA"), ("ncaa_whockey", "NCAA"), ("nfl", "NFL"), ("nhl", "NHL"),
+                       ("nll", "NLL"), ("nrl", "NRL"), ("pll", "PLL"), ("tgl", "TGL"), ("wbb", "NCAA"),
+                       ("wnba", "WNBA"), ("wtgl", "WTGL")]  # fmt: skip
     assert sdvplot.teams().height + conf.height == everything.height and sdvplot.teams("cfb").height == 688
     assert not sdvplot.teams()["program"].is_in(_index.NON_TEAM).any()
     # the id is the row's key (the short name), never a team id; a team's conference_id is its conference row's
@@ -581,7 +592,7 @@ def test_conference_rows_are_sdvplotrs_opt_in_and_never_teams():
     assert set(ca["id_system"]) == {"mark", "conference"}
     marks = ca.filter(pl.col("id_system") == "mark")
     assert (
-        marks.height == 283 and marks.select("league", "team_id").unique().height == conf.height
+        marks.height == 290 and marks.select("league", "team_id").unique().height == conf.height
     )  # MLB: 2; +32 cfbplotr
     with pytest.warns(sdvplot.SdvplotWarning, match="'SEC'"):
         assert sdvplot.resolve("SEC", "cfb") is None
@@ -605,14 +616,14 @@ def test_conference_colors_are_the_curated_cbbplotr_values():  # sdvplotR's logo
     ).unique()  # fmt: skip
     conf = sdvplot.teams(include_conferences=True).filter(pl.col("program").is_in(_index.NON_TEAM))
     j = conf.join(r, on=["league", "team_id"], how="inner")
-    assert j.height == conf.height == 247 and (j["program"] == j["r_type"]).all()
+    assert j.height == conf.height == 254 and (j["program"] == j["r_type"]).all()
     colored = j.filter(pl.col("r1").is_not_null())
     assert colored.height == 147 and (colored["color_source"] == "cbbplotR").all()
     assert (colored["color_primary"] == colored["r1"]).all()
     assert (colored["color_secondary"] == colored.select(pl.when(pl.col("r2") != pl.col("r1")).then("r2"))["r2"]).all()
     none = j.filter(pl.col("r1").is_null())  # the AFC, NFC, NFL, the independents, the MVFC, the Pioneer, the new rows
     assert (
-        none.height == 100 and (none["color_source"] == "fallback").all() and none["color_primary"].is_not_null().all()
+        none.height == 107 and (none["color_source"] == "fallback").all() and none["color_primary"].is_not_null().all()
     )
 
 
@@ -622,7 +633,7 @@ def test_conference_mark_aliases_name_the_manifests_own_rows():
     ca = ca.join(conf.select("league", "team_id"), on=["league", "team_id"], how="semi")
     keys = ca.group_by(pl.concat_str("league", "team_id", separator="/").alias("k")).agg(pl.col("value").sort())
     key = dict(keys.rows())
-    assert len(key) == 247
+    assert len(key) == 254
     # ESPN files one conference logo under each league with its own group id; the row names its own league's
     assert (key["cfb/SEC"], key["mbb/SEC"], key["wbb/SEC"]) == (["conference:cfb:cfbplotr-legacy:8", "conference:cfb:espn:8"], ["conference:mbb:espn:23"], ["conference:wbb:espn:23"])  # fmt: skip
     assert (
@@ -637,7 +648,7 @@ def test_conference_mark_aliases_name_the_manifests_own_rows():
     assert key["nba/East"] == ["conference:nba:espn:East"] and key["wnba/East"] == ["conference:wnba:espn:East"]
     assert key["nhl/Metropolitan"] == ["division:nhl:nhl:88"]
     assert key["ncaa_softball/NCAA"] == key["cfb/NCAA"] == ["league:ncaa:cfbplotr-legacy:NCAA", "league:ncaa:espn:NCAA"]
-    assert ca["value"].str.contains(r"^(conference|league|division):[a-z_]+:[a-z.-]+:").all()  # cfbplotr-legacy too
+    assert ca["value"].str.contains(r"^(conference|league|division):[a-z0-9_]+:[a-z.-]+:").all()  # cfbplotr-legacy too
     # the 2024 All-Star Game's captains' teams (the NHL files them as division marks 7801-7804) are dated 2024
     dated = ca.filter(pl.col("valid_from").is_not_null() | pl.col("valid_to").is_not_null())
     assert sorted(dated.select("team_id", "valid_from", "valid_to").rows()) == [
@@ -667,9 +678,9 @@ def test_sdvplotr_conference_keys_reach_their_rows_for_marks_only():
     # (data-raw/curated/conference_aliases.csv: cfb's "Big South")
     ca = _index.alias_table().filter(pl.col("id_system") == "conference")
     assert ca.group_by("league").len().sort("league").rows() == [
-        ("aaf", 1), ("cfb", 156), ("cfl", 1), ("mbb", 94), ("mlb", 3), ("nba", 3), ("ncaa_baseball", 36),
-        ("ncaa_mhockey", 10), ("ncaa_softball", 39), ("ncaa_whockey", 7), ("nfl", 3), ("nhl", 11), ("wbb", 89),
-        ("wnba", 3),
+        ("aaf", 1), ("afl", 1), ("cfb", 156), ("cfl", 1), ("f1", 1), ("mbb", 94), ("mlb", 3), ("nba", 3),
+        ("ncaa_baseball", 36), ("ncaa_mhockey", 10), ("ncaa_softball", 39), ("ncaa_whockey", 7), ("nfl", 3),
+        ("nhl", 11), ("nll", 1), ("nrl", 1), ("pll", 1), ("wbb", 89), ("wnba", 3),  # TGL and WTGL: the name is the key
     ]  # fmt: skip
     # a team's conference value draws its conference's logo in every college league that has one
     for league in ("ncaa_baseball", "ncaa_softball", "ncaa_mhockey", "ncaa_whockey"):
@@ -719,7 +730,7 @@ def test_live_every_conference_row_has_an_archived_logo(tmp_path, monkeypatch):
     _manifest._read.cache_clear()
     conf = sdvplot.teams(include_conferences=True).filter(pl.col("program").is_in(_index.NON_TEAM))
     urls = [sdvplot.logo_url(tid, lg, strict=True) for lg, tid in conf.select("league", "team_id").rows()]
-    assert len(urls) == 247 and all(u and u.startswith(_manifest.MANIFEST_URL.rsplit("/", 2)[0]) for u in urls)
+    assert len(urls) == 254 and all(u and u.startswith(_manifest.MANIFEST_URL.rsplit("/", 2)[0]) for u in urls)
     sec = sdvplot.marks("SEC", "cfb")  # the dark variant beside the listed file
     assert set(sec["variant"]) == {"default", "dark"} and sec["level"].to_list() == ["conference"] * sec.height
     assert sdvplot.logo_url("SEC", "cfb", variant="dark") != sdvplot.logo_url("SEC", "cfb")
@@ -746,11 +757,43 @@ NEW_LEAGUES_2026_12 = {  # the archive's 2026-12-15 capture; sihf holds the Nati
 }  # fmt: skip
 
 
-@pytest.mark.parametrize("league", sorted(NEW_LEAGUES_2026_11 | NEW_LEAGUES_2026_12))
+NEW_ESPN_LEAGUES_2026_12 = {  # sdv-assets' espn_more source (sdv-assets#38): the sports sportsdataverse-py added
+    "afl": 18, "ncaa_fieldhockey": 84, "ncaa_mlacrosse": 77, "ncaa_mvolleyball": 56, "ncaa_mwaterpolo": 8,
+    "ncaa_wlacrosse": 134, "ncaa_wvolleyball": 347, "ncaa_wwaterpolo": 9, "nll": 14, "nrl": 19, "pll": 20,
+    "rugby": 135, "tgl": 7, "wtgl": 5,
+}  # fmt: skip
+NEW_LEAGUES = NEW_LEAGUES_2026_11 | NEW_LEAGUES_2026_12 | NEW_ESPN_LEAGUES_2026_12
+
+
+@pytest.mark.parametrize("league", sorted(NEW_LEAGUES))
 def test_the_new_leagues_draw_every_team(league):
     t = sdvplot.teams(league)
-    assert t.height >= (NEW_LEAGUES_2026_11 | NEW_LEAGUES_2026_12)[league]
+    assert t.height >= NEW_LEAGUES[league]
     assert all(sdvplot.logo_url(team, league) for team in t["team_id"])
+
+
+@pytest.mark.parametrize(
+    ("league", "value", "team"),
+    [("nrl", "Brisbane Broncos", "BRI"), ("nrl", "Broncos", "BRI"), ("pll", "Boston Cannons", "CAN"),
+     ("afl", "Sydney Swans", "SYD"), ("rugby", "Leinster", "LEI"), ("tgl", "Atlanta Drive GC", "ATL"),
+     ("nll", "Buffalo Bandits", "BUF"), ("ncaa_mlacrosse", "Duke", "DUKE"), ("ncaa_wvolleyball", "NEB", "NEB")],
+)  # fmt: skip
+def test_the_new_espn_leagues_resolve_names_and_codes(league, value, team):
+    # ESPN's NRL list names clubs by nickname alone: the full names are data-raw/curated/full_names.csv
+    team_id = sdvplot.resolve(value, league)
+    assert team_id is not None
+    assert sdvplot.teams(league).filter(pl.col("team_id") == team_id)["abbr"].item() == team
+
+
+def test_a_code_two_new_league_teams_share_resolves_to_neither():
+    for league, code in (("nrl", "NEW"), ("nrl", "CAN"), ("pll", "AUS"), ("rugby", "ENG")):
+        with pytest.warns(sdvplot.SdvplotWarning, match="did not resolve"):
+            assert sdvplot.resolve(code, league) is None, (league, code)
+
+
+def test_no_new_espn_league_name_keeps_espns_null_nickname():  # "Seattle University null"
+    names = sdvplot.teams().filter(pl.col("league").is_in(list(NEW_ESPN_LEAGUES_2026_12)))["name"]
+    assert names.str.contains(r"\bnull$").sum() == 0 and names.null_count() == 0
 
 
 def test_a_team_espn_stopped_listing_keeps_its_identity():  # data-raw/curated/departed_espn_teams.csv
