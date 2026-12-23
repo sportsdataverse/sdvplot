@@ -68,6 +68,8 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 - Two league tutorials for the newer leagues: international basketball (EuroLeague, Liga ACB, ABA League, KBL and
   B.League) and European hockey (SHL and Ligue Magnus). Each ends in a recipe tested on past seasons: whether a good
   first half lasts, and when a top-six place is safe.
+- A tutorial for the sports with player photos and no teams: golf, tennis, UFC and NASCAR. Its recipe asks how safe a
+  54-hole golf lead is, tested on 12 PGA Tour seasons.
 
 ### Changed
 
