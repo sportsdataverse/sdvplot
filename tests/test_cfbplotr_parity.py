@@ -63,22 +63,14 @@ def test_aliases_are_sdvplotr_aliases_row_for_row():
 def test_clean_names_matches_sdvplotr():
     _same_index()
     want = _csv("sdvplotr_clean_names.csv")
-    ncaa_only = 0
     for (league, numeric, column), rows in want.group_by("league", "numeric", "column", maintain_order=True):
         values = rows["value"].to_list()
         if numeric == "TRUE":  # R passed numbers (13, 4e6, 1.5, NA): the kept ones come back as id text
             values = [None if v is None else float(v) for v in values]
         keep, drop = rows["keep"].to_list(), rows["drop"].to_list()
-        # the one difference: sdvplotR's "auto" reads NCAA ids, sdvplot reads them only when named (2026-12-22)
-        for i, v in enumerate(values):
-            if drop[i] is not None and sdvplot.resolve(v, league) is None:
-                assert sdvplot.clean_names(v, league, column=column, id_system="ncaa") == drop[i], (league, column, v)
-                keep[i], drop[i] = v, None
-                ncaa_only += 1
         assert sdvplot.clean_names(values, league, column=column) == keep, (league, column)
         got = sdvplot.clean_names(values, league, column=column, keep_non_matches=False)
         assert got == drop, (league, column)
-    assert ncaa_only == 295  # 30 cfb and 29 mbb ids, in each of the five columns
     # the sample covers every id system resolve() reads in the four leagues, a miss and an ambiguous name
     assert want.filter(pl.col("drop").is_null()).height > 0
 

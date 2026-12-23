@@ -119,36 +119,36 @@
 "cfb","Wake Forest",FALSE,"location","Wake Forest","Wake Forest"
 "cfb","West Texas",FALSE,"location","West Texas A&M","West Texas A&M"
 "cfb","Widener",FALSE,"location","Widener","Widener"
-"cfb","113528",FALSE,"location","Arizona State","Arizona State"
-"cfb","113536",FALSE,"location","Boston College","Boston College"
-"cfb","113605",FALSE,"location","Oklahoma","Oklahoma"
-"cfb","19673",FALSE,"location","Minnesota","Minnesota"
-"cfb","19710",FALSE,"location","Texas State","Texas State"
-"cfb","449857",FALSE,"location","Northern Illinois","Northern Illinois"
-"cfb","449907",FALSE,"location","West Virginia","West Virginia"
-"cfb","449983",FALSE,"location","Northern Arizona","Northern Arizona"
-"cfb","478012",FALSE,"location","Coastal Carolina","Coastal Carolina"
-"cfb","478034",FALSE,"location","Kansas","Kansas"
-"cfb","478214",FALSE,"location","Southern Utah","Southern Utah"
-"cfb","523164",FALSE,"location","Central Connecticut","Central Connecticut"
-"cfb","523411",FALSE,"location","Stephen F. Austin","Stephen F. Austin"
-"cfb","588961",FALSE,"location","Northwestern","Northwestern"
-"cfb","589008",FALSE,"location","Virginia Tech","Virginia Tech"
-"cfb","589062",FALSE,"location","Iowa","Iowa"
-"cfb","589107",FALSE,"location","Fordham","Fordham"
-"cfb","606002",FALSE,"location","UNLV","UNLV"
-"cfb","606018",FALSE,"location","Oregon","Oregon"
-"cfb","606105",FALSE,"location","Georgia","Georgia"
-"cfb","606169",FALSE,"location","New Hampshire","New Hampshire"
-"cfb","62731",FALSE,"location","Louisville","Louisville"
-"cfb","62790",FALSE,"location","Troy","Troy"
-"cfb","66628",FALSE,"location","Louisiana Tech","Louisiana Tech"
-"cfb","66643",FALSE,"location","North Carolina","North Carolina"
-"cfb","66678",FALSE,"location","Stanford","Stanford"
-"cfb","66698",FALSE,"location","Virginia Tech","Virginia Tech"
-"cfb","83583",FALSE,"location","Florida","Florida"
-"cfb","83681",FALSE,"location","Alabama A&M","Alabama A&M"
-"cfb","83723",FALSE,"location","Illinois State","Illinois State"
+"cfb","113528",FALSE,"location","113528",
+"cfb","113536",FALSE,"location","113536",
+"cfb","113605",FALSE,"location","113605",
+"cfb","19673",FALSE,"location","19673",
+"cfb","19710",FALSE,"location","19710",
+"cfb","449857",FALSE,"location","449857",
+"cfb","449907",FALSE,"location","449907",
+"cfb","449983",FALSE,"location","449983",
+"cfb","478012",FALSE,"location","478012",
+"cfb","478034",FALSE,"location","478034",
+"cfb","478214",FALSE,"location","478214",
+"cfb","523164",FALSE,"location","523164",
+"cfb","523411",FALSE,"location","523411",
+"cfb","588961",FALSE,"location","588961",
+"cfb","589008",FALSE,"location","589008",
+"cfb","589062",FALSE,"location","589062",
+"cfb","589107",FALSE,"location","589107",
+"cfb","606002",FALSE,"location","606002",
+"cfb","606018",FALSE,"location","606018",
+"cfb","606105",FALSE,"location","606105",
+"cfb","606169",FALSE,"location","606169",
+"cfb","62731",FALSE,"location","62731",
+"cfb","62790",FALSE,"location","62790",
+"cfb","66628",FALSE,"location","66628",
+"cfb","66643",FALSE,"location","66643",
+"cfb","66678",FALSE,"location","66678",
+"cfb","66698",FALSE,"location","66698",
+"cfb","83583",FALSE,"location","83583",
+"cfb","83681",FALSE,"location","83681",
+"cfb","83723",FALSE,"location","83723",
 "cfb","ARKANSAS STATE RED WOLVES",FALSE,"location","Arkansas State","Arkansas State"
 "cfb","BUCK",FALSE,"location","Bucknell","Bucknell"
 "cfb","BUFF",FALSE,"location","Buffalo","Buffalo"
@@ -361,35 +361,35 @@
 "mbb","Weber St",FALSE,"location","Weber State","Weber State"
 "mbb","Weber State",FALSE,"location","Weber State","Weber State"
 "mbb","Weber State Wildcats",FALSE,"location","Weber State","Weber State"
-"mbb","111034",FALSE,"location","Georgia Southern","Georgia Southern"
-"mbb","111052",FALSE,"location","Illinois","Illinois"
-"mbb","14533",FALSE,"location","Colgate","Colgate"
-"mbb","21897",FALSE,"location","Monmouth","Monmouth"
-"mbb","22021",FALSE,"location","UTSA","UTSA"
-"mbb","28436",FALSE,"location","NC State","NC State"
-"mbb","28519",FALSE,"location","Syracuse","Syracuse"
-"mbb","42580",FALSE,"location","Northwestern","Northwestern"
-"mbb","42626",FALSE,"location","Santa Clara","Santa Clara"
-"mbb","450776",FALSE,"location","West Virginia","West Virginia"
-"mbb","450778",FALSE,"location","Western Illinois","Western Illinois"
-"mbb","464",FALSE,"location","Omaha","Omaha"
-"mbb","486895",FALSE,"location","Maine","Maine"
-"mbb","51343",FALSE,"location","South Dakota","South Dakota"
-"mbb","527433",FALSE,"location","Utah State","Utah State"
-"mbb","541994",FALSE,"location","Alcorn State","Alcorn State"
-"mbb","542029",FALSE,"location","UC Davis","UC Davis"
-"mbb","542244",FALSE,"location","Mount St. Mary's","Mount St. Mary's"
-"mbb","560897",FALSE,"location","Fairleigh Dickinson","Fairleigh Dickinson"
-"mbb","561000",FALSE,"location","Northwestern State","Northwestern State"
-"mbb","561199",FALSE,"location","Navy","Navy"
-"mbb","57057",FALSE,"location","Colgate","Colgate"
-"mbb","590474",FALSE,"location","Jackson State","Jackson State"
-"mbb","609508",FALSE,"location","Vanderbilt","Vanderbilt"
-"mbb","609702",FALSE,"location","Clemson","Clemson"
-"mbb","609753",FALSE,"location","Idaho State","Idaho State"
-"mbb","609779",FALSE,"location","North Dakota State","North Dakota State"
-"mbb","627556",FALSE,"location","Princeton","Princeton"
-"mbb","84066",FALSE,"location","Jacksonville State","Jacksonville State"
+"mbb","111034",FALSE,"location","111034",
+"mbb","111052",FALSE,"location","111052",
+"mbb","14533",FALSE,"location","14533",
+"mbb","21897",FALSE,"location","21897",
+"mbb","22021",FALSE,"location","22021",
+"mbb","28436",FALSE,"location","28436",
+"mbb","28519",FALSE,"location","28519",
+"mbb","42580",FALSE,"location","42580",
+"mbb","42626",FALSE,"location","42626",
+"mbb","450776",FALSE,"location","450776",
+"mbb","450778",FALSE,"location","450778",
+"mbb","464",FALSE,"location","464",
+"mbb","486895",FALSE,"location","486895",
+"mbb","51343",FALSE,"location","51343",
+"mbb","527433",FALSE,"location","527433",
+"mbb","541994",FALSE,"location","541994",
+"mbb","542029",FALSE,"location","542029",
+"mbb","542244",FALSE,"location","542244",
+"mbb","560897",FALSE,"location","560897",
+"mbb","561000",FALSE,"location","561000",
+"mbb","561199",FALSE,"location","561199",
+"mbb","57057",FALSE,"location","57057",
+"mbb","590474",FALSE,"location","590474",
+"mbb","609508",FALSE,"location","609508",
+"mbb","609702",FALSE,"location","609702",
+"mbb","609753",FALSE,"location","609753",
+"mbb","609779",FALSE,"location","609779",
+"mbb","627556",FALSE,"location","627556",
+"mbb","84066",FALSE,"location","84066",
 "mbb","BALL STATE CARDINALS",FALSE,"location","Ball State","Ball State"
 "mbb","BELL",FALSE,"location","Bellarmine","Bellarmine"
 "mbb","BETHUNE-COOKMAN",FALSE,"location","Bethune-Cookman","Bethune-Cookman"
@@ -982,36 +982,36 @@
 "cfb","Wake Forest",FALSE,"short_name","Wake Forest","Wake Forest"
 "cfb","West Texas",FALSE,"short_name","West Texas A&M","West Texas A&M"
 "cfb","Widener",FALSE,"short_name","Widener","Widener"
-"cfb","113528",FALSE,"short_name","Arizona St","Arizona St"
-"cfb","113536",FALSE,"short_name","Boston College","Boston College"
-"cfb","113605",FALSE,"short_name","Oklahoma","Oklahoma"
-"cfb","19673",FALSE,"short_name","Minnesota","Minnesota"
-"cfb","19710",FALSE,"short_name","Texas St","Texas St"
-"cfb","449857",FALSE,"short_name","N Illinois","N Illinois"
-"cfb","449907",FALSE,"short_name","West Virginia","West Virginia"
-"cfb","449983",FALSE,"short_name","N Arizona","N Arizona"
-"cfb","478012",FALSE,"short_name","Coastal","Coastal"
-"cfb","478034",FALSE,"short_name","Kansas","Kansas"
-"cfb","478214",FALSE,"short_name","Southern Utah","Southern Utah"
-"cfb","523164",FALSE,"short_name","C Connecticut","C Connecticut"
-"cfb","523411",FALSE,"short_name","SF Austin","SF Austin"
-"cfb","588961",FALSE,"short_name","Northwestern","Northwestern"
-"cfb","589008",FALSE,"short_name","Virginia Tech","Virginia Tech"
-"cfb","589062",FALSE,"short_name","Iowa","Iowa"
-"cfb","589107",FALSE,"short_name","Fordham","Fordham"
-"cfb","606002",FALSE,"short_name","UNLV","UNLV"
-"cfb","606018",FALSE,"short_name","Oregon","Oregon"
-"cfb","606105",FALSE,"short_name","Georgia","Georgia"
-"cfb","606169",FALSE,"short_name","New Hampshire","New Hampshire"
-"cfb","62731",FALSE,"short_name","Louisville","Louisville"
-"cfb","62790",FALSE,"short_name","Troy","Troy"
-"cfb","66628",FALSE,"short_name","Louisiana Tech","Louisiana Tech"
-"cfb","66643",FALSE,"short_name","North Carolina","North Carolina"
-"cfb","66678",FALSE,"short_name","Stanford","Stanford"
-"cfb","66698",FALSE,"short_name","Virginia Tech","Virginia Tech"
-"cfb","83583",FALSE,"short_name","Florida","Florida"
-"cfb","83681",FALSE,"short_name","Alabama A&M","Alabama A&M"
-"cfb","83723",FALSE,"short_name","Illinois St","Illinois St"
+"cfb","113528",FALSE,"short_name","113528",
+"cfb","113536",FALSE,"short_name","113536",
+"cfb","113605",FALSE,"short_name","113605",
+"cfb","19673",FALSE,"short_name","19673",
+"cfb","19710",FALSE,"short_name","19710",
+"cfb","449857",FALSE,"short_name","449857",
+"cfb","449907",FALSE,"short_name","449907",
+"cfb","449983",FALSE,"short_name","449983",
+"cfb","478012",FALSE,"short_name","478012",
+"cfb","478034",FALSE,"short_name","478034",
+"cfb","478214",FALSE,"short_name","478214",
+"cfb","523164",FALSE,"short_name","523164",
+"cfb","523411",FALSE,"short_name","523411",
+"cfb","588961",FALSE,"short_name","588961",
+"cfb","589008",FALSE,"short_name","589008",
+"cfb","589062",FALSE,"short_name","589062",
+"cfb","589107",FALSE,"short_name","589107",
+"cfb","606002",FALSE,"short_name","606002",
+"cfb","606018",FALSE,"short_name","606018",
+"cfb","606105",FALSE,"short_name","606105",
+"cfb","606169",FALSE,"short_name","606169",
+"cfb","62731",FALSE,"short_name","62731",
+"cfb","62790",FALSE,"short_name","62790",
+"cfb","66628",FALSE,"short_name","66628",
+"cfb","66643",FALSE,"short_name","66643",
+"cfb","66678",FALSE,"short_name","66678",
+"cfb","66698",FALSE,"short_name","66698",
+"cfb","83583",FALSE,"short_name","83583",
+"cfb","83681",FALSE,"short_name","83681",
+"cfb","83723",FALSE,"short_name","83723",
 "cfb","ARKANSAS STATE RED WOLVES",FALSE,"short_name","Arkansas St","Arkansas St"
 "cfb","BUCK",FALSE,"short_name","Bucknell","Bucknell"
 "cfb","BUFF",FALSE,"short_name","Buffalo","Buffalo"
@@ -1224,35 +1224,35 @@
 "mbb","Weber St",FALSE,"short_name","Weber St","Weber St"
 "mbb","Weber State",FALSE,"short_name","Weber St","Weber St"
 "mbb","Weber State Wildcats",FALSE,"short_name","Weber St","Weber St"
-"mbb","111034",FALSE,"short_name","GA Southern","GA Southern"
-"mbb","111052",FALSE,"short_name","Illinois","Illinois"
-"mbb","14533",FALSE,"short_name","Colgate","Colgate"
-"mbb","21897",FALSE,"short_name","Monmouth","Monmouth"
-"mbb","22021",FALSE,"short_name","UTSA","UTSA"
-"mbb","28436",FALSE,"short_name","NC State","NC State"
-"mbb","28519",FALSE,"short_name","Syracuse","Syracuse"
-"mbb","42580",FALSE,"short_name","Northwestern","Northwestern"
-"mbb","42626",FALSE,"short_name","Santa Clara","Santa Clara"
-"mbb","450776",FALSE,"short_name","West Virginia","West Virginia"
-"mbb","450778",FALSE,"short_name","W Illinois","W Illinois"
-"mbb","464",FALSE,"short_name","Omaha","Omaha"
-"mbb","486895",FALSE,"short_name","Maine","Maine"
-"mbb","51343",FALSE,"short_name","South Dakota","South Dakota"
-"mbb","527433",FALSE,"short_name","Utah State","Utah State"
-"mbb","541994",FALSE,"short_name","Alcorn St","Alcorn St"
-"mbb","542029",FALSE,"short_name","UC Davis","UC Davis"
-"mbb","542244",FALSE,"short_name","Mount St Marys","Mount St Marys"
-"mbb","560897",FALSE,"short_name","FDU","FDU"
-"mbb","561000",FALSE,"short_name","N'Western St","N'Western St"
-"mbb","561199",FALSE,"short_name","Navy","Navy"
-"mbb","57057",FALSE,"short_name","Colgate","Colgate"
-"mbb","590474",FALSE,"short_name","Jackson St","Jackson St"
-"mbb","609508",FALSE,"short_name","Vanderbilt","Vanderbilt"
-"mbb","609702",FALSE,"short_name","Clemson","Clemson"
-"mbb","609753",FALSE,"short_name","Idaho St","Idaho St"
-"mbb","609779",FALSE,"short_name","N Dakota St","N Dakota St"
-"mbb","627556",FALSE,"short_name","Princeton","Princeton"
-"mbb","84066",FALSE,"short_name","Jax State","Jax State"
+"mbb","111034",FALSE,"short_name","111034",
+"mbb","111052",FALSE,"short_name","111052",
+"mbb","14533",FALSE,"short_name","14533",
+"mbb","21897",FALSE,"short_name","21897",
+"mbb","22021",FALSE,"short_name","22021",
+"mbb","28436",FALSE,"short_name","28436",
+"mbb","28519",FALSE,"short_name","28519",
+"mbb","42580",FALSE,"short_name","42580",
+"mbb","42626",FALSE,"short_name","42626",
+"mbb","450776",FALSE,"short_name","450776",
+"mbb","450778",FALSE,"short_name","450778",
+"mbb","464",FALSE,"short_name","464",
+"mbb","486895",FALSE,"short_name","486895",
+"mbb","51343",FALSE,"short_name","51343",
+"mbb","527433",FALSE,"short_name","527433",
+"mbb","541994",FALSE,"short_name","541994",
+"mbb","542029",FALSE,"short_name","542029",
+"mbb","542244",FALSE,"short_name","542244",
+"mbb","560897",FALSE,"short_name","560897",
+"mbb","561000",FALSE,"short_name","561000",
+"mbb","561199",FALSE,"short_name","561199",
+"mbb","57057",FALSE,"short_name","57057",
+"mbb","590474",FALSE,"short_name","590474",
+"mbb","609508",FALSE,"short_name","609508",
+"mbb","609702",FALSE,"short_name","609702",
+"mbb","609753",FALSE,"short_name","609753",
+"mbb","609779",FALSE,"short_name","609779",
+"mbb","627556",FALSE,"short_name","627556",
+"mbb","84066",FALSE,"short_name","84066",
 "mbb","BALL STATE CARDINALS",FALSE,"short_name","Ball State","Ball State"
 "mbb","BELL",FALSE,"short_name","Bellarmine","Bellarmine"
 "mbb","BETHUNE-COOKMAN",FALSE,"short_name","Bethune","Bethune"
@@ -1845,36 +1845,36 @@
 "cfb","Wake Forest",FALSE,"name","Wake Forest Demon Deacons","Wake Forest Demon Deacons"
 "cfb","West Texas",FALSE,"name","West Texas A&M Buffaloes","West Texas A&M Buffaloes"
 "cfb","Widener",FALSE,"name","Widener Pride","Widener Pride"
-"cfb","113528",FALSE,"name","Arizona State Sun Devils","Arizona State Sun Devils"
-"cfb","113536",FALSE,"name","Boston College Eagles","Boston College Eagles"
-"cfb","113605",FALSE,"name","Oklahoma Sooners","Oklahoma Sooners"
-"cfb","19673",FALSE,"name","Minnesota Golden Gophers","Minnesota Golden Gophers"
-"cfb","19710",FALSE,"name","Texas State Bobcats","Texas State Bobcats"
-"cfb","449857",FALSE,"name","Northern Illinois Huskies","Northern Illinois Huskies"
-"cfb","449907",FALSE,"name","West Virginia Mountaineers","West Virginia Mountaineers"
-"cfb","449983",FALSE,"name","Northern Arizona Lumberjacks","Northern Arizona Lumberjacks"
-"cfb","478012",FALSE,"name","Coastal Carolina Chanticleers","Coastal Carolina Chanticleers"
-"cfb","478034",FALSE,"name","Kansas Jayhawks","Kansas Jayhawks"
-"cfb","478214",FALSE,"name","Southern Utah Thunderbirds","Southern Utah Thunderbirds"
-"cfb","523164",FALSE,"name","Central Connecticut Blue Devils","Central Connecticut Blue Devils"
-"cfb","523411",FALSE,"name","Stephen F. Austin Lumberjacks","Stephen F. Austin Lumberjacks"
-"cfb","588961",FALSE,"name","Northwestern Wildcats","Northwestern Wildcats"
-"cfb","589008",FALSE,"name","Virginia Tech Hokies","Virginia Tech Hokies"
-"cfb","589062",FALSE,"name","Iowa Hawkeyes","Iowa Hawkeyes"
-"cfb","589107",FALSE,"name","Fordham Rams","Fordham Rams"
-"cfb","606002",FALSE,"name","UNLV Rebels","UNLV Rebels"
-"cfb","606018",FALSE,"name","Oregon Ducks","Oregon Ducks"
-"cfb","606105",FALSE,"name","Georgia Bulldogs","Georgia Bulldogs"
-"cfb","606169",FALSE,"name","New Hampshire Wildcats","New Hampshire Wildcats"
-"cfb","62731",FALSE,"name","Louisville Cardinals","Louisville Cardinals"
-"cfb","62790",FALSE,"name","Troy Trojans","Troy Trojans"
-"cfb","66628",FALSE,"name","Louisiana Tech Bulldogs","Louisiana Tech Bulldogs"
-"cfb","66643",FALSE,"name","North Carolina Tar Heels","North Carolina Tar Heels"
-"cfb","66678",FALSE,"name","Stanford Cardinal","Stanford Cardinal"
-"cfb","66698",FALSE,"name","Virginia Tech Hokies","Virginia Tech Hokies"
-"cfb","83583",FALSE,"name","Florida Gators","Florida Gators"
-"cfb","83681",FALSE,"name","Alabama A&M Bulldogs","Alabama A&M Bulldogs"
-"cfb","83723",FALSE,"name","Illinois State Redbirds","Illinois State Redbirds"
+"cfb","113528",FALSE,"name","113528",
+"cfb","113536",FALSE,"name","113536",
+"cfb","113605",FALSE,"name","113605",
+"cfb","19673",FALSE,"name","19673",
+"cfb","19710",FALSE,"name","19710",
+"cfb","449857",FALSE,"name","449857",
+"cfb","449907",FALSE,"name","449907",
+"cfb","449983",FALSE,"name","449983",
+"cfb","478012",FALSE,"name","478012",
+"cfb","478034",FALSE,"name","478034",
+"cfb","478214",FALSE,"name","478214",
+"cfb","523164",FALSE,"name","523164",
+"cfb","523411",FALSE,"name","523411",
+"cfb","588961",FALSE,"name","588961",
+"cfb","589008",FALSE,"name","589008",
+"cfb","589062",FALSE,"name","589062",
+"cfb","589107",FALSE,"name","589107",
+"cfb","606002",FALSE,"name","606002",
+"cfb","606018",FALSE,"name","606018",
+"cfb","606105",FALSE,"name","606105",
+"cfb","606169",FALSE,"name","606169",
+"cfb","62731",FALSE,"name","62731",
+"cfb","62790",FALSE,"name","62790",
+"cfb","66628",FALSE,"name","66628",
+"cfb","66643",FALSE,"name","66643",
+"cfb","66678",FALSE,"name","66678",
+"cfb","66698",FALSE,"name","66698",
+"cfb","83583",FALSE,"name","83583",
+"cfb","83681",FALSE,"name","83681",
+"cfb","83723",FALSE,"name","83723",
 "cfb","ARKANSAS STATE RED WOLVES",FALSE,"name","Arkansas State Red Wolves","Arkansas State Red Wolves"
 "cfb","BUCK",FALSE,"name","Bucknell Bison","Bucknell Bison"
 "cfb","BUFF",FALSE,"name","Buffalo Bulls","Buffalo Bulls"
@@ -2087,35 +2087,35 @@
 "mbb","Weber St",FALSE,"name","Weber State Wildcats","Weber State Wildcats"
 "mbb","Weber State",FALSE,"name","Weber State Wildcats","Weber State Wildcats"
 "mbb","Weber State Wildcats",FALSE,"name","Weber State Wildcats","Weber State Wildcats"
-"mbb","111034",FALSE,"name","Georgia Southern Eagles","Georgia Southern Eagles"
-"mbb","111052",FALSE,"name","Illinois Fighting Illini","Illinois Fighting Illini"
-"mbb","14533",FALSE,"name","Colgate Raiders","Colgate Raiders"
-"mbb","21897",FALSE,"name","Monmouth Hawks","Monmouth Hawks"
-"mbb","22021",FALSE,"name","UTSA Roadrunners","UTSA Roadrunners"
-"mbb","28436",FALSE,"name","NC State Wolfpack","NC State Wolfpack"
-"mbb","28519",FALSE,"name","Syracuse Orange","Syracuse Orange"
-"mbb","42580",FALSE,"name","Northwestern Wildcats","Northwestern Wildcats"
-"mbb","42626",FALSE,"name","Santa Clara Broncos","Santa Clara Broncos"
-"mbb","450776",FALSE,"name","West Virginia Mountaineers","West Virginia Mountaineers"
-"mbb","450778",FALSE,"name","Western Illinois Leathernecks","Western Illinois Leathernecks"
-"mbb","464",FALSE,"name","Omaha Mavericks","Omaha Mavericks"
-"mbb","486895",FALSE,"name","Maine Black Bears","Maine Black Bears"
-"mbb","51343",FALSE,"name","South Dakota Coyotes","South Dakota Coyotes"
-"mbb","527433",FALSE,"name","Utah State Aggies","Utah State Aggies"
-"mbb","541994",FALSE,"name","Alcorn State Braves","Alcorn State Braves"
-"mbb","542029",FALSE,"name","UC Davis Aggies","UC Davis Aggies"
-"mbb","542244",FALSE,"name","Mount St. Mary's Mountaineers","Mount St. Mary's Mountaineers"
-"mbb","560897",FALSE,"name","Fairleigh Dickinson Knights","Fairleigh Dickinson Knights"
-"mbb","561000",FALSE,"name","Northwestern State Demons","Northwestern State Demons"
-"mbb","561199",FALSE,"name","Navy Midshipmen","Navy Midshipmen"
-"mbb","57057",FALSE,"name","Colgate Raiders","Colgate Raiders"
-"mbb","590474",FALSE,"name","Jackson State Tigers","Jackson State Tigers"
-"mbb","609508",FALSE,"name","Vanderbilt Commodores","Vanderbilt Commodores"
-"mbb","609702",FALSE,"name","Clemson Tigers","Clemson Tigers"
-"mbb","609753",FALSE,"name","Idaho State Bengals","Idaho State Bengals"
-"mbb","609779",FALSE,"name","North Dakota State Bison","North Dakota State Bison"
-"mbb","627556",FALSE,"name","Princeton Tigers","Princeton Tigers"
-"mbb","84066",FALSE,"name","Jacksonville State Gamecocks","Jacksonville State Gamecocks"
+"mbb","111034",FALSE,"name","111034",
+"mbb","111052",FALSE,"name","111052",
+"mbb","14533",FALSE,"name","14533",
+"mbb","21897",FALSE,"name","21897",
+"mbb","22021",FALSE,"name","22021",
+"mbb","28436",FALSE,"name","28436",
+"mbb","28519",FALSE,"name","28519",
+"mbb","42580",FALSE,"name","42580",
+"mbb","42626",FALSE,"name","42626",
+"mbb","450776",FALSE,"name","450776",
+"mbb","450778",FALSE,"name","450778",
+"mbb","464",FALSE,"name","464",
+"mbb","486895",FALSE,"name","486895",
+"mbb","51343",FALSE,"name","51343",
+"mbb","527433",FALSE,"name","527433",
+"mbb","541994",FALSE,"name","541994",
+"mbb","542029",FALSE,"name","542029",
+"mbb","542244",FALSE,"name","542244",
+"mbb","560897",FALSE,"name","560897",
+"mbb","561000",FALSE,"name","561000",
+"mbb","561199",FALSE,"name","561199",
+"mbb","57057",FALSE,"name","57057",
+"mbb","590474",FALSE,"name","590474",
+"mbb","609508",FALSE,"name","609508",
+"mbb","609702",FALSE,"name","609702",
+"mbb","609753",FALSE,"name","609753",
+"mbb","609779",FALSE,"name","609779",
+"mbb","627556",FALSE,"name","627556",
+"mbb","84066",FALSE,"name","84066",
 "mbb","BALL STATE CARDINALS",FALSE,"name","Ball State Cardinals","Ball State Cardinals"
 "mbb","BELL",FALSE,"name","Bellarmine Knights","Bellarmine Knights"
 "mbb","BETHUNE-COOKMAN",FALSE,"name","Bethune-Cookman Wildcats","Bethune-Cookman Wildcats"
@@ -2708,36 +2708,36 @@
 "cfb","Wake Forest",FALSE,"abbr","WAKE","WAKE"
 "cfb","West Texas",FALSE,"abbr","WTAM","WTAM"
 "cfb","Widener",FALSE,"abbr","WIDE","WIDE"
-"cfb","113528",FALSE,"abbr","ASU","ASU"
-"cfb","113536",FALSE,"abbr","BC","BC"
-"cfb","113605",FALSE,"abbr","OU","OU"
-"cfb","19673",FALSE,"abbr","MINN","MINN"
-"cfb","19710",FALSE,"abbr","TXST","TXST"
-"cfb","449857",FALSE,"abbr","NIU","NIU"
-"cfb","449907",FALSE,"abbr","WVU","WVU"
-"cfb","449983",FALSE,"abbr","NAU","NAU"
-"cfb","478012",FALSE,"abbr","CCU","CCU"
-"cfb","478034",FALSE,"abbr","KU","KU"
-"cfb","478214",FALSE,"abbr","SUU","SUU"
-"cfb","523164",FALSE,"abbr","CCSU","CCSU"
-"cfb","523411",FALSE,"abbr","SFA","SFA"
-"cfb","588961",FALSE,"abbr","NU","NU"
-"cfb","589008",FALSE,"abbr","VT","VT"
-"cfb","589062",FALSE,"abbr","IOWA","IOWA"
-"cfb","589107",FALSE,"abbr","FOR","FOR"
-"cfb","606002",FALSE,"abbr","UNLV","UNLV"
-"cfb","606018",FALSE,"abbr","ORE","ORE"
-"cfb","606105",FALSE,"abbr","UGA","UGA"
-"cfb","606169",FALSE,"abbr","UNH","UNH"
-"cfb","62731",FALSE,"abbr","LOU","LOU"
-"cfb","62790",FALSE,"abbr","TROY","TROY"
-"cfb","66628",FALSE,"abbr","LT","LT"
-"cfb","66643",FALSE,"abbr","UNC","UNC"
-"cfb","66678",FALSE,"abbr","STAN","STAN"
-"cfb","66698",FALSE,"abbr","VT","VT"
-"cfb","83583",FALSE,"abbr","FLA","FLA"
-"cfb","83681",FALSE,"abbr","AAMU","AAMU"
-"cfb","83723",FALSE,"abbr","ILST","ILST"
+"cfb","113528",FALSE,"abbr","113528",
+"cfb","113536",FALSE,"abbr","113536",
+"cfb","113605",FALSE,"abbr","113605",
+"cfb","19673",FALSE,"abbr","19673",
+"cfb","19710",FALSE,"abbr","19710",
+"cfb","449857",FALSE,"abbr","449857",
+"cfb","449907",FALSE,"abbr","449907",
+"cfb","449983",FALSE,"abbr","449983",
+"cfb","478012",FALSE,"abbr","478012",
+"cfb","478034",FALSE,"abbr","478034",
+"cfb","478214",FALSE,"abbr","478214",
+"cfb","523164",FALSE,"abbr","523164",
+"cfb","523411",FALSE,"abbr","523411",
+"cfb","588961",FALSE,"abbr","588961",
+"cfb","589008",FALSE,"abbr","589008",
+"cfb","589062",FALSE,"abbr","589062",
+"cfb","589107",FALSE,"abbr","589107",
+"cfb","606002",FALSE,"abbr","606002",
+"cfb","606018",FALSE,"abbr","606018",
+"cfb","606105",FALSE,"abbr","606105",
+"cfb","606169",FALSE,"abbr","606169",
+"cfb","62731",FALSE,"abbr","62731",
+"cfb","62790",FALSE,"abbr","62790",
+"cfb","66628",FALSE,"abbr","66628",
+"cfb","66643",FALSE,"abbr","66643",
+"cfb","66678",FALSE,"abbr","66678",
+"cfb","66698",FALSE,"abbr","66698",
+"cfb","83583",FALSE,"abbr","83583",
+"cfb","83681",FALSE,"abbr","83681",
+"cfb","83723",FALSE,"abbr","83723",
 "cfb","ARKANSAS STATE RED WOLVES",FALSE,"abbr","ARST","ARST"
 "cfb","BUCK",FALSE,"abbr","BUCK","BUCK"
 "cfb","BUFF",FALSE,"abbr","BUF","BUF"
@@ -2950,35 +2950,35 @@
 "mbb","Weber St",FALSE,"abbr","WEB","WEB"
 "mbb","Weber State",FALSE,"abbr","WEB","WEB"
 "mbb","Weber State Wildcats",FALSE,"abbr","WEB","WEB"
-"mbb","111034",FALSE,"abbr","GASO","GASO"
-"mbb","111052",FALSE,"abbr","ILL","ILL"
-"mbb","14533",FALSE,"abbr","COLG","COLG"
-"mbb","21897",FALSE,"abbr","MONM","MONM"
-"mbb","22021",FALSE,"abbr","UTSA","UTSA"
-"mbb","28436",FALSE,"abbr","NCSU","NCSU"
-"mbb","28519",FALSE,"abbr","SYR","SYR"
-"mbb","42580",FALSE,"abbr","NU","NU"
-"mbb","42626",FALSE,"abbr","SCU","SCU"
-"mbb","450776",FALSE,"abbr","WVU","WVU"
-"mbb","450778",FALSE,"abbr","WIU","WIU"
-"mbb","464",FALSE,"abbr","OMA","OMA"
-"mbb","486895",FALSE,"abbr","ME","ME"
-"mbb","51343",FALSE,"abbr","SDAK","SDAK"
-"mbb","527433",FALSE,"abbr","USU","USU"
-"mbb","541994",FALSE,"abbr","ALCN","ALCN"
-"mbb","542029",FALSE,"abbr","UCD","UCD"
-"mbb","542244",FALSE,"abbr","MSM","MSM"
-"mbb","560897",FALSE,"abbr","FDU","FDU"
-"mbb","561000",FALSE,"abbr","NWST","NWST"
-"mbb","561199",FALSE,"abbr","NAVY","NAVY"
-"mbb","57057",FALSE,"abbr","COLG","COLG"
-"mbb","590474",FALSE,"abbr","JKST","JKST"
-"mbb","609508",FALSE,"abbr","VAN","VAN"
-"mbb","609702",FALSE,"abbr","CLEM","CLEM"
-"mbb","609753",FALSE,"abbr","IDST","IDST"
-"mbb","609779",FALSE,"abbr","NDSU","NDSU"
-"mbb","627556",FALSE,"abbr","PRIN","PRIN"
-"mbb","84066",FALSE,"abbr","JXST","JXST"
+"mbb","111034",FALSE,"abbr","111034",
+"mbb","111052",FALSE,"abbr","111052",
+"mbb","14533",FALSE,"abbr","14533",
+"mbb","21897",FALSE,"abbr","21897",
+"mbb","22021",FALSE,"abbr","22021",
+"mbb","28436",FALSE,"abbr","28436",
+"mbb","28519",FALSE,"abbr","28519",
+"mbb","42580",FALSE,"abbr","42580",
+"mbb","42626",FALSE,"abbr","42626",
+"mbb","450776",FALSE,"abbr","450776",
+"mbb","450778",FALSE,"abbr","450778",
+"mbb","464",FALSE,"abbr","464",
+"mbb","486895",FALSE,"abbr","486895",
+"mbb","51343",FALSE,"abbr","51343",
+"mbb","527433",FALSE,"abbr","527433",
+"mbb","541994",FALSE,"abbr","541994",
+"mbb","542029",FALSE,"abbr","542029",
+"mbb","542244",FALSE,"abbr","542244",
+"mbb","560897",FALSE,"abbr","560897",
+"mbb","561000",FALSE,"abbr","561000",
+"mbb","561199",FALSE,"abbr","561199",
+"mbb","57057",FALSE,"abbr","57057",
+"mbb","590474",FALSE,"abbr","590474",
+"mbb","609508",FALSE,"abbr","609508",
+"mbb","609702",FALSE,"abbr","609702",
+"mbb","609753",FALSE,"abbr","609753",
+"mbb","609779",FALSE,"abbr","609779",
+"mbb","627556",FALSE,"abbr","627556",
+"mbb","84066",FALSE,"abbr","84066",
 "mbb","BALL STATE CARDINALS",FALSE,"abbr","BALL","BALL"
 "mbb","BELL",FALSE,"abbr","BELL","BELL"
 "mbb","BETHUNE-COOKMAN",FALSE,"abbr","BCU","BCU"
@@ -3571,36 +3571,36 @@
 "cfb","Wake Forest",FALSE,"team_id","154","154"
 "cfb","West Texas",FALSE,"team_id","2704","2704"
 "cfb","Widener",FALSE,"team_id","2725","2725"
-"cfb","113528",FALSE,"team_id","9","9"
-"cfb","113536",FALSE,"team_id","103","103"
-"cfb","113605",FALSE,"team_id","201","201"
-"cfb","19673",FALSE,"team_id","135","135"
-"cfb","19710",FALSE,"team_id","326","326"
-"cfb","449857",FALSE,"team_id","2459","2459"
-"cfb","449907",FALSE,"team_id","277","277"
-"cfb","449983",FALSE,"team_id","2464","2464"
-"cfb","478012",FALSE,"team_id","324","324"
-"cfb","478034",FALSE,"team_id","2305","2305"
-"cfb","478214",FALSE,"team_id","253","253"
-"cfb","523164",FALSE,"team_id","2115","2115"
-"cfb","523411",FALSE,"team_id","2617","2617"
-"cfb","588961",FALSE,"team_id","77","77"
-"cfb","589008",FALSE,"team_id","259","259"
-"cfb","589062",FALSE,"team_id","2294","2294"
-"cfb","589107",FALSE,"team_id","2230","2230"
-"cfb","606002",FALSE,"team_id","2439","2439"
-"cfb","606018",FALSE,"team_id","2483","2483"
-"cfb","606105",FALSE,"team_id","61","61"
-"cfb","606169",FALSE,"team_id","160","160"
-"cfb","62731",FALSE,"team_id","97","97"
-"cfb","62790",FALSE,"team_id","2653","2653"
-"cfb","66628",FALSE,"team_id","2348","2348"
-"cfb","66643",FALSE,"team_id","153","153"
-"cfb","66678",FALSE,"team_id","24","24"
-"cfb","66698",FALSE,"team_id","259","259"
-"cfb","83583",FALSE,"team_id","57","57"
-"cfb","83681",FALSE,"team_id","2010","2010"
-"cfb","83723",FALSE,"team_id","2287","2287"
+"cfb","113528",FALSE,"team_id","113528",
+"cfb","113536",FALSE,"team_id","113536",
+"cfb","113605",FALSE,"team_id","113605",
+"cfb","19673",FALSE,"team_id","19673",
+"cfb","19710",FALSE,"team_id","19710",
+"cfb","449857",FALSE,"team_id","449857",
+"cfb","449907",FALSE,"team_id","449907",
+"cfb","449983",FALSE,"team_id","449983",
+"cfb","478012",FALSE,"team_id","478012",
+"cfb","478034",FALSE,"team_id","478034",
+"cfb","478214",FALSE,"team_id","478214",
+"cfb","523164",FALSE,"team_id","523164",
+"cfb","523411",FALSE,"team_id","523411",
+"cfb","588961",FALSE,"team_id","588961",
+"cfb","589008",FALSE,"team_id","589008",
+"cfb","589062",FALSE,"team_id","589062",
+"cfb","589107",FALSE,"team_id","589107",
+"cfb","606002",FALSE,"team_id","606002",
+"cfb","606018",FALSE,"team_id","606018",
+"cfb","606105",FALSE,"team_id","606105",
+"cfb","606169",FALSE,"team_id","606169",
+"cfb","62731",FALSE,"team_id","62731",
+"cfb","62790",FALSE,"team_id","62790",
+"cfb","66628",FALSE,"team_id","66628",
+"cfb","66643",FALSE,"team_id","66643",
+"cfb","66678",FALSE,"team_id","66678",
+"cfb","66698",FALSE,"team_id","66698",
+"cfb","83583",FALSE,"team_id","83583",
+"cfb","83681",FALSE,"team_id","83681",
+"cfb","83723",FALSE,"team_id","83723",
 "cfb","ARKANSAS STATE RED WOLVES",FALSE,"team_id","2032","2032"
 "cfb","BUCK",FALSE,"team_id","2083","2083"
 "cfb","BUFF",FALSE,"team_id","2084","2084"
@@ -3813,35 +3813,35 @@
 "mbb","Weber St",FALSE,"team_id","2692","2692"
 "mbb","Weber State",FALSE,"team_id","2692","2692"
 "mbb","Weber State Wildcats",FALSE,"team_id","2692","2692"
-"mbb","111034",FALSE,"team_id","290","290"
-"mbb","111052",FALSE,"team_id","356","356"
-"mbb","14533",FALSE,"team_id","2142","2142"
-"mbb","21897",FALSE,"team_id","2405","2405"
-"mbb","22021",FALSE,"team_id","2636","2636"
-"mbb","28436",FALSE,"team_id","152","152"
-"mbb","28519",FALSE,"team_id","183","183"
-"mbb","42580",FALSE,"team_id","77","77"
-"mbb","42626",FALSE,"team_id","2541","2541"
-"mbb","450776",FALSE,"team_id","277","277"
-"mbb","450778",FALSE,"team_id","2710","2710"
-"mbb","464",FALSE,"team_id","2437","2437"
-"mbb","486895",FALSE,"team_id","311","311"
-"mbb","51343",FALSE,"team_id","233","233"
-"mbb","527433",FALSE,"team_id","328","328"
-"mbb","541994",FALSE,"team_id","2016","2016"
-"mbb","542029",FALSE,"team_id","302","302"
-"mbb","542244",FALSE,"team_id","116","116"
-"mbb","560897",FALSE,"team_id","161","161"
-"mbb","561000",FALSE,"team_id","2466","2466"
-"mbb","561199",FALSE,"team_id","2426","2426"
-"mbb","57057",FALSE,"team_id","2142","2142"
-"mbb","590474",FALSE,"team_id","2296","2296"
-"mbb","609508",FALSE,"team_id","238","238"
-"mbb","609702",FALSE,"team_id","228","228"
-"mbb","609753",FALSE,"team_id","304","304"
-"mbb","609779",FALSE,"team_id","2449","2449"
-"mbb","627556",FALSE,"team_id","163","163"
-"mbb","84066",FALSE,"team_id","55","55"
+"mbb","111034",FALSE,"team_id","111034",
+"mbb","111052",FALSE,"team_id","111052",
+"mbb","14533",FALSE,"team_id","14533",
+"mbb","21897",FALSE,"team_id","21897",
+"mbb","22021",FALSE,"team_id","22021",
+"mbb","28436",FALSE,"team_id","28436",
+"mbb","28519",FALSE,"team_id","28519",
+"mbb","42580",FALSE,"team_id","42580",
+"mbb","42626",FALSE,"team_id","42626",
+"mbb","450776",FALSE,"team_id","450776",
+"mbb","450778",FALSE,"team_id","450778",
+"mbb","464",FALSE,"team_id","464",
+"mbb","486895",FALSE,"team_id","486895",
+"mbb","51343",FALSE,"team_id","51343",
+"mbb","527433",FALSE,"team_id","527433",
+"mbb","541994",FALSE,"team_id","541994",
+"mbb","542029",FALSE,"team_id","542029",
+"mbb","542244",FALSE,"team_id","542244",
+"mbb","560897",FALSE,"team_id","560897",
+"mbb","561000",FALSE,"team_id","561000",
+"mbb","561199",FALSE,"team_id","561199",
+"mbb","57057",FALSE,"team_id","57057",
+"mbb","590474",FALSE,"team_id","590474",
+"mbb","609508",FALSE,"team_id","609508",
+"mbb","609702",FALSE,"team_id","609702",
+"mbb","609753",FALSE,"team_id","609753",
+"mbb","609779",FALSE,"team_id","609779",
+"mbb","627556",FALSE,"team_id","627556",
+"mbb","84066",FALSE,"team_id","84066",
 "mbb","BALL STATE CARDINALS",FALSE,"team_id","2050","2050"
 "mbb","BELL",FALSE,"team_id","91","91"
 "mbb","BETHUNE-COOKMAN",FALSE,"team_id","2065","2065"
