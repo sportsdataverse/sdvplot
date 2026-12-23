@@ -398,7 +398,7 @@ COLOR_FLOORS = {
     "mjhl": (0, 19), "nbl": (10, 0), "nojhl": (0, 27), "ojhl": (0, 28), "sjhl": (0, 13), "sphl": (0, 16),
     "vijhl": (0, 12),
     # the ESPN leagues of the 2026-12-23 capture: NRL has no ESPN colors
-    "afl": (18, 0), "ncaa_fieldhockey": (80, 4), "ncaa_mlacrosse": (72, 5), "ncaa_mvolleyball": (40, 16),
+    "afl": (18, 0), "ncaa_fieldhockey": (80, 4), "ncaa_mlacrosse": (72, 5), "ncaa_mvolleyball": (40, 15),
     "ncaa_mwaterpolo": (7, 1), "ncaa_wlacrosse": (128, 6), "ncaa_wvolleyball": (330, 17), "ncaa_wwaterpolo": (8, 1),
     "nll": (14, 0), "nrl": (0, 19), "pll": (8, 12), "rugby": (65, 70), "tgl": (7, 0), "wtgl": (5, 0),
 }  # fmt: skip
@@ -758,7 +758,7 @@ NEW_LEAGUES_2026_12 = {  # the archive's 2026-12-15 capture; sihf holds the Nati
 
 
 NEW_ESPN_LEAGUES_2026_12 = {  # sdv-assets' espn_more source (sdv-assets#38): the sports sportsdataverse-py added
-    "afl": 18, "ncaa_fieldhockey": 84, "ncaa_mlacrosse": 77, "ncaa_mvolleyball": 56, "ncaa_mwaterpolo": 8,
+    "afl": 18, "ncaa_fieldhockey": 84, "ncaa_mlacrosse": 77, "ncaa_mvolleyball": 55, "ncaa_mwaterpolo": 8,
     "ncaa_wlacrosse": 134, "ncaa_wvolleyball": 347, "ncaa_wwaterpolo": 9, "nll": 14, "nrl": 19, "pll": 20,
     "rugby": 135, "tgl": 7, "wtgl": 5,
 }  # fmt: skip

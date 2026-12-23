@@ -51,7 +51,7 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ### Added
 
-- The team index grows from 70 to 94 leagues with 1,060 teams, each with its logo and colors. Fourteen are ESPN's newer
+- The team index grows from 70 to 94 leagues with 1,059 teams, each with its logo and colors. Fourteen are ESPN's newer
   sports: `pll` and `nll` (lacrosse), `afl` (Australian football), `nrl` (rugby league), `rugby` (rugby union, clubs and
   countries in one league), `tgl` and `wtgl` (indoor golf) and seven college ones, `ncaa_mlacrosse`, `ncaa_wlacrosse`,
   `ncaa_mvolleyball`, `ncaa_wvolleyball`, `ncaa_fieldhockey`, `ncaa_mwaterpolo` and `ncaa_wwaterpolo`. Their ids are
