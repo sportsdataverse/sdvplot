@@ -6321,7 +6321,7 @@ dev = [
     { name = "pyyaml", specifier = ">=6" },
     { name = "ruff", specifier = "==0.17.8" },
     { name = "seaborn", specifier = ">=0.13" },
-    { name = "sportsdataverse", specifier = ">=0.2.0b1" },
+    { name = "sportsdataverse", specifier = ">=0.2.0" },
     { name = "types-requests" },
     { name = "vl-convert-python", specifier = ">=1.6" },
     { name = "wordcloud", specifier = ">=1.9.6" },
@@ -6335,7 +6335,7 @@ docs = [
     { name = "nbformat", specifier = ">=5" },
     { name = "seaborn", specifier = ">=0.13" },
 ]
-examples = [{ name = "sportsdataverse", specifier = ">=0.2.0b1" }]
+examples = [{ name = "sportsdataverse", specifier = ">=0.2.0" }]
 lint = [
     { name = "mypy", specifier = ">=1.10" },
     { name = "pyyaml", specifier = ">=6" },

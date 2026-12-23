@@ -130,6 +130,14 @@ Figures from the tutorials, cookbooks, recipes and leaderboards. Each card links
 
 [<img src="/img/gallery/tutorials/leagues/lacrosse-tennis-volleyball-curling_9.png" alt="Three ATP tennis courts drawn by sdvplot.surface(), recolored as clay, grass and a blue hard court" loading="lazy"/><br/>A tennis court on clay, grass and a hard court<br/><small>Lacrosse, tennis, volleyball & curling</small>](tutorials/leagues/lacrosse-tennis-volleyball-curling.md#4-tennis-on-clay-grass-and-a-hard-court)
 
+[<img src="/img/gallery/tutorials/leagues/individual-sports_7.png" alt="Horizontal bars of the golfers with two or more PGA Tour wins in 2026, each with the player&#x27;s photo at the end of the bar" loading="lazy"/><br/>The PGA Tour's repeat winners<br/><small>Golf, tennis, UFC & NASCAR</small>](tutorials/leagues/individual-sports.md#2-golf-who-won-more-than-once)
+
+[<img src="/img/gallery/tutorials/leagues/individual-sports_9.png" alt="Horizontal bars of the ATP top ten&#x27;s ranking points, each with the player&#x27;s photo, or a flag where ESPN has no photo" loading="lazy"/><br/>The ATP top ten<br/><small>Golf, tennis, UFC & NASCAR</small>](tutorials/leagues/individual-sports.md#3-tennis-the-atp-top-ten-and-players-with-no-photo)
+
+[<img src="/img/gallery/tutorials/leagues/individual-sports_13.png" alt="Stacked bars of wins, other top-fives and other top-tens for the ten leading NASCAR Cup Series drivers of 2026, each topped by the driver&#x27;s photo" loading="lazy"/><br/>How the NASCAR Cup Series top ten finished<br/><small>Golf, tennis, UFC & NASCAR</small>](tutorials/leagues/individual-sports.md#5-nascar-how-the-top-ten-finished-their-races)
+
+[<img src="/img/gallery/tutorials/leagues/individual-sports_23.png" alt="Bars of how often PGA Tour leaders after three rounds won, by the size of the lead, beside photos of the 2026 leaders, faded for those who lost" loading="lazy"/><br/>How safe is a 54-hole lead?<br/><small>Golf, tennis, UFC & NASCAR</small>](tutorials/leagues/individual-sports.md#4-the-chart)
+
 </div>
 
 ## Cookbooks
