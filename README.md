@@ -149,15 +149,19 @@ The [**`sdvplot`** documentation website](https://sdvplot.sportsdataverse.org) h
 [WNBA](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/wnba) ·
 [MBB](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/mbb) ·
 [WBB](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/wbb) ·
+[International basketball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/international-basketball) ·
 [MLB](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/mlb) ·
 [College baseball & softball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/college-baseball-softball) ·
 [NHL](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/nhl) ·
 [PWHL](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/pwhl) ·
 [AHL, ECHL & junior hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/hockeytech) ·
 [College hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/college-hockey) ·
+[European hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey) ·
 [Soccer](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/soccer) ·
 [Cricket](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/cricket) ·
-[Lacrosse, tennis, volleyball & curling](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/lacrosse-tennis-volleyball-curling)
+[Lacrosse, footy, rugby & volleyball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/new-team-sports) ·
+[Lacrosse, tennis, volleyball & curling](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/lacrosse-tennis-volleyball-curling) ·
+[Golf, tennis, UFC & NASCAR](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/individual-sports)
 
 **Cookbooks:**
 [Matplotlib logos](https://sdvplot.sportsdataverse.org/docs/cookbooks/matplotlib-logos) ·

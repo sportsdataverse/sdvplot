@@ -79,6 +79,8 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   first half lasts, and when a top-six place is safe.
 - A tutorial for the sports with player photos and no teams: golf, tennis, UFC and NASCAR. Its recipe asks how safe a
   54-hole golf lead is, tested on 12 PGA Tour seasons.
+- A tutorial for the 14 newest leagues (lacrosse, Australian football, rugby, college volleyball, field hockey, water polo
+  and indoor golf). Its recipe asks what home ground is worth in the AFL and NRL, tested on two seasons it hadn't seen.
 
 ### Changed
 

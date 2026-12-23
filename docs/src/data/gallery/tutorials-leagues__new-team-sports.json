@@ -1,0 +1,45 @@
+{
+  "section": "tutorials/leagues",
+  "stem": "new-team-sports",
+  "label": "Lacrosse, footy, rugby & volleyball",
+  "position": 59,
+  "page": "tutorials/leagues/new-team-sports.md",
+  "items": [
+    {
+      "title": "Fourteen new leagues",
+      "alt": "A grid of team logos, one row for each of 14 leagues new to sdvplot, from the Premier Lacrosse League to WTGL",
+      "image": "/img/gallery/tutorials/leagues/new-team-sports_3.png",
+      "anchor": "1-fourteen-leagues-at-a-glance"
+    },
+    {
+      "title": "The AFL ladder's tiebreak",
+      "alt": "Horizontal bars of each AFL club's 2026 percentage in club colors, starting at 100 and running down the ladder, with logos at the ends",
+      "image": "/img/gallery/tutorials/leagues/new-team-sports_7.png",
+      "anchor": "3-the-afl-ladders-tiebreak"
+    },
+    {
+      "title": "Where volleyball's best teams won",
+      "alt": "Stacked bars of home, away and neutral wins for the 12 best Division I women's volleyball records of 2026, each topped by the school's logo",
+      "image": "/img/gallery/tutorials/leagues/new-team-sports_9.png",
+      "anchor": "4-where-volleyballs-best-teams-won"
+    },
+    {
+      "title": "A team's logo on a lacrosse field",
+      "alt": "The New York Atlas's PLL field and Notre Dame's college lacrosse field, each with the team's logo at midfield",
+      "image": "/img/gallery/tutorials/leagues/new-team-sports_11.png",
+      "anchor": "5-a-teams-logo-on-a-lacrosse-field"
+    },
+    {
+      "title": "What home ground is worth",
+      "alt": "Two panels, AFL and NRL, of the points home ground was worth when the ground is shared, when visitors are local and when they traveled, with ranges",
+      "image": "/img/gallery/tutorials/leagues/new-team-sports_19.png",
+      "anchor": "4-the-chart"
+    },
+    {
+      "title": "Who really plays at home in the AFL?",
+      "alt": "Stacked bars of each AFL club's 2026 home games on its own ground, in club color, with those against a club that shares the ground in grey",
+      "image": "/img/gallery/tutorials/leagues/new-team-sports_25.png",
+      "anchor": "6-who-really-plays-at-home"
+    }
+  ]
+}

@@ -7,11 +7,12 @@ description: "Lacrosse, tennis, volleyball and curling surfaces: every lacrosse 
 
 # Lacrosse, tennis, volleyball and curling
 
-Seven examples from the four sports whose surfaces sdvplot draws but whose teams it does not hold yet: every lacrosse
+Seven examples from four sports with surfaces of their own: every lacrosse
 field and box, the men's and women's goal areas, a box rink turned and recolored, a tennis court on three surfaces, the volleyball
-courts and a curling sheet. `surface()` draws them all through sportypy, from sportyR's dimensions. None of these keys is an SDV
-team league, so there is no team to color by; sportypy's `color_updates`, `display_range` and `rotation` work as on
-any other surface. There is no data on this page: the SportsDataverse publishes none for these sports yet.
+courts and a curling sheet. `surface()` draws them all through sportypy, from sportyR's dimensions. The PLL, NLL and
+college lacrosse keys take a team; the rest don't. sportypy's `color_updates`, `display_range` and `rotation` work as
+on any other surface. There is no data on this page: for these sports' teams, standings and results, see
+[Lacrosse, Australian football, rugby & college volleyball](new-team-sports.md).
 
 ```python
 import matplotlib.pyplot as plt
@@ -71,7 +72,8 @@ plt.show()
 ## 3. A box lacrosse rink, turned and recolored
 
 `rotation=90` turns the rink a quarter turn, and `color_updates` repaints any feature by its sportypy name: here the
-boards and the field. The NLL key takes no team, so a team's colors go in by hand the same way.
+boards and the field. A team's logo goes on the floor with `team` and
+`center_logo=True`; its colors go in by hand the same way.
 
 ```python
 fig, ax = plt.subplots(figsize=(5, 9))
@@ -162,10 +164,10 @@ plt.show()
 
 </div>
 
-## 7. A team on these keys is an error
+## 7. A team on a key without teams is an error
 
-The keys of a sport without SDV team identities refuse a team rather than draw a plain surface silently, as in
-sdvplotR and sdvplot-js. A key that is a team league, such as `ncaa_softball`, takes one.
+The keys without SDV teams, such as the tennis tours, refuse a team rather than draw a plain surface silently, as in
+sdvplotR and sdvplot-js. A key that is a team league, such as `pll`, takes one.
 
 ```python
 try:
