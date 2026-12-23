@@ -60,6 +60,11 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   `plg` (Taiwan), `cba` (China), `nl` and `sihf` (Switzerland; both hold the National League's clubs), `liiga`
   (Finland), `del` (Germany), `icehl` (Austria), `eihl` (United Kingdom) and `metal` (Denmark). None has abbreviations
   yet. Two leagues gained teams: `cfb` (Davenport) and `soccer` (28 clubs and national sides).
+- Headshots for golf, tennis, MMA, racing and F1 by ESPN athlete id: `headshot_url(9478, "golf")`, and every headshot
+  adapter with `league="golf"`, `"tennis"`, `"mma"`, `"racing"` or `"f1"`. The individual sports are headshot leagues
+  only, each covering every tour, promotion or series ESPN has: they have no teams, so `teams()` does not list them (F1
+  excepted). F1, NASCAR and IndyCar drivers share one ESPN id space. F1 drivers' Jolpica ids still need
+  `id_system="league"`; without it a `driver_id` now gives None instead of an `InputError`.
 
 ### Changed
 

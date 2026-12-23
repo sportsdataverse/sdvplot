@@ -35,6 +35,13 @@ ESPN_HEADSHOT_LEAGUES = {
     # ESPN files G League photos under nba/ (nba-development/ 404s): G League and NBA athletes share one ESPN id space
     "nbagl": "nba",
     "soccer": "soccer",
+    # individual sports: athletes at ESPN but no teams, so teams() has none of them but f1. ESPN files every racing
+    # series (F1, NASCAR, IndyCar) under rpm/, in one id space
+    "golf": "golf",
+    "tennis": "tennis",
+    "mma": "mma",
+    "racing": "rpm",
+    "f1": "rpm",
 }
 # Headshots by the league's own player id, as sdvplotR's `league_headshot_url` (utils.R) builds them: hoopR's
 # nba_player_headshot_url() / wehoop's wnba_playerheadshot() (NBA and WNBA Stats PERSON_ID), mlbplotR (MLBAM) and the
@@ -180,14 +187,17 @@ def headshot_url(player_id: Any, league: str, *, id_system: HeadshotIdSystem = "
 
     Args:
         player_id: One player id: an ESPN athlete id, an nflverse gsis id, or the league's own player id.
-        league: The SDV league key. "espn" ids work for nfl, nba, wnba, mlb, nhl, cfb, mbb, wbb, nbagl and soccer;
-            "gsis" is NFL only; "league" works for nfl, nba, wnba, mlb, milb, nhl, f1 and the 20 HockeyTech leagues
-            (pwhl, ahl, echl, ohl, whl, qmjhl, ushl, sphl, chl, bchl, ajhl, sjhl, ojhl, cchl, gojhl, mhl, nojhl, vijhl,
-            kijhl, mjhl). ESPN files G League (nbagl) photos with the NBA's, so a G League player's ESPN id is the one
-            ESPN uses for him in the NBA. ESPN has photos for only part of the G League and soccer rosters. F1 drivers
-            go by their Jolpica ``driver_id`` (``"max_verstappen"``), to the Wikimedia Commons photo Wikidata gives
-            the driver, when its license is free (CC BY, CC BY-SA, CC0 or public domain); the license and author to
-            credit are in ``sdvplot/data/f1_headshots.csv``, and a driver without a free photo gives None.
+        league: The SDV league key. "espn" ids work for nfl, nba, wnba, mlb, nhl, cfb, mbb, wbb, nbagl, soccer, golf,
+            tennis, mma, racing and f1 (the individual sports are headshot leagues only, each covering every tour,
+            promotion or series ESPN has; F1, NASCAR and IndyCar drivers share one ESPN id space, so racing and f1 give
+            the same photo); "gsis" is NFL only; "league" works for nfl, nba, wnba, mlb, milb, nhl, f1 and the 20
+            HockeyTech leagues (pwhl, ahl, echl, ohl, whl, qmjhl, ushl, sphl, chl, bchl, ajhl, sjhl, ojhl, cchl, gojhl,
+            mhl, nojhl, vijhl, kijhl, mjhl). ESPN files G League (nbagl) photos with the NBA's, so a G League player's
+            ESPN id is the one ESPN uses for him in the NBA. ESPN has photos for only part of the G League and soccer
+            rosters and of the golf, tennis, MMA and racing fields. With ``id_system="league"``, F1 drivers go by their
+            Jolpica ``driver_id`` (``"max_verstappen"``), to the Wikimedia Commons photo Wikidata gives the driver, when
+            its license is free (CC BY, CC BY-SA, CC0 or public domain); the license and author to credit are in
+            ``sdvplot/data/f1_headshots.csv``, and a driver without a free photo gives None.
         id_system: "espn" (ESPN athlete id, any ESPN league), "gsis" (mapped to ESPN through nflverse's player table,
             preferring nflverse's own headshot), another provider's player id mapped to its ESPN athlete through
             sdv-reference-data's ``{league}_player_aliases`` ("fox", "yahoo" and "cbs" for nfl and cfb, "ncaa" for
@@ -225,6 +235,7 @@ def headshot_url(player_id: Any, league: str, *, id_system: HeadshotIdSystem = "
             # 'https://cdn.nba.com/headshots/nba/latest/260x190/2544.png'
             sdvplot.headshot_url(52, "pwhl", id_system="league")   # a PWHL player by her HockeyTech player_id
             # 'https://assets.leaguestat.com/pwhl/240x240/52.jpg'
+            sdvplot.headshot_url(9478, "golf")   # Scottie Scheffler by his ESPN athlete id
             sdvplot.headshot_url("nba.p.3704", "nba", id_system="yahoo")   # LeBron James by his Yahoo id
             sdvplot.headshot_url("max_verstappen", "f1", id_system="league")   # a Commons photo (credit: the csv)
 

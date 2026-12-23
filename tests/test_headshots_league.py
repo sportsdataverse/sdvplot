@@ -65,8 +65,8 @@ def test_f1_driver_ids_reach_their_commons_photo_and_only_a_free_one():
     assert _headshots.headshot_url(first["driver_id"], "f1", id_system="league") == first["url"]
     assert _headshots.headshot_url(f" {first['driver_id'].upper()} ", "f1", id_system="league") == first["url"]
     assert _headshots.headshot_url("not_a_driver", "f1", id_system="league") is None
-    with pytest.raises(InputError, match=r"no ESPN headshots for league 'f1'.*id_system='league'"):
-        _headshots.headshot_url(first["driver_id"], "f1")
+    # a driver_id is no ESPN athlete id: the default id_system gives None, never another driver's photo
+    assert _headshots.headshot_url(first["driver_id"], "f1") is None
 
 
 # HockeyTech leagues: the player_id of their feeds on assets.leaguestat.com, the QMJHL under client code "lhjmq"
