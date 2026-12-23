@@ -1,0 +1,39 @@
+{
+  "section": "tutorials/leagues",
+  "stem": "junior-hockey",
+  "label": "Junior hockey",
+  "position": 45,
+  "page": "tutorials/leagues/junior-hockey.md",
+  "items": [
+    {
+      "title": "Fifteen junior leagues",
+      "alt": "Fifteen rows of junior hockey team logos, one row per league, with the league's name and number of teams on the left",
+      "image": "/img/gallery/tutorials/leagues/junior-hockey_5.png",
+      "anchor": "2-fifteen-leagues-of-logos"
+    },
+    {
+      "title": "Junior rinks",
+      "alt": "Three hockey rinks for a team from the OHL, the WHL and the QMJHL with each team's logo at center ice",
+      "image": "/img/gallery/tutorials/leagues/junior-hockey_9.png",
+      "anchor": "4-home-ice"
+    },
+    {
+      "title": "Back-to-back nights by league",
+      "alt": "Horizontal bars of the share of junior hockey games in fifteen leagues that a team played the night after another game in 2025-26",
+      "image": "/img/gallery/tutorials/leagues/junior-hockey_11.png",
+      "anchor": "5-who-plays-on-back-to-back-nights"
+    },
+    {
+      "title": "What a night off is worth",
+      "alt": "Four points with ranges showing how often the home team won in junior hockey when neither team, only the visitors, only the home team or both had played the night before",
+      "image": "/img/gallery/tutorials/leagues/junior-hockey_21.png",
+      "anchor": "4-the-chart"
+    },
+    {
+      "title": "The calendar's winners and losers",
+      "alt": "Bars of the goals that eight junior hockey teams gained and eight lost from the rest schedule in 2025-26, with team logos",
+      "image": "/img/gallery/tutorials/leagues/junior-hockey_23.png",
+      "anchor": "5-who-got-the-rough-end-of-the-calendar"
+    }
+  ]
+}
