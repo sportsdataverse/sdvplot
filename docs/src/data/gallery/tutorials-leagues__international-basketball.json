@@ -1,0 +1,33 @@
+{
+  "section": "tutorials/leagues",
+  "stem": "international-basketball",
+  "label": "International basketball",
+  "position": 24,
+  "page": "tutorials/leagues/international-basketball.md",
+  "items": [
+    {
+      "title": "EuroLeague point differential in club colors",
+      "alt": "Bar chart of the 20 EuroLeague clubs' 2025-26 regular-season point differential from best to worst, each bar in the club's color with its crest at the end",
+      "image": "/img/gallery/tutorials/leagues/international-basketball_5.png",
+      "anchor": "2-euroleague-point-differential-in-club-colors"
+    },
+    {
+      "title": "The top of five leagues",
+      "alt": "Five panels of bars, one each for the EuroLeague, Liga ACB, ABA League, KBL and B.League, with the logos of the six best 2025-26 records",
+      "image": "/img/gallery/tutorials/leagues/international-basketball_9.png",
+      "anchor": "4-the-top-of-five-leagues"
+    },
+    {
+      "title": "Liga ACB offense and defense",
+      "alt": "Scatter plot of the 18 Liga ACB clubs' points scored against points allowed per game in 2025-26, drawn as logos, with dashed league-average lines",
+      "image": "/img/gallery/tutorials/leagues/international-basketball_11.png",
+      "anchor": "5-liga-acb-offense-against-defense"
+    },
+    {
+      "title": "Whose first half was real?",
+      "alt": "Scatter plot of the 20 EuroLeague clubs' first-half point margin against their first-half win percentage in 2025-26, drawn as crests around a fitted line",
+      "image": "/img/gallery/tutorials/leagues/international-basketball_21.png",
+      "anchor": "5-the-chart"
+    }
+  ]
+}
