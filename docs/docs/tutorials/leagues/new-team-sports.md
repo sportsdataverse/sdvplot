@@ -544,8 +544,8 @@ plt.show()
 **The answer:** in the AFL, home ground is worth about 8 points, and about nothing when the visitors share the ground.
 How far the visitors came makes no difference you can see: a trip within the state cost them about 7 points and one
 from another state about 8. So give the home side its points in 2026's Fremantle and Brisbane games, and hold them back
-when Carlton hosts Collingwood at the MCG. In the NRL a home game is worth 2 to 4 points, and distance doesn't add to it
-there either.
+when Carlton hosts Collingwood at the MCG. In the NRL a home game is worth 2 to 4 points
+when the visitors don't share the ground, and distance doesn't add to it there either.
 
 Don't expect it to win the competition. Counting home ground at all was worth 15 more correct tips out of 372 in
 2025 and 2026. Knowing which grounds are shared added two more, which is luck-sized, and it didn't make the forecasts of
