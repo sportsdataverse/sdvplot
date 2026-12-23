@@ -38,6 +38,8 @@ def test_pills_fill_by_value_on_the_domain_with_readable_ink(lib):
         assert fill == ramp(RED, GREEN, (value - 50) / 150)
         assert ink == on_color(fill) and width == "3ch" and text == str(value)
     assert "border-radius: 10px" in column(out, 2)[0] and "height: 25px; line-height: 25px" in column(out, 2)[0]
+    # a page that sets border-box everywhere would take the padding out of the width and wrap "-245"
+    assert "box-sizing: content-box; width: 3ch" in column(out, 2)[0]
 
 
 def test_pills_share_one_domain_but_size_each_column_on_its_own(lib):

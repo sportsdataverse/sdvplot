@@ -1229,7 +1229,8 @@ def gt_color_pills(
                 fill, text = ramped or "#808080", label(numbers[c][i])
             ink = text_color or on_color(solid(fill, bg))  # na_color goes to CSS as given; measure what shows
             cells[i] = (
-                f"<span style='display: inline-block; width: {width}ch; padding-left: 3px; padding-right: 3px; "
+                f"<span style='display: inline-block; box-sizing: content-box; width: {width}ch; "
+                f"padding-left: 3px; padding-right: 3px; "
                 f"height: {pill_height}px; line-height: {pill_height}px; background-color: {fill}; color: {ink}; "
                 f"border-radius: 10px; text-align: center; {outline}'>{text}</span>"
             )
