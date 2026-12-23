@@ -55,9 +55,8 @@ class _AxesFractionImage(OffsetImage):
     """An OffsetImage drawn at a fixed fraction of its Axes' height, whatever the dpi or figure size."""
 
     def __init__(self, arr: np.ndarray, ax: Axes, fraction: float, **kwargs: Any) -> None:
-        super().__init__(
-            arr, resample=True, **kwargs
-        )  # OffsetImage's default, False, drops pixels as it shrinks a mark
+        # resample: OffsetImage's default, False, drops pixels as it shrinks a mark
+        super().__init__(arr, resample=True, **kwargs)
         self._sdv_ax, self._sdv_fraction = ax, fraction
         self._sdv_rows, self._sdv_cols = arr.shape[:2]
 
