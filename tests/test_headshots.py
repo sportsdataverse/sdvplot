@@ -47,6 +47,18 @@ def test_g_league_and_soccer_espn_ids_build_the_combiner_url():
     )
 
 
+@pytest.mark.parametrize(
+    ("league", "slug", "athlete_id"),
+    # real ids: Scottie Scheffler, Carlos Alcaraz, Conor McGregor, Max Verstappen (racing and f1 share rpm/)
+    [("golf", "golf", 9478), ("tennis", "tennis", 3782), ("mma", "mma", 3022677), ("racing", "rpm", 4665)]
+    + [("f1", "rpm", 4665)],
+)
+def test_individual_sport_espn_ids_build_the_combiner_url(league, slug, athlete_id):
+    url = f"https://a.espncdn.com/combiner/i?img=/i/headshots/{slug}/players/full/{athlete_id}.png"
+    assert _headshots.headshot_url(athlete_id, league) == url
+    assert _headshots.headshot_url(None, league) is None
+
+
 def test_espn_ids_build_the_combiner_url():
     assert (
         _headshots.headshot_url(3139477, "nfl")
