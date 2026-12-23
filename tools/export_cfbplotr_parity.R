@@ -67,10 +67,11 @@ digest <- do.call(rbind, lapply(sort(unique(a$league), method = "radix"), functi
 }))
 write(digest, "sdvplotr_aliases_digest.csv")
 
-# sdv_clean_names(): 30 real alias values per id system (resolve's own systems) in four leagues, plus misses
+# sdv_clean_names(): 30 real alias values per id system (resolve's own systems) in four leagues, plus misses, and NCAA
+# ids, which neither package's "auto" reads: most stay unmatched, and one that is also an ESPN id is the ESPN team
 set.seed(20261125)
 clean_in <- do.call(rbind, lapply(c("cfb", "nfl", "mbb", "nba"), function(lg) {
-  x <- a[a$league == lg & a$id_system %in% resolve_priority, , drop = FALSE]
+  x <- a[a$league == lg & a$id_system %in% c(resolve_priority, "ncaa"), , drop = FALSE]
   pick <- unlist(lapply(split(seq_len(nrow(x)), x$id_system), function(i) i[sample.int(length(i), min(30L, length(i)))]))
   data.frame(league = lg, value = c(x$value[sort(pick)], "Miami", "not a team", "  utah  ", "SAN JOSÉ STATE", "12.0"))
 }))
