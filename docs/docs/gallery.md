@@ -40,6 +40,14 @@ Figures from the tutorials, cookbooks, recipes and leaderboards. Each card links
 
 [<img src="/img/gallery/tutorials/leagues/spring-football_11.png" alt="Three panels for the 2024, 2025 and 2026 UFL seasons, each team&#x27;s logo placed by points scored and allowed per game" loading="lazy"/><br/>UFL points for and against<br/><small>Spring football</small>](tutorials/leagues/spring-football.md#4-every-ufl-season-points-for-and-against)
 
+[<img src="/img/gallery/tutorials/leagues/cfl_3.png" alt="The nine CFL teams&#x27; logos on a Canadian football field, the five West teams on the left half and the four East teams on the right" loading="lazy"/><br/>Nine teams on a CFL field<br/><small>CFL</small>](tutorials/leagues/cfl.md#1-nine-teams-on-their-own-field)
+
+[<img src="/img/gallery/tutorials/leagues/cfl_8.png" alt="Points scored against points allowed per game for each CFL team, with a line from its faded 2021 logo to its 2022 logo" loading="lazy"/><br/>CFL teams, 2021 to 2022<br/><small>CFL</small>](tutorials/leagues/cfl.md#3-how-each-team-changed-in-a-year)
+
+[<img src="/img/gallery/tutorials/leagues/cfl_10.png" alt="Winnipeg&#x27;s CFL field above Green Bay&#x27;s NFL field at the same scale, each with the team&#x27;s logo at midfield" loading="lazy"/><br/>A CFL field next to an NFL field<br/><small>CFL</small>](tutorials/leagues/cfl.md#4-a-cfl-field-next-to-an-nfl-one)
+
+[<img src="/img/gallery/tutorials/leagues/cfl_18.png" alt="The NFL&#x27;s chance of holding a lead after three quarters as a curve by size of lead, with four CFL points and their wide ranges around it" loading="lazy"/><br/>Is a CFL lead less safe?<br/><small>CFL</small>](tutorials/leagues/cfl.md#4-the-chart)
+
 [<img src="/img/gallery/tutorials/leagues/nba_6.png" alt="Scatter of NBA offensive vs defensive rating with each team&#x27;s logo as its marker" loading="lazy"/><br/>NBA offense vs defense with logos<br/><small>NBA</small>](tutorials/leagues/nba.md#1-offense-vs-defense-with-logos)
 
 [<img src="/img/gallery/tutorials/leagues/nba_12.png" alt="Horizontal bars of points per game for the top ten scorers, each with a team logo and headshot" loading="lazy"/><br/>NBA scoring leaders with headshots<br/><small>NBA</small>](tutorials/leagues/nba.md#4-a-scoring-leaderboard-with-headshots)
@@ -114,6 +122,16 @@ Figures from the tutorials, cookbooks, recipes and leaderboards. Each card links
 
 [<img src="/img/gallery/tutorials/leagues/european-hockey_21.png" alt="Bars showing how often SHL teams in each halfway place finished in the top six, topped by the 2025-26 teams&#x27; logos, faded for those that missed" loading="lazy"/><br/>Halfway places in the SHL, and who held on<br/><small>European hockey</small>](tutorials/leagues/european-hockey.md#4-the-chart)
 
+[<img src="/img/gallery/tutorials/leagues/junior-hockey_5.png" alt="Fifteen rows of junior hockey team logos, one row per league, with the league&#x27;s name and number of teams on the left" loading="lazy"/><br/>Fifteen junior leagues<br/><small>Junior hockey</small>](tutorials/leagues/junior-hockey.md#2-fifteen-leagues-of-logos)
+
+[<img src="/img/gallery/tutorials/leagues/junior-hockey_9.png" alt="Three hockey rinks for a team from the OHL, the WHL and the QMJHL with each team&#x27;s logo at center ice" loading="lazy"/><br/>Junior rinks<br/><small>Junior hockey</small>](tutorials/leagues/junior-hockey.md#4-home-ice)
+
+[<img src="/img/gallery/tutorials/leagues/junior-hockey_11.png" alt="Horizontal bars of the share of junior hockey games in fifteen leagues that a team played the night after another game in 2025-26" loading="lazy"/><br/>Back-to-back nights by league<br/><small>Junior hockey</small>](tutorials/leagues/junior-hockey.md#5-who-plays-on-back-to-back-nights)
+
+[<img src="/img/gallery/tutorials/leagues/junior-hockey_21.png" alt="Four points with ranges showing how often the home team won in junior hockey when neither team, only the visitors, only the home team or both had played the night before" loading="lazy"/><br/>What a night off is worth<br/><small>Junior hockey</small>](tutorials/leagues/junior-hockey.md#4-the-chart)
+
+[<img src="/img/gallery/tutorials/leagues/junior-hockey_23.png" alt="Bars of the goals that eight junior hockey teams gained and eight lost from the rest schedule in 2025-26, with team logos" loading="lazy"/><br/>The calendar's winners and losers<br/><small>Junior hockey</small>](tutorials/leagues/junior-hockey.md#5-who-got-the-rough-end-of-the-calendar)
+
 [<img src="/img/gallery/tutorials/leagues/soccer_16.png" alt="Twenty small panels of rolling five-match points, one per Premier League club in its ESPN color, with crests" loading="lazy"/><br/>Premier League form in club colors<br/><small>Soccer</small>](tutorials/leagues/soccer.md#5-form-club-by-club-in-club-colors)
 
 [<img src="/img/gallery/tutorials/leagues/soccer_21.png" alt="Every Arsenal shot and goal of the 2025-26 Premier League on a sportypy half pitch, with the Arsenal crest" loading="lazy"/><br/>Soccer shot map on a pitch<br/><small>Soccer</small>](tutorials/leagues/soccer.md#7-the-champions-shots-on-a-pitch)
@@ -149,6 +167,14 @@ Figures from the tutorials, cookbooks, recipes and leaderboards. Each card links
 [<img src="/img/gallery/tutorials/leagues/individual-sports_13.png" alt="Stacked bars of wins, other top-fives and other top-tens for the ten leading NASCAR Cup Series drivers of 2026, each topped by the driver&#x27;s photo" loading="lazy"/><br/>How the NASCAR Cup Series top ten finished<br/><small>Golf, tennis, UFC & NASCAR</small>](tutorials/leagues/individual-sports.md#5-nascar-how-the-top-ten-finished-their-races)
 
 [<img src="/img/gallery/tutorials/leagues/individual-sports_23.png" alt="Bars of how often PGA Tour leaders after three rounds won, by the size of the lead, beside photos of the 2026 leaders, faded for those who lost" loading="lazy"/><br/>How safe is a 54-hole lead?<br/><small>Golf, tennis, UFC & NASCAR</small>](tutorials/leagues/individual-sports.md#4-the-chart)
+
+[<img src="/img/gallery/tutorials/leagues/formula-1_5.png" alt="Lines of each 2026 Formula 1 constructor&#x27;s running points total by round in team colors, with the team&#x27;s logo at the end of each line" loading="lazy"/><br/>The constructors' race<br/><small>Formula 1</small>](tutorials/leagues/formula-1.md#2-the-race-for-the-constructors-title)
+
+[<img src="/img/gallery/tutorials/leagues/formula-1_9.png" alt="Horizontal bars of the average places each 2026 Formula 1 driver gained or lost between the grid and the finish, in team colors with team logos" loading="lazy"/><br/>Places gained from the grid<br/><small>Formula 1</small>](tutorials/leagues/formula-1.md#4-who-gains-places-on-sunday)
+
+[<img src="/img/gallery/tutorials/leagues/formula-1_20.png" alt="Scatter of Formula 1 circuits by how closely races followed the grid in 2014 to 2022 against 2023 to 2026, a loose cloud with each circuit named and Monaco in red" loading="lazy"/><br/>Do circuits keep their character?<br/><small>Formula 1</small>](tutorials/leagues/formula-1.md#4-the-chart)
+
+[<img src="/img/gallery/tutorials/leagues/formula-1_24.png" alt="Bars of how often each grid place won a Grand Prix from 2014 to 2025, with a logo for each 2026 winner stacked over the place it started from" loading="lazy"/><br/>Where the winners started<br/><small>Formula 1</small>](tutorials/leagues/formula-1.md#5-what-the-grid-is-worth-everywhere)
 
 </div>
 

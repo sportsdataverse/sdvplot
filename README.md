@@ -144,6 +144,7 @@ The [**`sdvplot`** documentation website](https://sdvplot.sportsdataverse.org) h
 **League tutorials:**
 [NFL](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/nfl) ·
 [CFB](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/cfb) ·
+[CFL](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/cfl) ·
 [Spring football](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/spring-football) ·
 [NBA](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/nba) ·
 [WNBA](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/wnba) ·
@@ -155,13 +156,15 @@ The [**`sdvplot`** documentation website](https://sdvplot.sportsdataverse.org) h
 [NHL](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/nhl) ·
 [PWHL](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/pwhl) ·
 [AHL, ECHL & junior hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/hockeytech) ·
+[Junior hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/junior-hockey) ·
 [College hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/college-hockey) ·
 [European hockey](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/european-hockey) ·
 [Soccer](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/soccer) ·
 [Cricket](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/cricket) ·
 [Lacrosse, footy, rugby & volleyball](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/new-team-sports) ·
 [Lacrosse, tennis, volleyball & curling](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/lacrosse-tennis-volleyball-curling) ·
-[Golf, tennis, UFC & NASCAR](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/individual-sports)
+[Golf, tennis, UFC & NASCAR](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/individual-sports) ·
+[Formula 1](https://sdvplot.sportsdataverse.org/docs/tutorials/leagues/formula-1)
 
 **Cookbooks:**
 [Matplotlib logos](https://sdvplot.sportsdataverse.org/docs/cookbooks/matplotlib-logos) ·

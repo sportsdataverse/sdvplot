@@ -1,0 +1,33 @@
+{
+  "section": "tutorials/leagues",
+  "stem": "cfl",
+  "label": "CFL",
+  "position": 13,
+  "page": "tutorials/leagues/cfl.md",
+  "items": [
+    {
+      "title": "Nine teams on a CFL field",
+      "alt": "The nine CFL teams' logos on a Canadian football field, the five West teams on the left half and the four East teams on the right",
+      "image": "/img/gallery/tutorials/leagues/cfl_3.png",
+      "anchor": "1-nine-teams-on-their-own-field"
+    },
+    {
+      "title": "CFL teams, 2021 to 2022",
+      "alt": "Points scored against points allowed per game for each CFL team, with a line from its faded 2021 logo to its 2022 logo",
+      "image": "/img/gallery/tutorials/leagues/cfl_8.png",
+      "anchor": "3-how-each-team-changed-in-a-year"
+    },
+    {
+      "title": "A CFL field next to an NFL field",
+      "alt": "Winnipeg's CFL field above Green Bay's NFL field at the same scale, each with the team's logo at midfield",
+      "image": "/img/gallery/tutorials/leagues/cfl_10.png",
+      "anchor": "4-a-cfl-field-next-to-an-nfl-one"
+    },
+    {
+      "title": "Is a CFL lead less safe?",
+      "alt": "The NFL's chance of holding a lead after three quarters as a curve by size of lead, with four CFL points and their wide ranges around it",
+      "image": "/img/gallery/tutorials/leagues/cfl_18.png",
+      "anchor": "4-the-chart"
+    }
+  ]
+}

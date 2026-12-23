@@ -76,6 +76,9 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   54-hole golf lead is, tested on 12 PGA Tour seasons.
 - A tutorial for the 14 newest leagues (lacrosse, Australian football, rugby, college volleyball, field hockey, water polo
   and indoor golf). Its recipe asks what home ground is worth in the AFL and NRL, tested on two seasons it hadn't seen.
+- Tutorials for Formula 1, the CFL and junior hockey. Their recipes ask whether the circuit decides how much qualifying
+  matters, whether a CFL lead is less safe than an NFL lead, and what a second game in two nights costs, each tested
+  against a plain guess.
 
 ### Changed
 
@@ -99,6 +102,10 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ### Fixed
 
+- Small logos, wordmarks and headshots on matplotlib, seaborn and plotnine charts are drawn smoothly. They were shrunk by
+  dropping pixels, so a thin line broke into dots (the Mercedes star, at 20 pixels, was a ring of specks).
+- `gt_color_pills()` keeps each value on one line on pages that set `box-sizing: border-box` for everything, as most
+  sites do. Wider values such as `-245` used to wrap there.
 - sdvplot works with great-tables 1.3, and the `tables` extra allows `great_tables>=1.0,<1.4`. great-tables 1.3.0
   (2026-12-08) renders its CSS through custom properties and `light-dark()`, passes `cols_label_with()` the current
   label instead of the column name, and lets a table that sets no background color follow a dark page (VS Code,
