@@ -321,7 +321,9 @@ def check_figure(path: str | Path, data: Any = None) -> list[str]:
     if record is None:
         return [f"{record_path.name} is missing or is not a {FORMAT} record"]
     found: list[str] = []
-    listed = record.get("images") if isinstance(record.get("images"), list) else []
+    listed: Any = record.get("images")
+    if not isinstance(listed, list):
+        listed = []
     images = [i for i in listed if isinstance(i, dict)]
     if not images or len(images) != len(listed):
         found.append(f"{record_path.name} does not list its images as it should")
