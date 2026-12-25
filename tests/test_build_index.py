@@ -654,6 +654,22 @@ def test_a_former_alias_never_takes_a_value_a_team_has_now():
         bi.former_aliases(former, a.filter(pl.col("team_id") != "2202"), bi.FULL_NAMES)
 
 
+def test_a_name_correction_replaces_only_the_spelling_it_was_written_for(tmp_path):
+    (tmp_path / "curated").mkdir()
+    path = tmp_path / bi.NAME_CORRECTIONS
+    t = pl.DataFrame(
+        [("soccer", "5712", "Xavier Muskateers", None), ("soccer", "20285", "Sydney FC ", None)],
+        schema=dict.fromkeys(["league", "team_id", "name", "short_name"], pl.String), orient="row",
+    )  # fmt: skip
+    assert bi.correct_names(tmp_path, t)["name"].to_list() == ["Xavier Muskateers", "Sydney FC"]  # no file
+    line = "soccer,5712,name,Xavier Muskateers,Xavier Musketeers,misspelled\n"
+    path.write_text("league,team_id,column,value,correct,reason\n" + line)
+    assert bi.correct_names(tmp_path, t)["name"].to_list() == ["Xavier Musketeers", "Sydney FC"]
+    fixed = t.with_columns(pl.col("name").str.replace("Muskateers", "Musketeers"))
+    with pytest.raises(AssertionError, match="names the sources no longer give"):  # ESPN fixed it: drop the line
+        bi.correct_names(tmp_path, fixed)
+
+
 # Colors beyond the teams list: ESPN's per-team endpoint, then logo-derived (data-raw/espn_colors.csv, logo_colors.csv)
 ESPN_COLORS = "league,team_id,espn_league,display_name,location,color,alternate_color\n"
 LOGO_COLORS = "league,team_id,primary,secondary,sha256\n"
