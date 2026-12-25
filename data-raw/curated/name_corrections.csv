@@ -1,0 +1,11 @@
+league,team_id,column,value,correct,reason
+cfb,112334,short_name,Frnklin Pierce,Franklin Pierce,ESPN's short name drops a letter
+ncaa_fieldhockey,113,name,Massachusetts MInutewomen,Massachusetts Minutewomen,ESPN capitalizes the second letter
+ncaa_mlacrosse,113,name,Massachusetts MInutewomen,Massachusetts Minutemen,ESPN gives the men's team the women's name
+ncaa_wlacrosse,113,name,Massachusetts MInutewomen,Massachusetts Minutewomen,ESPN capitalizes the second letter
+ncaa_wlacrosse,2752,name,Xavier Muskateers,Xavier Musketeers,ESPN misspells the nickname
+ncaa_wwaterpolo,62,short_name,Hawai''i,Hawai'i,ESPN doubles the apostrophe
+soccer,20411,name,Massachusetts MInutewomen,Massachusetts Minutewomen,ESPN capitalizes the second letter
+soccer,5687,name,Massachusetts MInutewomen,Massachusetts Minutemen,ESPN gives the men's team the women's name
+soccer,20436,name,Xavier Muskateers,Xavier Musketeers,ESPN misspells the nickname
+soccer,5712,name,Xavier Muskateers,Xavier Musketeers,ESPN misspells the nickname

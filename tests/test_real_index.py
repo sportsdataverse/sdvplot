@@ -803,6 +803,20 @@ def test_a_team_espn_stopped_listing_keeps_its_identity():  # data-raw/curated/d
     assert sdvplot.palette("wnba")["CON"] == "#f05023"
 
 
+def test_names_espn_misspells_are_corrected_and_still_resolve():  # data-raw/curated/name_corrections.csv
+    fixes = pl.read_csv(RAW / "curated" / "name_corrections.csv", infer_schema_length=0)
+    teams = sdvplot.teams()
+    names = {(r["league"], r["team_id"]): r for r in teams.iter_rows(named=True)}
+    for league, team, column, _, correct, reason in fixes.iter_rows():
+        assert names[(league, team)][column] == correct and reason, (league, team)
+    assert not teams["name"].str.contains("MInute|Muskateer").any()
+    assert (teams["name"] == teams["name"].str.strip_chars()).all()  # ESPN's "Sydney FC "
+    # both spellings resolve; the men's and women's soccer teams no longer share "Minutewomen"
+    assert sdvplot.resolve(["Xavier Muskateers", "Xavier Musketeers"], "ncaa_wlacrosse") == ["2752", "2752"]
+    assert sdvplot.resolve(["Massachusetts Minutewomen", "Massachusetts Minutemen"], "ncaa_mlacrosse") == ["113"] * 2
+    assert sdvplot.resolve(["Massachusetts Minutewomen", "Massachusetts Minutemen"], "soccer") == ["20411", "5687"]
+
+
 def test_replaced_names_and_codes_still_resolve():  # data-raw/curated/former_aliases.csv
     for league, old, new, team in [
         ("ncaa_baseball", "EMPO", "EMP", "830"),
