@@ -84,6 +84,9 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 - Tutorials for Formula 1, the CFL and junior hockey. Their recipes ask whether the circuit decides how much qualifying
   matters, whether a CFL lead is less safe than an NFL lead, and what a second game in two nights costs, each tested
   against a plain guess.
+- Figure records: `figure_record()` writes a chart's caption from its source, scope, row count and uncertainty,
+  `save_figure()` saves the chart with that record and the rows plotted beside it (`chart.fig.json`, `chart.rows.csv`),
+  and `check_figure()` says whether the files, or a rebuild's rows, still match.
 
 ### Changed
 

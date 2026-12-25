@@ -60,6 +60,9 @@ body:
         - marks
         - headshot_url
         - add_athlete_id
+        - figure_record
+        - save_figure
+        - check_figure
         - add_logos
         - add_wordmarks
         - add_headshots

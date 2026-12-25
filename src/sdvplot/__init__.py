@@ -22,6 +22,7 @@ from sdvplot._errors import (
     UnsafeDownloadError,
     UnsupportedTargetError,
 )
+from sdvplot._figures import check_figure, figure_record, save_figure
 from sdvplot._headshots import add_athlete_id, headshot_url
 from sdvplot._images import logo_image
 from sdvplot._index import aliases, teams
@@ -61,9 +62,11 @@ __all__ = [
     "bin_ids",
     "binner",
     "cell_points",
+    "check_figure",
     "clean_names",
     "clear_cache",
     "court_coords",
+    "figure_record",
     "headshot_url",
     "hexbin",
     "logo_image",
@@ -72,6 +75,7 @@ __all__ = [
     "palette",
     "pitch_coords",
     "resolve",
+    "save_figure",
     "sdv_table_themes",
     "squarebin",
     "suggest",

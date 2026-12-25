@@ -84,6 +84,15 @@
   },
   {
     "type": "category",
+    "label": "Figure records",
+    "items": [
+      "reference/figure_record",
+      "reference/save_figure",
+      "reference/check_figure"
+    ]
+  },
+  {
+    "type": "category",
     "label": "Housekeeping",
     "items": [
       "reference/versions",
