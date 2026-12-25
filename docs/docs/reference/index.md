@@ -83,6 +83,14 @@ Every public function, grouped by what it works with. Each top-level function ha
 | [table_theme_spec](table_theme_spec.md) | Resolve a surveyed table theme (e.g. ``datagolf``, ``wikipedia``, ``nejm``) by its source name. |
 | [sdv_table_themes](sdv_table_themes.md) | List the surveyed table themes, optionally only those usable in a mode or in one category. |
 
+## Figure records
+
+| Function | What it does |
+|---|---|
+| [figure_record](figure_record.md) | Describe the rows a figure plots, and write its caption from the same facts. |
+| [save_figure](save_figure.md) | Save a figure with its record beside it, so anyone can see later what it plots. |
+| [check_figure](check_figure.md) | Check a saved figure against its record, and against the rows a rebuild gives. |
+
 ## Housekeeping
 
 | Function | What it does |

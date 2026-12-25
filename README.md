@@ -125,6 +125,9 @@ every name and id the index resolves, `team_factor()` orders teams by abbreviati
 swaps teams to their other color in `palette()`, `team_colors()` and the plotnine scales, and `add_athlete_id()` adds
 ESPN athlete ids to a frame of college football player names, from cfbfastR-data's rosters.
 
+`figure_record()` writes a chart's caption from its source, scope and row count, `save_figure()` saves the chart with
+that record beside it, and `check_figure()` says whether the two still match.
+
 From the [gallery](https://sdvplot.sportsdataverse.org/docs/gallery), each drawn by sdvplot from the logo archive:
 
 | | |

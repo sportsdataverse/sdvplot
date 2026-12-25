@@ -40,6 +40,9 @@ PUBLIC = {
     "clean_names",
     "team_factor",
     "add_athlete_id",
+    "figure_record",
+    "save_figure",
+    "check_figure",
     "SdvplotWarning",
     "SdvplotDeprecationWarning",
     "SdvplotError",
@@ -246,6 +249,9 @@ POSITIONAL = {
     sdvplot.clean_names: ["values", "league"],
     sdvplot.team_factor: ["teams", "league"],
     sdvplot.add_athlete_id: ["df", "name_col"],
+    sdvplot.figure_record: ["data"],
+    sdvplot.save_figure: ["fig", "path", "record"],
+    sdvplot.check_figure: ["path", "data"],
 }
 
 

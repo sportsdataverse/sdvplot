@@ -46,6 +46,7 @@ SECTIONS = [
     ),
     ("Bins", ["add_bins", "binner", "hexbin", "squarebin", "cell_points", "bin_ids"]),
     ("Table themes", ["table_theme_spec", "sdv_table_themes"]),
+    ("Figure records", ["figure_record", "save_figure", "check_figure"]),
     ("Housekeeping", ["versions", "clear_cache"]),
 ]
 ERRORS = [
