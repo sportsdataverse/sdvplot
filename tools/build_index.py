@@ -331,7 +331,31 @@ def build_teams(raw: Path) -> pl.DataFrame:
     ).with_columns(  # a secondary is a second color: one equal to the primary is none
         pl.when(pl.col("color_secondary") != pl.col("color_primary")).then(pl.col("color_secondary"))
     )
-    return _fill_fallback(t).select(list(TEAM_SCHEMA)).cast(TEAM_SCHEMA).sort("league", "team_id")
+    t = _fill_fallback(correct_names(raw, t))
+    return t.select(list(TEAM_SCHEMA)).cast(TEAM_SCHEMA).sort("league", "team_id")
+
+
+def correct_names(raw: Path, t: pl.DataFrame) -> pl.DataFrame:
+    """The team rows with their source's misspelled names corrected (data-raw/curated/name_corrections.csv, each with
+    its reason: ESPN's "Xavier Muskateers") and no spaces around a name. A correction replaces only the spelling it
+    was written for; once the source spells the name another way, right or wrong, the build fails until the line is
+    dropped or rewritten. The source's spelling stays an alias, for data that carries it."""
+    t = t.with_columns(pl.col("name", "short_name").str.strip_chars())
+    if not (raw / NAME_CORRECTIONS).exists():
+        return t
+    fixes = _csv(raw, NAME_CORRECTIONS)
+    keys = ["league", "team_id"]
+    stale = fixes.join(
+        t.unpivot(on=["name", "short_name"], index=keys, variable_name="column", value_name="value"),
+        on=[*keys, "column", "value"],
+        how="anti",
+    )
+    assert stale.is_empty(), f"{NAME_CORRECTIONS} corrects names the sources no longer give: {stale.rows()}"
+    assert not fixes.select(*keys, "column").is_duplicated().any(), f"{NAME_CORRECTIONS} corrects a name twice"
+    for col in ("name", "short_name"):
+        fix = fixes.filter(pl.col("column") == col).select(*keys, pl.col("correct").alias("_correct"))
+        t = t.join(fix, on=keys, how="left").with_columns(pl.coalesce("_correct", col).alias(col)).drop("_correct")
+    return t
 
 
 def current_extra_abbrs(raw: Path) -> pl.DataFrame:
@@ -374,6 +398,7 @@ def _fill_fallback(t: pl.DataFrame) -> pl.DataFrame:
 DEPARTED = "curated/departed_espn_teams.csv"
 FORMER = "curated/former_aliases.csv"
 FULL_NAMES = "curated/full_names.csv"
+NAME_CORRECTIONS = "curated/name_corrections.csv"
 NON_TEAM_ROWS = "curated/non_team_rows.csv"
 MARK_KEY = ["level", "mark_league", "source", "entity_id"]
 
@@ -915,6 +940,13 @@ def _report_marks(mk: pl.DataFrame) -> None:
         print(f"  {r['league']}/{r['source']}: {r['unmapped']} unmapped, {r['ambiguous']} ambiguous ({shown})")
 
 
+def corrected_aliases(raw: Path) -> list[pl.DataFrame]:
+    """The corrected names, as aliases beside the source's spelling, which data written with it still needs."""
+    if not (raw / NAME_CORRECTIONS).exists():
+        return []
+    return [_alias(_csv(raw, NAME_CORRECTIONS), pl.col("league"), "name", "correct")]
+
+
 def build_aliases(raw: Path, teams: pl.DataFrame, conf: pl.DataFrame) -> pl.DataFrame:
     espn, _, twins = espn_teams(raw)
     parts = [
@@ -925,6 +957,7 @@ def build_aliases(raw: Path, teams: pl.DataFrame, conf: pl.DataFrame) -> pl.Data
         *[_alias(espn, pl.col("league"), "name", c) for c in ("display_name", "short_display_name", "location")],
         _alias(_csv(raw, "manifest_teams.csv"), pl.col("league"), "name", "name"),
         _alias(f1_teams(raw), "f1", "name", "f1_name"),
+        *corrected_aliases(raw),
     ]
     if (raw / "espn_abbrs.csv").exists():
         parts.append(espn_extra_aliases(_csv(raw, "espn_abbrs.csv"), espn))

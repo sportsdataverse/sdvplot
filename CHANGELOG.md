@@ -102,6 +102,9 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ### Fixed
 
+- Ten college team names that ESPN misspells are corrected, among them the Massachusetts Minutewomen and Minutemen,
+  the Xavier Musketeers and Franklin Pierce. The old spellings still resolve, except that in soccer "Massachusetts
+  Minutewomen" is now the women's team alone. Fourteen names lost a trailing space ("Sydney FC ").
 - Small logos, wordmarks and headshots on matplotlib, seaborn and plotnine charts are drawn smoothly. They were shrunk by
   dropping pixels, so a thin line broke into dots (the Mercedes star, at 20 pixels, was a ring of specks).
 - `gt_color_pills()` keeps each value on one line on pages that set `box-sizing: border-box` for everything, as most

@@ -150,7 +150,9 @@ VS Code terminal matches the CI cron's. On Windows, run renders with `PYTHONIOEN
   hold; Fox 25 is Ohio State, ESPN 25 California), so they are never tried under `"auto"`. Yahoo's
   dotted ids cannot collide, so `yahoo` is in `PRIORITY`.
 - Names no source gives go in `data-raw/curated/full_names.csv` (ESPN lists the NRL's clubs by nickname alone), former
-  ones in `former_aliases.csv` beside it; neither takes a value another team of the league has now.
+  ones in `former_aliases.csv` beside it; neither takes a value another team of the league has now. A name a source
+  misspells (ESPN's "Xavier Muskateers") is corrected in `name_corrections.csv`, never in one package alone: the wrong
+  spelling stays an alias, and the build fails once the source changes it, so the line can go.
 - A season disambiguates a reused code through the alias ranges; use OAK, SD or STL for relocations. Season bounds are
   the league's own.
 
