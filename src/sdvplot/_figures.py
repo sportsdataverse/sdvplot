@@ -206,7 +206,7 @@ def save_figure(
         record: What ``figure_record`` returned for the rows plotted.
         formats: More formats to save beside ``path``, such as ``["pdf"]``.
         rows: Also write the rows. Pass False for data you may not share: the record then keeps their fingerprint
-            only, and a rows file an earlier save wrote is removed.
+            only, and a ``.rows.csv`` beside the image is removed.
         **kwargs: Passed to the library's own save function (``dpi=300``).
 
     Returns:
@@ -214,7 +214,7 @@ def save_figure(
 
     Raises:
         TypeError: If ``record`` is not what ``figure_record`` returns.
-        ValueError: If ``path`` has no suffix, or is a ``.fig.json`` record.
+        ValueError: If ``path`` has no suffix, or an image would take the name of the record or the rows file.
         UnsupportedTargetError: (a TypeError) If ``fig`` is an object sdvplot does not know how to save.
 
     Example:
@@ -249,14 +249,19 @@ def save_figure(
         path.with_name(f"{stem}.{f.lstrip('.')}") for f in ([formats] if isinstance(formats, str) else formats)
     ]
     images = list(dict.fromkeys(images))
+    record_path, rows_path = path.with_name(stem + RECORD_SUFFIX), path.with_name(stem + ROWS_SUFFIX)
+    taken = [i.name for i in images if i.name.lower() in (record_path.name.lower(), rows_path.name.lower())]
+    if taken:
+        raise ValueError(
+            f"{taken[0]} is the name of the figure's record or rows file: save the image as another format"
+        )
     for image in images:
         save(image, **kwargs)
 
-    record_path, rows_path = path.with_name(stem + RECORD_SUFFIX), path.with_name(stem + ROWS_SUFFIX)
     old = _read_record(record_path) or {}
     if rows:
         rows_path.write_bytes(record.rows_csv)
-    elif old.get("rows_file") == rows_path.name:
+    else:  # by its name, not by what the old record says: that record may be gone or damaged
         rows_path.unlink(missing_ok=True)
     new = {
         "format": FORMAT,
@@ -274,7 +279,7 @@ def save_figure(
 
 def _check_file(folder: Path, name: Any, sha256: Any, what: str) -> list[str]:
     """What is wrong with one file a record names."""
-    if not isinstance(name, str) or Path(name).name != name or "\\" in name:
+    if not isinstance(name, str) or Path(name).name != name or "\\" in name or "\0" in name:
         return [f"the record names its {what} {name!r}, which is not a file name"]
     try:
         content = (folder / name).read_bytes()
@@ -316,7 +321,10 @@ def check_figure(path: str | Path, data: Any = None) -> list[str]:
     if record is None:
         return [f"{record_path.name} is missing or is not a {FORMAT} record"]
     found: list[str] = []
-    images = [i for i in record.get("images") or [] if isinstance(i, dict)]
+    listed = record.get("images") if isinstance(record.get("images"), list) else []
+    images = [i for i in listed if isinstance(i, dict)]
+    if not images or len(images) != len(listed):
+        found.append(f"{record_path.name} does not list its images as it should")
     if path != record_path and path.name not in [i.get("file") for i in images]:
         found.append(f"{path.name} is not an image the record names")
     for image in images:

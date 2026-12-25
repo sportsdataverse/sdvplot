@@ -170,7 +170,7 @@ def test_other_libraries_save_through_their_own_function(plt, tmp_path):
     alt, px, p9 = (pytest.importorskip(m) for m in ("altair", "plotly.express", "plotnine"))
     figs = {
         "altair.html": alt.Chart(EPA).mark_bar().encode(x="posteam", y="epa_per_play"),
-        "plotly.html": px.bar(EPA, x="posteam", y="epa_per_play"),
+        "plotly.html": px.bar(x=EPA["posteam"].to_list(), y=EPA["epa_per_play"].to_list()),
         "plotnine.png": p9.ggplot(EPA, p9.aes("posteam", "epa_per_play")) + p9.geom_col(),
         "axes.svg": _bars(plt).axes[0],
         "function.txt": lambda path: path.write_text(record.caption, encoding="utf-8"),
@@ -205,3 +205,43 @@ def test_bad_arguments_are_refused(plt, tmp_path):
         with pytest.raises(ValueError, match="must name an image, such as a.png"):
             sdvplot.save_figure(_bars(plt), tmp_path / name, record)
     assert [p for p in tmp_path.iterdir() if p.is_file()] == []
+
+
+def test_an_image_never_takes_the_name_of_the_record_or_the_rows(plt, tmp_path):
+    record = sdvplot.figure_record(EPA, **FACTS)
+    for path, formats in (("a.png", "fig.json"), ("a.png", ["pdf", ".rows.csv"]), ("a.png", "ROWS.csv")):
+        with pytest.raises(ValueError, match="record or rows file"):
+            sdvplot.save_figure(_bars(plt), tmp_path / path, record, formats=formats)
+    assert [p for p in tmp_path.iterdir() if p.is_file()] == []
+
+
+@pytest.mark.parametrize("damage", ["delete", "break"])
+def test_rows_false_removes_the_rows_even_when_the_old_record_is_unreadable(plt, tmp_path, damage):
+    record = sdvplot.figure_record(EPA, **FACTS)
+    path = sdvplot.save_figure(_bars(plt), tmp_path / "a.png", record)
+    if damage == "delete":
+        path.unlink()
+    else:
+        path.write_text("{", encoding="utf-8")
+    sdvplot.save_figure(_bars(plt), tmp_path / "a.png", record, rows=False)
+    assert not (tmp_path / "a.rows.csv").exists()
+    assert sdvplot.check_figure(tmp_path / "a.png", EPA) == []
+
+
+def test_a_damaged_record_is_a_problem_not_an_error(plt, tmp_path):
+    path = sdvplot.save_figure(_bars(plt), tmp_path / "a.png", sdvplot.figure_record(EPA, **FACTS))
+    good = json.loads(path.read_text(encoding="utf-8"))
+    image = good["images"][0]
+    for change in (
+        {"images": []},
+        {"images": None},
+        {"images": 3},
+        {"images": "a.png"},
+        {"images": [image, "a.png"]},
+        {"images": [{**image, "file": "a\0.png"}]},
+        {"rows_file": "a\0.csv"},
+    ):
+        path.write_text(json.dumps({**good, **change}), encoding="utf-8")
+        assert sdvplot.check_figure(path), change
+    path.write_text(json.dumps({k: v for k, v in good.items() if k != "images"}), encoding="utf-8")
+    assert sdvplot.check_figure(path) == ["a.fig.json does not list its images as it should"]

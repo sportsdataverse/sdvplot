@@ -36,7 +36,7 @@ every save unless you fix its date (and an SVG's ``svg.hashsalt``), so its recor
 | `path` | `str \| pathlib.Path` | Where to save the image; its suffix is the format. The folder is made when it is missing. |
 | `record` | `sdvplot._figures.FigureRecord` | What ``figure_record`` returned for the rows plotted. |
 | `formats` | `str \| collections.abc.Sequence[str]` | More formats to save beside ``path``, such as ``["pdf"]``. |
-| `rows` | `bool` | Also write the rows. Pass False for data you may not share: the record then keeps their fingerprint only, and a rows file an earlier save wrote is removed. |
+| `rows` | `bool` | Also write the rows. Pass False for data you may not share: the record then keeps their fingerprint only, and a ``.rows.csv`` beside the image is removed. |
 | `**kwargs` | `Any` | Passed to the library's own save function (``dpi=300``). |
 
 ## Returns
@@ -46,7 +46,7 @@ every save unless you fix its date (and an SVG's ``svg.hashsalt``), so its recor
 ## Raises
 
 - `TypeError`: If ``record`` is not what ``figure_record`` returns.
-- `ValueError`: If ``path`` has no suffix, or is a ``.fig.json`` record.
+- `ValueError`: If ``path`` has no suffix, or an image would take the name of the record or the rows file.
 - `UnsupportedTargetError`: (a TypeError) If ``fig`` is an object sdvplot does not know how to save.
 
 ## Example
