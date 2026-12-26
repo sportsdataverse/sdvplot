@@ -73,8 +73,7 @@ clubs = pwhl.pwhl_teams(season=SEASON).with_columns(new=~pl.col("team_id").is_in
 fig, axes = plt.subplots(2, 8, figsize=(10, 3.4))
 for ax, club in zip(axes.flat, clubs.iter_rows(named=True), strict=False):
     ax.imshow(sdvplot.logo_image(club["team_id"], "pwhl", size=200))
-    nickname = "" if club["team_nickname"] == "PWHL" else club["team_nickname"]  # the new clubs have no name yet
-    ax.set_title(f"{club['team_label']}\n{nickname}", fontsize=8)
+    ax.set_title(f"{club['team_label']}\n{club['team_nickname']}", fontsize=8)
 for ax in axes.flat:
     ax.axis("off")
 fig.suptitle("The PWHL's eight 2025-26 clubs (top) and four 2026-27 additions", fontweight="bold")
@@ -368,8 +367,7 @@ playoffs = schedule.filter(pl.col("game_type") == "playoffs").drop(
 )  # "Wed, May 20": no year, so use the ISO date
 last = playoffs.join(dates, on="game_id").sort("game_date").row(-1, named=True)
 game = pbp.filter((pl.col("game_id") == last["game_id"]) & pl.col("event").is_in(["shot", "goal"]))
-# The schedule uses numeric team ids and the play-by-play stores them as strings.
-home_id, away_id = str(last["home_team_id"]), str(last["away_team_id"])
+home_id, away_id = last["home_team_id"], last["away_team_id"]
 assert set(game["team_id"]) == {home_id, away_id}
 score = f"{last['away_team']} {last['away_score']}, {last['home_team']} {last['home_score']}"
 
