@@ -664,7 +664,7 @@ def add_bins(
     x: Any,
     y: Any,
     *,
-    shape: BinShape = "hex",
+    shape: BinShape | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -677,7 +677,7 @@ def add_bins(
     opacity: float = 1.0,
     link: Any = None,
 ) -> Any:
-    """Layer hexagonal or square bins, colored by count or weight, onto an Altair chart.
+    """Layer square or hexagonal bins, colored by count or weight, onto an Altair chart.
 
     The cells are ``sdvplot.binner``'s, in data units, drawn as one ``area`` mark split by cell (``detail``): a
     pointy-top hexagon and a square are both x-monotone, so each is the band between its top and bottom edges, on the
@@ -696,10 +696,11 @@ def add_bins(
         target: An Altair ``Chart`` or ``LayerChart``.
         x: The points' x values, in the chart's x units.
         y: The points' y values.
-        shape: ``"hex"`` (the default) or ``"square"``.
-        radius: The hexagon's circumradius, in data units; for squares, with ``equal_area=True``.
-        side: The square's side (``shape="square"``).
-        equal_area: Squares of a radius-``radius`` hexagon's area.
+        shape: ``"square"`` (the default) or ``"hex"``.
+        radius: The hexagon's circumradius, in data units; for squares, in place of ``side``, the
+            circumradius of the hexagon whose area each square has.
+        side: The square's side, in data units.
+        equal_area: Insists that squares are sized by ``radius``; giving ``radius`` is enough.
         weights: Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``.
         origin: The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the
             basket's coordinates.
@@ -732,12 +733,12 @@ def add_bins(
 
             # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
             shots = pl.DataFrame({"x": [0, -1, -44], "y": [0, 7, 252]})
-            bins = sdvplot.binner(shape="square", side=15).bins(shots["x"], shots["y"])
+            bins = sdvplot.binner(side=15).bins(shots["x"], shots["y"])
             shots = shots.with_columns(bin_id=pl.Series(sdvplot.bin_ids(bins, shots.height)))
             points = alt.Chart(shots).mark_circle().encode(
                 x="x:Q", y="y:Q", opacity=alt.condition(alt.param("sdvplot_bins"), alt.value(1), alt.value(0.2))
             )
-            chart = add_bins(points, shots["x"], shots["y"], shape="square", side=15, opacity=0.6)
+            chart = add_bins(points, shots["x"], shots["y"], side=15, opacity=0.6)
 
     See Also:
         sdvplot.binner: https://sdvplot.sportsdataverse.org/docs/reference/binner ;
@@ -762,7 +763,7 @@ def add_bins(
     # cell_points' vertex order, as pairs of vertices on one vertical, left to right: a pointy-top hexagon's left side
     # (5, 4), its top and bottom (0, 3) and right side (1, 2); a square's left (0, 3) and right (1, 2). Each pair is
     # the area's band at that x. By index, not by x value: a hexagon's two side vertices differ in the last bit.
-    bands = [(5, 4), (0, 3), (1, 2)] if shape == "hex" else [(0, 3), (1, 2)]
+    bands = [(5, 4), (0, 3), (1, 2)] if len(polygons[0]) == 6 else [(0, 3), (1, 2)]
     rows = []
     for b, poly in zip(bins, polygons, strict=True):
         for i, j in bands:

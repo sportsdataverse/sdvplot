@@ -353,7 +353,7 @@ def add_bins(
     x: Any,
     y: Any,
     *,
-    shape: BinShape = "hex",
+    shape: BinShape | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -367,7 +367,7 @@ def add_bins(
     alpha: float = 1.0,
     link: Any = None,
 ) -> Any:
-    """Draw hexagonal or square bins, colored by count or weight, as one ``patches`` glyph on a Bokeh figure.
+    """Draw square or hexagonal bins, colored by count or weight, as one ``patches`` glyph on a Bokeh figure.
 
     The cells are ``sdvplot.binner``'s, in data units. The glyph (named ``"sdvplot_bins"``) has its own
     ``ColumnDataSource``, one row per cell: ``xs``/``ys`` (the polygon), ``x``/``y`` (the centre), ``count``,
@@ -383,10 +383,11 @@ def add_bins(
         target: A ``bokeh.plotting`` figure.
         x: The points' x values, in data units.
         y: The points' y values.
-        shape: ``"hex"`` (the default) or ``"square"``.
-        radius: The hexagon's circumradius, in data units; for squares, with ``equal_area=True``.
-        side: The square's side (``shape="square"``).
-        equal_area: Squares of a radius-``radius`` hexagon's area.
+        shape: ``"square"`` (the default) or ``"hex"``.
+        radius: The hexagon's circumradius, in data units; for squares, in place of ``side``, the
+            circumradius of the hexagon whose area each square has.
+        side: The square's side, in data units.
+        equal_area: Insists that squares are sized by ``radius``; giving ``radius`` is enough.
         ids: Optional link ids, one per point (default the row number); see ``sdvplot.hexbin``.
         weights: Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``.
         origin: The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the
@@ -423,7 +424,7 @@ def add_bins(
             shots = ColumnDataSource({"x": [0, -1, -44], "y": [0, 7, 252]})
             p = figure(tools="tap,box_select,reset", frame_height=300)
             p.scatter("x", "y", source=shots)
-            add_bins(p, shots.data["x"], shots.data["y"], shape="square", side=15, alpha=0.6, link=shots)
+            add_bins(p, shots.data["x"], shots.data["y"], side=15, alpha=0.6, link=shots)
 
     See Also:
         sdvplot.binner: https://sdvplot.sportsdataverse.org/docs/reference/binner ;

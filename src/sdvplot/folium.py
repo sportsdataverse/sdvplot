@@ -311,7 +311,7 @@ def add_bins(
     x: Any,
     y: Any,
     *,
-    shape: BinShape = "hex",
+    shape: BinShape | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -323,7 +323,7 @@ def add_bins(
     palette: Any = "viridis",
     opacity: float = 0.7,
 ) -> Any:
-    """Hexagonal or square bins, colored by count or weight, as one GeoJSON layer of polygons on a folium map.
+    """Square or hexagonal bins, colored by count or weight, as one GeoJSON layer of polygons on a folium map.
 
     On a map ``x`` is longitude and ``y`` latitude, so the lattice is in degrees: ``radius``, ``side`` and ``origin``
     are degrees of longitude and latitude, not metres. Leaflet's Web Mercator stretches a degree of longitude less than
@@ -337,10 +337,11 @@ def add_bins(
         target: A ``folium.Map``.
         x: The points' longitudes, in degrees.
         y: The points' latitudes, in degrees.
-        shape: ``"hex"`` (the default) or ``"square"``.
-        radius: The hexagon's circumradius, in degrees; for squares, with ``equal_area=True``.
-        side: The square's side, in degrees (``shape="square"``).
-        equal_area: Squares of a radius-``radius`` hexagon's area.
+        shape: ``"square"`` (the default) or ``"hex"``.
+        radius: The hexagon's circumradius, in degrees; for squares, in place of ``side``, the
+            circumradius of the hexagon whose area each square has.
+        side: The square's side, in degrees.
+        equal_area: Insists that squares are sized by ``radius``; giving ``radius`` is enough.
         weights: Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``.
         origin: The point a cell centre falls on, ``(longitude, latitude)`` (default ``(0.0, 0.0)``): as a
             hoop-centred lattice puts origin at the basket's coordinates.
@@ -370,10 +371,10 @@ def add_bins(
             import folium
             from sdvplot.folium import add_bins
 
-            # three stadiums' longitudes and latitudes: two in New Jersey share a half-degree hexagon
+            # three stadiums' longitudes and latitudes: two in New Jersey share a half-degree square
             lon, lat = [-74.074, -74.07, -71.264], [40.813, 40.81, 42.091]
             m = folium.Map(location=[41.5, -72.5], zoom_start=6)
-            add_bins(m, lon, lat, radius=0.5)
+            add_bins(m, lon, lat, side=0.5)
 
     See Also:
         sdvplot.binner: https://sdvplot.sportsdataverse.org/docs/reference/binner ;

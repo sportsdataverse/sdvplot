@@ -10,7 +10,7 @@ The pygal adapter: logos, wordmarks and headshots on pygal XY charts, plus team 
 
 | Name | What it is |
 |---|---|
-| [add_bins](#add_bins) | Hexagonal or square bins, colored by count or weight, as SVG polygons on a pygal XY chart. |
+| [add_bins](#add_bins) | Square or hexagonal bins, colored by count or weight, as SVG polygons on a pygal XY chart. |
 | [add_headshots](#add_headshots) | Draw each player's headshot centred on its (x, y) point of a pygal XY chart, in every render of the chart. |
 | [add_logos](#add_logos) | Draw each team's logo centred on its (x, y) point of a pygal XY chart, in every render of the chart. |
 | [add_wordmarks](#add_wordmarks) | Draw each team's wordmark centred on its (x, y) point of a pygal XY chart, in every render of the chart. |
@@ -27,7 +27,7 @@ add_bins(
     x: Any,
     y: Any,
     *,
-    shape: Literal['hex', 'square'] = 'hex',
+    shape: Literal['hex', 'square'] | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -44,7 +44,7 @@ add_bins(
 
 </div>
 
-Hexagonal or square bins, colored by count or weight, as SVG polygons on a pygal XY chart.
+Square or hexagonal bins, colored by count or weight, as SVG polygons on a pygal XY chart.
 
 As the marks: ``add_bins`` records the cells on the chart and one xml filter (``chart.add_xml_filter``) draws them
 at each render, through ``chart.view``, pygal's own projection, so each vertex sits where pygal would draw that
@@ -59,10 +59,10 @@ point. The cells go under pygal's series, clipped to the plot area; each is a ``
 | `chart` | `Any` | A pygal XY-family chart (``pygal.XY``, ``DateTimeLine``, ...). |
 | `x` | `Any` | The points' x values, in the chart's x units. |
 | `y` | `Any` | The points' y values. |
-| `shape` | `Literal['hex', 'square']` | ``"hex"`` (the default) or ``"square"``. |
-| `radius` | `float \| None` | The hexagon's circumradius, in data units; for squares, with ``equal_area=True``. |
-| `side` | `float \| None` | The square's side (``shape="square"``). |
-| `equal_area` | `bool` | Squares of a radius-``radius`` hexagon's area. |
+| `shape` | `Literal['hex', 'square'] \| None` | ``"square"`` (the default) or ``"hex"``. |
+| `radius` | `float \| None` | The hexagon's circumradius, in data units; for squares, in place of ``side``, the circumradius of the hexagon whose area each square has. |
+| `side` | `float \| None` | The square's side, in data units. |
+| `equal_area` | `bool` | Insists that squares are sized by ``radius``; giving ``radius`` is enough. |
 | `weights` | `Any` | Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``. |
 | `origin` | `tuple[float, float]` | The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the basket's coordinates. |
 | `value` | `Literal['count', 'weight']` | What the fill encodes: ``"count"`` (the default, the points in each cell) or ``"weight"`` (the sum of their ``weights``). |
@@ -92,7 +92,7 @@ from sdvplot.pygal import add_bins
 x, y = [0, -1, -44], [0, 7, 252]
 chart = pygal.XY(stroke=False)
 chart.add("shots", list(zip(x, y)))
-add_bins(chart, x, y, shape="square", side=15, opacity=0.7)
+add_bins(chart, x, y, side=15, opacity=0.7)
 svg = chart.render()
 ```
 

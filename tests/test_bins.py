@@ -26,7 +26,12 @@ def _binner(options):
 @pytest.mark.parametrize("lattice", FIXTURE["lattices"], ids=lambda la: json.dumps(la["options"]))
 def test_bins_equal_sdvplot_js_on_real_shots(lattice):
     b = _binner(lattice["options"])
-    assert (b.shape, b.size, b.lattice) == (lattice["shape"], lattice["size"], lattice["lattice"])
+    assert (b.shape, b.size, b.lattice) == (
+        lattice["shape"],
+        lattice["size"],
+        {"shape": lattice["shape"], **lattice["lattice"]},
+    )
+    assert sdvplot.binner(**b.lattice) == b  # the record gives the lattice back
     bins = b.bins(X, Y)
     # same cells, same first-seen order, same centres to the bit, same points in the same order, same ids
     assert [[c.x, c.y, list(c.rows)] for c in bins] == lattice["bins"]
@@ -37,7 +42,7 @@ def test_bins_equal_sdvplot_js_on_real_shots(lattice):
 @pytest.mark.parametrize(
     ("kwargs", "first_ids"),
     [  # the data-sdv-id sdvplot-js stamps on the first three cells of the 2000 real shots (Node 24, sdvplot-js fffc941)
-        ({"radius": 10}, ["-225.16660498395402,0", "233.8268590217984,-15", "121.2435565298214,0"]),
+        ({"shape": "hex", "radius": 10}, ["-225.16660498395402,0", "233.8268590217984,-15", "121.2435565298214,0"]),
         ({"shape": "square", "side": 10}, ["-230,0", "230,-10", "110,0"]),
         (
             {"shape": "square", "radius": 10, "equal_area": True},
@@ -111,13 +116,15 @@ def test_the_js_number_format_of_an_id():
     ("kwargs", "match"),
     [
         ({"shape": "tri", "radius": 1}, 'shape must be "hex" or "square"'),
-        ({"radius": 0}, "radius must be a finite number > 0"),
-        ({"radius": math.inf}, "radius must be a finite number > 0"),
-        ({"radius": True}, "radius must be a finite number > 0"),
-        ({"side": 1}, "hex takes radius only"),
-        ({"radius": 1, "equal_area": True}, "hex takes radius only"),
-        ({"shape": "square", "radius": 1}, "needs side, or radius with equal_area=True"),
-        ({"shape": "square"}, "needs side, or radius with equal_area=True"),
+        ({"shape": "hex", "radius": 0}, "radius must be a finite number > 0"),
+        ({"shape": "hex", "radius": math.inf}, "radius must be a finite number > 0"),
+        ({"shape": "hex", "radius": True}, "radius must be a finite number > 0"),
+        ({"shape": "hex", "side": 1}, "hex takes radius only"),
+        ({"shape": "hex", "radius": 1, "equal_area": True}, "hex takes radius only"),
+        ({}, "needs side, or radius"),
+        ({"shape": "square"}, "needs side, or radius"),
+        ({"side": 1, "equal_area": True}, "takes radius, not side"),
+        ({"side": 1, "radius": 1}, "not both"),
         ({"shape": "square", "side": 1, "radius": 1}, "not both"),
         ({"shape": "square", "side": -1}, "side must be a finite number > 0"),
     ],
@@ -125,6 +132,20 @@ def test_the_js_number_format_of_an_id():
 def test_binner_rejects_options_that_name_no_lattice(kwargs, match):
     with pytest.raises(InputError, match=match):
         sdvplot.binner(**kwargs)
+
+
+def test_squares_are_the_default_shape():
+    assert (sdvplot.binner(side=10).shape, sdvplot.binner(side=10).size) == ("square", 10)
+    want = sdvplot.binner(shape="square", radius=10, equal_area=True)
+    assert want.size == pytest.approx(10 * math.sqrt(1.5 * math.sqrt(3)))
+    # radius alone drew hexagons up to 0.3.0: now the equal-area squares, with a warning that says so
+    with pytest.warns(sdvplot.SdvplotWarning, match='squares by default.*shape="hex"'):
+        got = sdvplot.binner(radius=10)
+    assert got.bins(X, Y) == want.bins(X, Y)
+    # no warning (they are errors in this suite) once the call says what it wants
+    assert sdvplot.binner(shape="square", radius=10).size == want.size
+    assert sdvplot.binner(radius=10, equal_area=True).size == want.size
+    assert sdvplot.binner(shape="hex", radius=10).shape == "hex"
 
 
 def test_mismatched_lengths_are_an_error():
@@ -271,7 +292,7 @@ def test_a_hexagon_in_altair_is_the_polygon_binner_draws():
     pytest.importorskip("altair")
     import altair as alt
 
-    chart = sdvplot.add_bins(alt.Chart().mark_point(), [0], [0], radius=10)
+    chart = sdvplot.add_bins(alt.Chart().mark_point(), [0], [0], shape="hex", radius=10)
     rows = chart.layer[-1].data.values
     w = 10 * math.sin(math.pi / 3)
     got = [v for r in rows for v in (r["sdvplot_x"], r["sdvplot_y"], r["sdvplot_y2"])]
@@ -284,7 +305,7 @@ def test_add_bins_on_a_library_without_bins_is_an_unsupported_target():
     from great_tables import GT
 
     with pytest.raises(UnsupportedTargetError, match="has no add_bins"):
-        sdvplot.add_bins(GT(pl.DataFrame({"a": [1]})), [0], [0], radius=1)
+        sdvplot.add_bins(GT(pl.DataFrame({"a": [1]})), [0], [0], side=1)
 
 
 def test_ids_are_read_by_position_and_pandas_missing_values_are_skipped():
@@ -309,7 +330,7 @@ def test_an_equal_area_side_that_overflows_is_an_input_error():
         sdvplot.binner(shape="square", radius=1.5e308, equal_area=True)  # * 1.61 > 1.8e308
 
 
-@pytest.mark.parametrize("opts", [{"radius": 1e-12}, {"radius": 1e12}, {"shape": "square", "side": 1e-12}])
+@pytest.mark.parametrize("opts", [{"shape": "hex", "radius": 1e-12}, {"shape": "hex", "radius": 1e12}, {"side": 1e-12}])
 def test_altair_bands_hold_at_any_cell_size(opts):
     # by vertex index: rounding x to 9 places folded a 1e-12 hexagon's three bands into one
     alt = pytest.importorskip("altair")
@@ -332,10 +353,10 @@ def test_plotly_add_bins_keeps_existing_shapes_and_draws_on_the_named_axes():
     assert {(s.xref, s.yref) for s in fig.layout.shapes[1:]} == {("x2", "y2")}
     assert (fig.data[-1].xaxis, fig.data[-1].yaxis) == ("x2", "y2")
     one = go.Figure()
-    sdvplot.add_bins(one, SMALL_X, SMALL_Y, radius=15)
+    sdvplot.add_bins(one, SMALL_X, SMALL_Y, side=15)
     assert {(s.xref, s.yref) for s in one.layout.shapes} == {("x", "y")}  # what add_shape set by default
     with pytest.raises(ValueError, match="xref must name a x axis"):
-        sdvplot.add_bins(one, SMALL_X, SMALL_Y, radius=15, xref="y")
+        sdvplot.add_bins(one, SMALL_X, SMALL_Y, side=15, xref="y")
 
 
 # origin, weights, value, fill and min_count: the same names and meaning as sdvplotR's.
@@ -369,7 +390,10 @@ def test_origin_reaches_hexbin_squarebin_and_the_lattice_record():
         "side": 10.0,
         "origin": HOOP,
     }
-    assert sdvplot.binner(radius=10).lattice == {"radius": 10.0}  # the default (0, 0) leaves the record as it was
+    assert sdvplot.binner(shape="hex", radius=10).lattice == {
+        "shape": "hex",
+        "radius": 10.0,
+    }  # no origin at the default (0, 0)
     for bad in [(1,), (1, 2, 3), (0, math.nan), (True, 0), "ab", None]:
         with pytest.raises(InputError, match="origin"):
             sdvplot.hexbin([0], [0], radius=10, origin=bad)
@@ -386,7 +410,7 @@ def test_weights_sum_per_bin_and_default_to_the_count():
     # a missing or non-finite weight counts 0 and the point stays in its bin
     bins = sdvplot.squarebin(x, y, side=10, weights=[None, math.nan, math.inf, 2, -math.inf])
     assert [(c.count, c.weight) for c in bins] == [(3, 0.0), (2, 2.0)]
-    assert sdvplot.binner(radius=10).bins(x, y, weights=[1] * 5)[0].weight == 3.0
+    assert sdvplot.binner(shape="hex", radius=10).bins(x, y, weights=[1] * 5)[0].weight == 3.0
     with pytest.raises(ValueError, match="weights must be >= 0"):
         sdvplot.hexbin(x, y, radius=10, weights=[1, 1, -1, 1, 1])
     with pytest.raises(ValueError, match="weights must be numbers"):
@@ -463,7 +487,7 @@ def test_default_fill_leaves_a_gap_between_squares_and_tiles_hexagons():
         plt.close(fig)
     for bad in [0, -0.5, 1.5, math.nan, True, "big"]:
         with pytest.raises(InputError, match="fill"):
-            sdvplot.add_bins(plt.subplots()[1], SMALL_X, SMALL_Y, radius=15, fill=bad)
+            sdvplot.add_bins(plt.subplots()[1], SMALL_X, SMALL_Y, side=15, fill=bad)
     plt.close("all")
 
 
@@ -594,7 +618,7 @@ def test_plotly_link_script_maps_each_cell_to_its_points_trace_rows():
 
     fig = go.Figure(go.Scatter(x=SMALL_X, y=SMALL_Y, mode="markers"))
     fig.add_trace(go.Scatter(x=[0], y=[0]))  # another trace between them
-    sdvplot.add_bins(fig, SMALL_X, SMALL_Y, radius=15)
+    sdvplot.add_bins(fig, SMALL_X, SMALL_Y, shape="hex", radius=15)
     bins = sdvplot.hexbin(SMALL_X, SMALL_Y, radius=15)
     script = link_script(fig)
     assert "var BINS = 2, POINTS = 0;" in script and '"{plot_id}"' in script
@@ -611,7 +635,7 @@ def test_plotly_link_script_maps_each_cell_to_its_points_trace_rows():
     # ids: a points trace's customdata are the ids add_bins was given, matched as strings
     sid = [f"s{i}" for i in range(len(SMALL_X))][::-1]
     fig2 = go.Figure(go.Scatter(x=SMALL_X[::-1], y=SMALL_Y[::-1], customdata=sid, mode="markers"))
-    sdvplot.add_bins(fig2, SMALL_X, SMALL_Y, radius=15, ids=[f"s{i}" for i in range(len(SMALL_X))])
+    sdvplot.add_bins(fig2, SMALL_X, SMALL_Y, shape="hex", radius=15, ids=[f"s{i}" for i in range(len(SMALL_X))])
     n = len(SMALL_X)
     cells = [sorted(n - 1 - r for r in c.rows) for c in bins]  # the points trace is reversed
     assert f"var CELLS = {json.dumps(cells, separators=(',', ':'))};" in link_script(fig2)
@@ -620,7 +644,7 @@ def test_plotly_link_script_maps_each_cell_to_its_points_trace_rows():
     for extra in ((), ([0.5] * n,)):
         custom = np.column_stack([sid, *extra]) if extra else np.array(sid).reshape(-1, 1)
         fig3 = go.Figure(go.Scatter(x=SMALL_X[::-1], y=SMALL_Y[::-1], customdata=custom, mode="markers"))
-        sdvplot.add_bins(fig3, SMALL_X, SMALL_Y, radius=15, ids=[f"s{i}" for i in range(n)])
+        sdvplot.add_bins(fig3, SMALL_X, SMALL_Y, shape="hex", radius=15, ids=[f"s{i}" for i in range(n)])
         assert f"var CELLS = {json.dumps(cells, separators=(',', ':'))};" in link_script(fig3)
     with pytest.raises(ValueError, match="no add_bins trace"):
         link_script(go.Figure(go.Scatter(x=[0], y=[0])))
@@ -643,7 +667,7 @@ def test_plotly_link_script_behaves_in_a_js_engine():
         pytest.skip("needs node")
     x, y = [0, 1, 40, 41, 80], [0, 1, 40, 41, 80]
     fig = go.Figure(go.Scatter(x=x, y=y, mode="markers"))
-    sdvplot.add_bins(fig, x, y, radius=10)  # cells [0, 1], [2, 3], [4]
+    sdvplot.add_bins(fig, x, y, shape="hex", radius=10)  # cells [0, 1], [2, 3], [4]
     script = link_script(fig).replace("{plot_id}", "plot")
     harness = f"""
 const handlers = {{}}, calls = [];

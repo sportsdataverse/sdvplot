@@ -14,7 +14,7 @@ add_bins(target: Any, *args: Any, **kwargs: Any) -> Any
 
 </div>
 
-Draw hexagonal or square bins, colored by count or weight, on a plot of any library that has a binned form.
+Draw square or hexagonal bins, colored by count or weight, on a plot of any library that has a binned form.
 
 Routes to the adapter's ``add_bins``: matplotlib (a ``PolyCollection``), plotnine (a ``geom_polygon`` layer),
 Plotly (path shapes plus a selectable trace; ``sdvplot.plotly.link_script`` links it in static HTML), Bokeh (a
@@ -30,7 +30,7 @@ cells link to points and tables.
 |---|---|
 | `target` | The plot object. Its type picks the adapter. |
 | `*args` | Passed to the adapter: ``x`` and ``y``, the points' coordinates in the plot's data units. |
-| `**kwargs` | Passed to the adapter: ``shape`` (``"hex"`` or ``"square"``), ``radius``, ``side``, ``equal_area``, ``origin`` (as ``sdvplot.binner``: ``origin`` is the point a cell centre falls on, a hoop-centred lattice with origin = the basket's coordinates), ``weights`` (one per point, each bin's ``weight``), ``value`` (``"count"`` or ``"weight"``, what the fill encodes), ``fill`` (the drawn cell's size as a fraction of the lattice cell: 0.88 for squares, 1.0 for hexagons by default), ``min_count`` (cells with fewer points are not drawn; ``min_count=2`` drops single attempts from a shot chart), and the adapter's own styling and linking options. |
+| `**kwargs` | Passed to the adapter: ``shape`` (``"square"``, the default, or ``"hex"``), ``side``, ``radius``, ``equal_area``, ``origin`` (as ``sdvplot.binner``: ``origin`` is the point a cell centre falls on, a hoop-centred lattice with origin = the basket's coordinates), ``weights`` (one per point, each bin's ``weight``), ``value`` (``"count"`` or ``"weight"``, what the fill encodes), ``fill`` (the drawn cell's size as a fraction of the lattice cell: 0.88 for squares, 1.0 for hexagons by default), ``min_count`` (cells with fewer points are not drawn; ``min_count=2`` drops single attempts from a shot chart), and the adapter's own styling and linking options. |
 
 ## Returns
 
@@ -51,7 +51,7 @@ import sdvplot
 
 # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
 fig, ax = plt.subplots()
-sdvplot.add_bins(ax, [0, -1, -44], [0, 7, 252], shape="square", side=15, cmap="Blues")
+sdvplot.add_bins(ax, [0, -1, -44], [0, 7, 252], side=15, cmap="Blues")
 ```
 
 ## See also
