@@ -73,8 +73,7 @@ clubs = pwhl.pwhl_teams(season=SEASON).with_columns(new=~pl.col("team_id").is_in
 fig, axes = plt.subplots(2, 8, figsize=(10, 3.4))
 for ax, club in zip(axes.flat, clubs.iter_rows(named=True), strict=False):
     ax.imshow(sdvplot.logo_image(club["team_id"], "pwhl", size=200))
-    nickname = "" if club["team_nickname"] == "PWHL" else club["team_nickname"]  # the new clubs have no name yet
-    ax.set_title(f"{club['team_label']}\n{nickname}", fontsize=8)
+    ax.set_title(f"{club['team_label']}\n{club['team_nickname']}", fontsize=8)
 for ax in axes.flat:
     ax.axis("off")
 fig.suptitle("The PWHL's eight 2025-26 clubs (top) and four 2026-27 additions", fontweight="bold")
