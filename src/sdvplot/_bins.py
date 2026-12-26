@@ -371,8 +371,8 @@ def binner(
 
     Returns:
         Binner: ``shape``, ``size`` (the circumradius, or the side), ``origin``, ``lattice`` (the resolved options:
-        ``{"shape": "hex", "radius": r}`` or ``{"shape": "square", "side": s}``, plus ``"origin"`` when it is not (0, 0)),
-        ``bins(x, y, *, ids=None, weights=None)`` (as ``hexbin`` / ``squarebin``) and ``cell_points(size=None)``.
+        ``{"shape": "hex", "radius": r}`` or ``{"shape": "square", "side": s}``, plus ``"origin"`` when it is not
+        (0, 0)), ``bins(x, y, *, ids=None, weights=None)`` (as ``hexbin`` / ``squarebin``) and ``cell_points(size=None)``.
 
     Raises:
         InputError: If ``shape`` is not ``"hex"`` or ``"square"``, the size is missing or not a finite number > 0,
