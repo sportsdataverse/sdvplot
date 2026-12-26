@@ -368,8 +368,7 @@ playoffs = schedule.filter(pl.col("game_type") == "playoffs").drop(
 )  # "Wed, May 20": no year, so use the ISO date
 last = playoffs.join(dates, on="game_id").sort("game_date").row(-1, named=True)
 game = pbp.filter((pl.col("game_id") == last["game_id"]) & pl.col("event").is_in(["shot", "goal"]))
-# The schedule uses numeric team ids and the play-by-play stores them as strings.
-home_id, away_id = str(last["home_team_id"]), str(last["away_team_id"])
+home_id, away_id = last["home_team_id"], last["away_team_id"]
 assert set(game["team_id"]) == {home_id, away_id}
 score = f"{last['away_team']} {last['away_score']}, {last['home_team']} {last['home_score']}"
 
