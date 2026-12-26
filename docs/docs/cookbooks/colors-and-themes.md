@@ -385,8 +385,8 @@ print(sdvplot.palette("soccer", teams=["382"]) | {"382": "#6CABDD"})  # your own
 <div class="sdv-output">
 
 ```text
-7 leagues have a published color for every team
-61 leagues have none
+11 leagues have a published color for every team
+62 leagues have none
 ```
 
 ![png](colors-and-themes_files/colors-and-themes_19_1.png)
