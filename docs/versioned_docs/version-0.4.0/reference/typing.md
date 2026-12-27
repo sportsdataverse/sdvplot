@@ -13,6 +13,7 @@ Types for annotating code that calls sdvplot: the ``Literal`` aliases of its clo
 | [AxisMarkType](#axismarktype) | The values it accepts (a `Literal` alias). |
 | [BinShape](#binshape) | The values it accepts (a `Literal` alias). |
 | [BinValue](#binvalue) | The values it accepts (a `Literal` alias). |
+| [Clip](#clip) | The values it accepts (a `Literal` alias). |
 | [HeadshotIdSystem](#headshotidsystem) | The values it accepts (a `Literal` alias). |
 | [IdSystem](#idsystem) | The values it accepts (a `Literal` alias). |
 | [MarkType](#marktype) | The values it accepts (a `Literal` alias). |
@@ -44,6 +45,16 @@ BinShape = Literal['hex', 'square']
 
 ```python
 BinValue = Literal['count', 'weight']
+```
+
+</div>
+
+## Clip
+
+<div class="sdv-signature">
+
+```python
+Clip = Literal['none', 'circle']
 ```
 
 </div>

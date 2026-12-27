@@ -36,10 +36,11 @@ with requires_extra("plotnine"):
 
 from sdvplot import _tiers
 from sdvplot._bins import _cells, _values
+from sdvplot._circle import circles
 from sdvplot._colors import _column, team_colors
 from sdvplot._placement import Placement, _warn_skipped, check_alpha, check_height, check_kind, place, place_images
 from sdvplot._resolve import _seasons, _unpack
-from sdvplot._types import AxisMarkType, BinShape, BinValue, IdSystem, Which
+from sdvplot._types import AxisMarkType, BinShape, BinValue, Clip, IdSystem, Which
 from sdvplot.matplotlib import (
     _add_title_image,
     _align,
@@ -114,8 +115,12 @@ class _geom_sdv_marks(geom):
         p = self.params
         # the season= parameter, else the season aesthetic (a column, so each panel's copy of a row keeps its season)
         season = p["season"] if p["season"] is not None or "season" not in data else data["season"].tolist()
+        clip = {} if warn else self._clip(data)  # setup_data warns before the fill scale has made colors of its values
         return place(x, y, data[self._id_aes].tolist(), league=p["league"], season=season, kind=self._kind,
-                     variant=p["variant"], id_system=p["id_system"], _warn=warn)  # fmt: skip
+                     variant=p["variant"], id_system=p["id_system"], _warn=warn, **clip)  # fmt: skip
+
+    def _clip(self, data: pd.DataFrame) -> dict[str, Any]:
+        return {}  # only headshots are clipped
 
     def setup_data(self, data: pd.DataFrame) -> pd.DataFrame:
         """Once per layer and render: place every panel's rows together, so an unknown team or a missing mark warns
@@ -231,11 +236,16 @@ class geom_sdv_headshots(_geom_sdv_marks):
     """Player headshots at (x, y), as a plotnine layer.
 
     Args:
-        mapping: ``aes(x=..., y=..., player_id=...)``.
+        mapping: ``aes(x=..., y=..., player_id=...)``, plus optional ``ring`` or ``fill`` with ``clip="circle"``: a
+            color per player for the ring and the tint behind the photo. ``ring`` is drawn as it is; ``fill`` goes
+            through the plot's fill scale, so ``aes(fill="team") + scale_fill_sdv(...)`` rings each player in the team's
+            color.
         data: The layer's data (pandas or polars), when not the plot's.
         **kwargs: ``league`` (required, e.g. "nfl"), ``height`` (a fraction of the panel height, in (0, 1],
             default 0.1), ``alpha`` (0 to 1), ``id_system`` ("espn", "gsis", "league" or a provider, as in
-            ``headshot_url``) and plotnine's layer arguments (``inherit_aes``, ...).
+            ``headshot_url``), ``clip`` ("none", or "circle" to clip the photo to a circle ``height`` tall that the head
+            fills), ``ring`` (one color for every player), ``ring_width`` (a fraction of the circle's diameter, in
+            [0, 0.5), default 0.03) and plotnine's layer arguments (``inherit_aes``, ...).
 
     Returns:
         geom: A plotnine layer to add with ``+``. Marks that cannot be placed (an unknown team, a missing mark) are
@@ -243,8 +253,9 @@ class geom_sdv_headshots(_geom_sdv_marks):
 
     Raises:
         TypeError: If ``league`` is missing.
-        InputError: (a ValueError) If ``height`` or ``alpha`` is out of range (when the layer is built); when the plot
-            is drawn, if ``league`` has no ESPN headshots or ``id_system`` is not valid for it.
+        InputError: (a ValueError) If ``height``, ``alpha`` or ``ring_width`` is out of range or ``clip`` is not "none"
+            or "circle" (when the layer is built); when the plot is drawn, if ``league`` has no ESPN headshots,
+            ``id_system`` is not valid for it, or a ring color is not a color or comes without ``clip="circle"``.
         OfflineError: When the plot is drawn, if a headshot, or with ``id_system="gsis"`` the nflverse player table, is
             neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
         UnsafeDownloadError: (an OSError) When the plot is drawn, if a download is refused: larger than the byte cap,
@@ -267,8 +278,21 @@ class geom_sdv_headshots(_geom_sdv_marks):
 
     _kind = "headshot"
     _id_aes = "player_id"
+    # ring's name is no scale's, so plotnine leaves its colors alone; fill's values reach draw_panel as colors
+    DEFAULT_AES: dict[str, Any] = {"season": None, "ring": None, "fill": None}
     REQUIRED_AES = {"x", "y", "player_id"}
-    DEFAULT_PARAMS = {**_MARK_PARAMS, "id_system": "espn"}
+    DEFAULT_PARAMS = {**_MARK_PARAMS, "id_system": "espn", "clip": "none", "ring_width": 0.03}
+
+    def __init__(self, mapping: Any = None, data: Any = None, **kwargs: Any) -> None:
+        circles(kwargs.get("clip", "none"), None, kwargs.get("ring_width", 0.03), 0)  # check them now
+        super().__init__(mapping, data, **kwargs)
+
+    def _clip(self, data: pd.DataFrame) -> dict[str, Any]:
+        # a fill inherited from the plot (a bar chart's, say) means nothing to a photo that is not clipped
+        names = ("ring", "fill") if self.params["clip"] == "circle" else ("ring",)
+        given = [c for c in names if c in data and data[c].notna().any()]
+        ring = data[given[0]].tolist() if given else None
+        return {"clip": self.params["clip"], "ring": ring, "ring_width": self.params["ring_width"]}
 
 
 class geom_from_path(_geom_sdv_marks):
@@ -610,6 +634,9 @@ def add_headshots(
     height: float = 0.1,
     alpha: float = 1,
     id_system: str = "espn",
+    clip: Clip = "none",
+    ring: Any = None,
+    ring_width: float = 0.03,
 ) -> ggplot:
     """A copy of the plot with each player's headshot at its (x, y).
 
@@ -623,6 +650,10 @@ def add_headshots(
         alpha: Opacity, 0 to 1.
         id_system: "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and
             WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``.
+        clip: "none" draws the photo as it is; "circle" clips it to a circle ``height`` tall that the head fills.
+        ring: With ``clip="circle"``, a color, or one per player (None for no ring), for a ring at the circle's edge and
+            a light tint of it behind the photo: ``sdvplot.team_colors("nfl", teams)``, for example.
+        ring_width: The ring's width as a fraction of the circle's diameter, in [0, 0.5). 0 leaves the tint alone.
 
     Returns:
         ggplot: A new plot with a ``geom_sdv_headshots`` layer.
@@ -630,8 +661,9 @@ def add_headshots(
     Raises:
         ValueError: If the inputs differ in length.
         UnsupportedTargetError: (a TypeError) If ``target`` is not a plotnine ggplot.
-        InputError: (a ValueError) If ``height`` or ``alpha`` is out of range; when the plot is drawn, if ``league`` has
-            no ESPN headshots or ``id_system`` is not valid for it.
+        InputError: (a ValueError) If ``height``, ``alpha`` or ``ring_width`` is out of range, ``clip`` is not "none" or
+            "circle", or ``ring`` is not a color or one per player, or is given without ``clip="circle"``; when the plot
+            is drawn, if ``league`` has no ESPN headshots or ``id_system`` is not valid for it.
         OfflineError: When the plot is drawn, if a headshot, or with ``id_system="gsis"`` the nflverse player table, is
             neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
         UnsafeDownloadError: (an OSError) When the plot is drawn, if a download is refused: larger than the byte cap,
@@ -652,9 +684,12 @@ def add_headshots(
         sdvplotR geom_nfl_headshots(): https://sdvplotR.sportsdataverse.org/ ;
         sdvplot.plotnine.geom_sdv_headshots: the layer this adds
     """
+    data = _frame(x, y, players, "player_id")
+    colors = [c.ring if c else None for c in circles(clip, ring, ring_width, len(data))]
+    data["ring"] = pd.Series(colors, dtype=object)
     layer = geom_sdv_headshots(
-        aes("x", "y", player_id="player_id"), data=_frame(x, y, players, "player_id"), inherit_aes=False,
-        league=league, height=height, alpha=alpha, id_system=id_system,
+        aes("x", "y", player_id="player_id", ring="ring"), data=data, inherit_aes=False,
+        league=league, height=height, alpha=alpha, id_system=id_system, clip=clip, ring_width=ring_width,
     )  # fmt: skip
     return _ggplot(target) + layer
 

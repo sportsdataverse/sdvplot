@@ -11,10 +11,12 @@ from sdvplot._errors import requires_extra
 with requires_extra("plottable"):
     from plottable import ColumnDefinition
 
+from sdvplot._circle import circles
 from sdvplot._contrast import contrast
 from sdvplot._placement import place
 from sdvplot._surface import _has_font
 from sdvplot._table_themes import _generic_family, table_theme_spec
+from sdvplot._types import Clip
 from sdvplot.matplotlib import _image
 
 __all__ = ["headshot_column", "logo_column", "plottable_sdv_theme"]
@@ -24,11 +26,11 @@ def __dir__() -> list[str]:  # dir() and tab completion show the public API only
     return list(__all__)
 
 
-def _cell(kind: str, league: str, season: Any, variant: str, id_system: str) -> Any:
+def _cell(kind: str, league: str, season: Any, variant: str, id_system: str, **circle: Any) -> Any:
     def draw(ax: Any, value: Any, **_: Any) -> None:
         ax.set_axis_off()
         placements = place([0.0], [0.0], [value], league=league, season=season, kind=kind, variant=variant,
-                           id_system=id_system)  # fmt: skip
+                           id_system=id_system, **circle)  # fmt: skip
         if placements:
             ax.imshow(_image(placements[0]))
             ax.set_aspect("equal")
@@ -100,7 +102,14 @@ def logo_column(
 
 
 def headshot_column(
-    name: str, *, league: str, id_system: str = "espn", **column_definition_kwargs: Any
+    name: str,
+    *,
+    league: str,
+    id_system: str = "espn",
+    clip: Clip = "none",
+    ring: str | None = None,
+    ring_width: float = 0.03,
+    **column_definition_kwargs: Any,
 ) -> ColumnDefinition:
     """A plottable column that shows each row's player as a headshot.
 
@@ -109,14 +118,19 @@ def headshot_column(
         league: The SDV league key, e.g. "nfl".
         id_system: "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and
             WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``.
+        clip: "none" draws the photo as it is; "circle" clips it to a circle the head fills.
+        ring: With ``clip="circle"``, a color for a ring at the circle's edge and a light tint of it behind the photo,
+            the same for every row.
+        ring_width: The ring's width as a fraction of the circle's diameter, in [0, 0.5). 0 leaves the tint alone.
         **column_definition_kwargs: Passed to ``plottable.ColumnDefinition``.
 
     Returns:
         plottable.ColumnDefinition: The column definition; an unknown id leaves its cell blank, with an SdvplotWarning.
 
     Raises:
-        InputError: (a ValueError) When the table is drawn, if ``league`` has no ESPN headshots or ``id_system`` is not
-            valid for it.
+        InputError: (a ValueError) If ``ring_width`` is out of range, ``clip`` is not "none" or "circle", or ``ring`` is
+            not a color or is given without ``clip="circle"``; when the table is drawn, if ``league`` has no ESPN
+            headshots or ``id_system`` is not valid for it.
         OfflineError: When the table is drawn, if a headshot, or with ``id_system="gsis"`` the nflverse player table, is
             neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
         UnsafeDownloadError: (an OSError) When the table is drawn, if a download is refused: larger than the byte cap,
@@ -143,7 +157,8 @@ def headshot_column(
         sdvplotR geom_nfl_headshots(): https://sdvplotR.sportsdataverse.org/ ;
         sdvplot.plottable.logo_column: the same with team logos
     """
-    draw = _cell("headshot", league, None, "default", id_system)
+    circles(clip, ring, ring_width, 1)  # check them now, not when the table is drawn
+    draw = _cell("headshot", league, None, "default", id_system, clip=clip, ring=ring, ring_width=ring_width)
     return ColumnDefinition(name=name, plot_fn=draw, **column_definition_kwargs)
 
 

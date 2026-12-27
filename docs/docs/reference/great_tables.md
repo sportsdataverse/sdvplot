@@ -115,6 +115,7 @@ add_headshots(
     height: Any = 30,
     locations: Any = None,
     id_system: str = 'espn',
+    clip: Literal['none', 'circle'] = 'none',
 ) -> great_tables.gt.GT
 ```
 
@@ -132,6 +133,7 @@ Show each cell's player id as the player's headshot in a great_tables table.
 | `height` | `Any` | The image height in pixels. |
 | `locations` | `Any` | Instead of the body of ``columns``: ``loc.body()``, ``loc.stub()`` or ``loc.row_groups()``, or a list of them (the locations great_tables' ``text_transform`` reaches). For marks in the column labels, use ``gt_sdv_cols_label``. |
 | `id_system` | `str` | "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``. |
+| `clip` | `Literal['none', 'circle']` | "none" shows the photo as it is; "circle" clips it to a circle ``height`` across, in CSS alone. |
 
 ### Returns
 
@@ -140,7 +142,7 @@ Show each cell's player id as the player's headshot in a great_tables table.
 ### Raises
 
 - `TypeError`: If ``gt`` is not a great_tables GT.
-- `InputError`: (a ValueError) If ``height`` is not a number of pixels of at least 1, ``league`` has no ESPN headshots, or ``id_system`` is not valid for ``league``.
+- `InputError`: (a ValueError) If ``height`` is not a number of pixels of at least 1, ``league`` has no ESPN headshots, ``id_system`` is not valid for ``league``, or ``clip`` is not "none" or "circle".
 - `ValueError`: If ``columns`` names a column the table lacks, or ``locations`` holds another location.
 - `OfflineError`: If ``id_system`` is "gsis" and the nflverse player table cannot be downloaded and no cached copy exists (a DownloadError, also an OSError, when GitHub answers with an error status).
 - `UnsafeDownloadError`: (an OSError) If ``id_system`` is "gsis" and the player table download is refused: larger than the byte cap, past the deadline, or redirected away from https.
@@ -2434,6 +2436,7 @@ gt_sdv_headshots(
     height: Any = 30,
     locations: Any = None,
     id_system: str = 'espn',
+    clip: Literal['none', 'circle'] = 'none',
 ) -> great_tables.gt.GT
 ```
 
@@ -2451,6 +2454,7 @@ Show each cell's player id as the player's headshot in a great_tables table.
 | `height` | `Any` | The image height in pixels. |
 | `locations` | `Any` | Instead of the body of ``columns``: ``loc.body()``, ``loc.stub()`` or ``loc.row_groups()``, or a list of them (the locations great_tables' ``text_transform`` reaches). For marks in the column labels, use ``gt_sdv_cols_label``. |
 | `id_system` | `str` | "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``. |
+| `clip` | `Literal['none', 'circle']` | "none" shows the photo as it is; "circle" clips it to a circle ``height`` across, in CSS alone. |
 
 ### Returns
 
@@ -2459,7 +2463,7 @@ Show each cell's player id as the player's headshot in a great_tables table.
 ### Raises
 
 - `TypeError`: If ``gt`` is not a great_tables GT.
-- `InputError`: (a ValueError) If ``height`` is not a number of pixels of at least 1, ``league`` has no ESPN headshots, or ``id_system`` is not valid for ``league``.
+- `InputError`: (a ValueError) If ``height`` is not a number of pixels of at least 1, ``league`` has no ESPN headshots, ``id_system`` is not valid for ``league``, or ``clip`` is not "none" or "circle".
 - `ValueError`: If ``columns`` names a column the table lacks, or ``locations`` holds another location.
 - `OfflineError`: If ``id_system`` is "gsis" and the nflverse player table cannot be downloaded and no cached copy exists (a DownloadError, also an OSError, when GitHub answers with an error status).
 - `UnsafeDownloadError`: (an OSError) If ``id_system`` is "gsis" and the player table download is refused: larger than the byte cap, past the deadline, or redirected away from https.

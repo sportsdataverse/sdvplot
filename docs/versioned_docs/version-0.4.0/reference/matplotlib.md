@@ -119,6 +119,9 @@ add_headshots(
     alpha: float = 1,
     zorder: float = 3,
     id_system: str = 'espn',
+    clip: Literal['none', 'circle'] = 'none',
+    ring: Any = None,
+    ring_width: float = 0.03,
     transform: Any = None,
 ) -> Any
 ```
@@ -141,6 +144,9 @@ Draw each player's headshot centred on its (x, y) point of a matplotlib or seabo
 | `zorder` | `float` | matplotlib drawing order. |
 | `id_system` | `str` | "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``. |
 | `transform` | `Any` | The coordinates x and y are in, when not the Axes' data: a Cartopy CRS such as ``ccrs.PlateCarree()`` (longitude/latitude, required on a GeoAxes) or a matplotlib Transform. A mark whose position falls outside the Axes is not drawn, whatever the transform. |
+| `clip` | `Literal['none', 'circle']` | "none" draws the photo as it is; "circle" clips it to a circle ``height`` tall that the head fills. |
+| `ring` | `Any` | With ``clip="circle"``, a color, or one per player (None for no ring), for a ring at the circle's edge and a light tint of it behind the photo: ``sdvplot.team_colors("nfl", teams)``, for example. |
+| `ring_width` | `float` | The ring's width as a fraction of the circle's diameter, in [0, 0.5). 0 leaves the tint alone. |
 
 ### Returns
 
@@ -148,7 +154,7 @@ Draw each player's headshot centred on its (x, y) point of a matplotlib or seabo
 
 ### Raises
 
-- `InputError`: (a ValueError) If ``height`` or ``alpha`` is out of range, ``league`` has no ESPN headshots, or ``id_system`` is not valid for ``league``.
+- `InputError`: (a ValueError) If ``height``, ``alpha`` or ``ring_width`` is out of range, ``league`` has no ESPN headshots, ``id_system`` is not valid for ``league``, ``clip`` is not "none" or "circle", or ``ring`` is not a color or one per player, or is given without ``clip="circle"``.
 - `ValueError`: If the inputs differ in length, the target has several Axes, or the target is a Cartopy GeoAxes and ``transform`` is None.
 - `UnsupportedTargetError`: (a TypeError) If ``target`` is not a matplotlib Axes, a Figure or a seaborn grid.
 - `OfflineError`: If a headshot, or with ``id_system="gsis"`` the nflverse player table, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).

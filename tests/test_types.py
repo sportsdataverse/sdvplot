@@ -12,11 +12,12 @@ import pytest
 
 from sdvplot import InputError, headshot_url
 from sdvplot._bins import SHAPES, VALUES
+from sdvplot._circle import CLIPS
 from sdvplot._colors import _COLUMNS
 from sdvplot._marks import MARK_TYPES
 from sdvplot._placement import KINDS
 from sdvplot._resolve import EXPLICIT_ONLY, PRIORITY
-from sdvplot._types import AxisMarkType, BinShape, BinValue, HeadshotIdSystem, IdSystem, MarkType, Which
+from sdvplot._types import AxisMarkType, BinShape, BinValue, Clip, HeadshotIdSystem, IdSystem, MarkType, Which
 
 
 def test_literals_match_the_runtime_vocabularies() -> None:
@@ -25,6 +26,7 @@ def test_literals_match_the_runtime_vocabularies() -> None:
     assert get_args(MarkType) == MARK_TYPES
     assert get_args(AxisMarkType) == KINDS
     assert get_args(BinShape) == SHAPES
+    assert get_args(Clip) == CLIPS
     assert get_args(BinValue) == VALUES
 
 

@@ -26,9 +26,10 @@ with requires_extra("mpl"):
 
 from sdvplot import _tiers
 from sdvplot._bins import _cells, _values
+from sdvplot._circle import Circle, round_image
 from sdvplot._images import MAX_SIZE, load_mark_image, load_path_image, load_url_image, logo_image
 from sdvplot._placement import Placement, _real, _warn_skipped, check_alpha, check_height, place, place_images
-from sdvplot._types import AxisMarkType, BinShape, BinValue
+from sdvplot._types import AxisMarkType, BinShape, BinValue, Clip
 
 _SUPPORTS_AXIS_LOGOS = True
 _MAX_IMAGE_HEIGHT = 512  # px handed to matplotlib: sharp at 0.25 of a 6-inch Axes at 300 dpi, small in PDF/SVG
@@ -97,7 +98,8 @@ def _target_axes(target: Any) -> Axes:
 
 def _image(p: Placement) -> np.ndarray:
     if p.mark is None:
-        return _rgba_array(load_url_image(p.url))
+        photo = load_url_image(p.url)
+        return _rgba_array(photo if p.circle is None else round_image(photo, p.circle))
     # decoded no bigger than drawn: half the archive is 4096 px (64 MiB each decoded); a wide mark keeps its full
     # height, up to the longest side sdvplot renders (a mark wider than 8:1 is drawn from a 4096 px decode)
     size = min(MAX_SIZE, round(_MAX_IMAGE_HEIGHT * max(1.0, p.aspect or 1.0)))
@@ -125,20 +127,20 @@ def _draw_placements(
     alpha: float = 1.0,
     zorder: float = 3,
     xycoords: Any = "data",
-    images: dict[str, np.ndarray] | None = None,
+    images: dict[tuple[str, Circle | None], np.ndarray] | None = None,
 ) -> list[AnnotationBbox]:
     """Draw each placement centred on its (x, y) in ``xycoords``, ``height`` of the Axes tall.
 
     A point outside the Axes is not drawn, whatever ``xycoords`` is (matplotlib only clips "data" by default).
-    ``images`` holds arrays already loaded, by url; the rest are loaded once each.
+    ``images`` holds arrays already loaded, by ``Placement.key``; the rest are loaded once each.
     """
     images = dict(images or {})
     boxes = []
     for p in placements:
-        if p.url not in images:
-            images[p.url] = _image(p)
+        if p.key not in images:
+            images[p.key] = _image(p)
         box = AnnotationBbox(
-            _AxesFractionImage(images[p.url], ax, height, alpha=alpha),
+            _AxesFractionImage(images[p.key], ax, height, alpha=alpha),
             (p.x, p.y),
             xycoords=xycoords,
             frameon=False,
@@ -167,11 +169,15 @@ def _add(
     zorder: float,
     id_system: str,
     transform: Any,
+    clip: str = "none",
+    ring: Any = None,
+    ring_width: float = 0.03,
 ) -> Any:
     h, a = check_height(height), check_alpha(alpha)
     ax = _target_axes(target)
     xycoords = _xycoords(ax, transform)
-    placements = place(x, y, teams, league=league, season=season, kind=kind, variant=variant, id_system=id_system)
+    placements = place(x, y, teams, league=league, season=season, kind=kind, variant=variant, id_system=id_system,
+                       clip=clip, ring=ring, ring_width=ring_width)  # fmt: skip
     _draw_placements(ax, placements, height=h, alpha=a, zorder=zorder, xycoords=xycoords)
     return target
 
@@ -334,6 +340,9 @@ def add_headshots(
     alpha: float = 1,
     zorder: float = 3,
     id_system: str = "espn",
+    clip: Clip = "none",
+    ring: Any = None,
+    ring_width: float = 0.03,
     transform: Any = None,
 ) -> Any:
     """Draw each player's headshot centred on its (x, y) point of a matplotlib or seaborn plot.
@@ -352,13 +361,18 @@ def add_headshots(
         transform: The coordinates x and y are in, when not the Axes' data: a Cartopy CRS such as
             ``ccrs.PlateCarree()`` (longitude/latitude, required on a GeoAxes) or a matplotlib Transform.
             A mark whose position falls outside the Axes is not drawn, whatever the transform.
+        clip: "none" draws the photo as it is; "circle" clips it to a circle ``height`` tall that the head fills.
+        ring: With ``clip="circle"``, a color, or one per player (None for no ring), for a ring at the circle's edge and
+            a light tint of it behind the photo: ``sdvplot.team_colors("nfl", teams)``, for example.
+        ring_width: The ring's width as a fraction of the circle's diameter, in [0, 0.5). 0 leaves the tint alone.
 
     Returns:
         object: ``target`` itself, drawn on.
 
     Raises:
-        InputError: (a ValueError) If ``height`` or ``alpha`` is out of range, ``league`` has no ESPN headshots, or
-            ``id_system`` is not valid for ``league``.
+        InputError: (a ValueError) If ``height``, ``alpha`` or ``ring_width`` is out of range, ``league`` has no ESPN
+            headshots, ``id_system`` is not valid for ``league``, ``clip`` is not "none" or "circle", or ``ring`` is not
+            a color or one per player, or is given without ``clip="circle"``.
         ValueError: If the inputs differ in length, the target has several Axes, or the target is a Cartopy GeoAxes and
             ``transform`` is None.
         UnsupportedTargetError: (a TypeError) If ``target`` is not a matplotlib Axes, a Figure or a seaborn grid.
@@ -382,6 +396,7 @@ def add_headshots(
     return _add(
         target, x, y, players, kind="headshot", league=league, season=None, height=height, alpha=alpha,
         variant="default", zorder=zorder, id_system=id_system, transform=transform,
+        clip=clip, ring=ring, ring_width=ring_width,
     )  # fmt: skip
 
 
@@ -415,8 +430,8 @@ def _draw_images(
     unreadable = _read_images(placements, cache)
     if warn:
         _warn_skipped("whose image could not be read", unreadable)
-    images = {url: img for url, img in cache.items() if img is not None}
-    drawable = [p for p in placements if p.url in images]
+    images = {p.key: img for p in placements if (img := cache[p.url]) is not None}
+    drawable = [p for p in placements if p.key in images]
     return _draw_placements(ax, drawable, height=height, alpha=alpha, zorder=zorder, xycoords=xycoords, images=images)
 
 

@@ -12,6 +12,7 @@ import os
 from dataclasses import dataclass
 from typing import TYPE_CHECKING, Any, cast
 
+from sdvplot._circle import Circle, circles
 from sdvplot._errors import InputError, warn
 from sdvplot._headshots import headshot_url
 from sdvplot._marks import select_mark
@@ -34,6 +35,12 @@ class Placement:
     url: str  # archive_url of the selected mark, or the headshot URL
     aspect: float | None  # width / height from the manifest row; None for headshots
     mark: dict[str, Any] | None  # the selected manifest row; None for headshots
+    circle: Circle | None = None  # how a headshot is clipped to a circle; None draws the whole image
+
+    @property
+    def key(self) -> tuple[str, Circle | None]:
+        """What makes two placements' pictures the same: the source and the clip."""
+        return self.url, self.circle
 
 
 def _real(value: Any) -> bool:
@@ -84,6 +91,9 @@ def place(
     variant: str = "default",
     id_system: str = "auto",
     strict: bool = False,
+    clip: str = "none",
+    ring: Any = None,
+    ring_width: float = 0.03,
     _warn: bool = True,
 ) -> list[Placement]:
     """The marks to draw for each (x, y, team), in input order, skipping (with one warning per reason) the points
@@ -92,9 +102,10 @@ def place(
     ``x``, ``y`` and ``teams`` are read positionally (a pandas index is ignored). For ``kind="headshot"``, ``teams``
     holds player ids, ``season`` is ignored and ``id_system`` must be one of ``headshot_url``'s (``"espn"``,
     ``"gsis"``, ``"league"`` or a provider; ``"auto"`` means ``"espn"``); otherwise ``strict=True`` raises
-    UnresolvedTeamError for a team that does not resolve, as ``resolve`` does. ``_warn=False`` skips the same points
-    without warning, for an adapter that already warned for them (no process-wide warning filter is touched, so it is
-    thread-safe).
+    UnresolvedTeamError for a team that does not resolve, as ``resolve`` does. ``clip="circle"``, ``ring`` (a color, or
+    one per point) and ``ring_width`` make round headshots; the other kinds ignore them. ``_warn=False`` skips the same
+    points without warning, for an adapter that already warned for them (no process-wide warning filter is touched, so
+    it is thread-safe).
     """
     skipped = _warn_skipped if _warn else lambda reason, values: None
     check_kind(kind)
@@ -109,7 +120,8 @@ def place(
     missing_xy: list[Any] = []
     if kind == "headshot":
         no_image: list[Any] = []
-        for xi, yi, pid in zip(xs, ys, ts, strict=True):
+        clips = circles(clip, ring, ring_width, len(ts))
+        for xi, yi, pid, circle in zip(xs, ys, ts, clips, strict=True):
             if _missing(pid):
                 continue
             if _missing(xi) or _missing(yi):
@@ -125,7 +137,7 @@ def place(
             # given
             gsis = id_system == "gsis" or (id_system == "league" and league == "nfl")
             key = None if gsis else norm_value(pid)
-            out.append(Placement(key or str(pid).strip(), xi, yi, url, None, None))
+            out.append(Placement(key or str(pid).strip(), xi, yi, url, None, None, circle))
         skipped("with no headshot", no_image)
     else:
         seasons = _seasons(season, len(ts))

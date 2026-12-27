@@ -20,6 +20,7 @@ with requires_extra("reactable"):
     from reactable import Column
     from reactable.models import CellInfo
 
+from sdvplot._circle import check_clip
 from sdvplot._colors import team_colors
 from sdvplot._contrast import hex6
 from sdvplot._normalize import norm_season
@@ -40,7 +41,7 @@ from sdvplot._reactable_formatters import (
 from sdvplot._reactable_frame import reactable_sdv_frame, reactable_sdv_icon_legend, reactable_sdv_legend
 from sdvplot._reactable_themes import reactable_sdv_args, reactable_sdv_theme, reactable_sdv_theme_team
 from sdvplot._tables import check_px, img_tag, mark_html
-from sdvplot._types import IdSystem, Which
+from sdvplot._types import Clip, IdSystem, Which
 
 __all__ = [
     "reactable_sdv_args",
@@ -86,9 +87,11 @@ def _image_column(
     default_img: str | None = None,
     id_system: str = "auto",
     strict: bool = False,
+    clip: str = "none",
     column_kwargs: dict[str, Any],
 ) -> Column:
     h = check_px(height)
+    check_clip(clip)
     norm_season(season, league=league)  # one season for the column: fail now, not inside reactable
     rendered: dict[str, str] = {}
 
@@ -99,10 +102,10 @@ def _image_column(
         key = str(value)
         if key not in rendered:  # resolve each distinct value once: one warning per unknown value
             (img,) = mark_html([value], league=league, kind=kind, height=h, season=season, variant=variant,
-                               id_system=id_system, strict=strict, include_name=include_name)  # fmt: skip
+                               id_system=id_system, strict=strict, include_name=include_name, clip=clip)  # fmt: skip
             text = html.escape(key)
             if img is None and default_img is not None:
-                img = img_tag(default_img, h, key, margin=include_name)
+                img = img_tag(default_img, h, key, margin=include_name, clip=clip)
             rendered[key] = text if img is None else img + (text if include_name else "")
         return rendered[key]
 
@@ -250,6 +253,7 @@ def reactable_sdv_headshots(
     height: Any = 40,
     default_img: str | None = None,
     id_system: str = "espn",
+    clip: Clip = "none",
     **column_kwargs: Any,
 ) -> Column:
     """A reactable column that shows each cell's player id as the player's headshot.
@@ -260,14 +264,16 @@ def reactable_sdv_headshots(
         default_img: An image URL for ids without a headshot; None keeps their text.
         id_system: "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and
             WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``.
+        clip: "none" shows the photo as it is; "circle" clips it to a circle ``height`` across, in CSS alone.
         **column_kwargs: Passed to ``reactable.Column`` (``id`` is required by reactable).
 
     Returns:
         reactable.Column: The column, with ``html=True`` and a cell renderer.
 
     Raises:
-        InputError: (a ValueError) If ``height`` is not a number of pixels of at least 1; when the ``Reactable`` is
-            built, if ``league`` has no ESPN headshots or ``id_system`` is not valid for ``league``.
+        InputError: (a ValueError) If ``height`` is not a number of pixels of at least 1 or ``clip`` is not "none" or
+            "circle"; when the ``Reactable`` is built, if ``league`` has no ESPN headshots or ``id_system`` is not valid
+            for ``league``.
         OfflineError: When the ``Reactable`` is built, if ``id_system`` is "gsis" and the nflverse player table cannot
             be downloaded and no cached copy exists (a DownloadError, also an OSError, for an HTTP error status).
         UnsafeDownloadError: (an OSError) When the ``Reactable`` is built, if ``id_system`` is "gsis" and the player
@@ -295,7 +301,7 @@ def reactable_sdv_headshots(
         https://sdvplotR.sportsdataverse.org/reference/reactable_sdv_images.html
     """
     return _image_column("headshot", league, height, default_img=default_img, id_system=id_system,
-                         column_kwargs=column_kwargs)  # fmt: skip
+                         clip=clip, column_kwargs=column_kwargs)  # fmt: skip
 
 
 def reactable_sdv_cols_label(

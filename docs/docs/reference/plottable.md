@@ -24,6 +24,9 @@ headshot_column(
     *,
     league: str,
     id_system: str = 'espn',
+    clip: Literal['none', 'circle'] = 'none',
+    ring: str | None = None,
+    ring_width: float = 0.03,
     **column_definition_kwargs: Any,
 ) -> plottable.column_def.ColumnDefinition
 ```
@@ -39,6 +42,9 @@ A plottable column that shows each row's player as a headshot.
 | `name` | `str` | The data column holding the player ids. |
 | `league` | `str` | The SDV league key, e.g. "nfl". |
 | `id_system` | `str` | "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``. |
+| `clip` | `Literal['none', 'circle']` | "none" draws the photo as it is; "circle" clips it to a circle the head fills. |
+| `ring` | `str \| None` | With ``clip="circle"``, a color for a ring at the circle's edge and a light tint of it behind the photo, the same for every row. |
+| `ring_width` | `float` | The ring's width as a fraction of the circle's diameter, in [0, 0.5). 0 leaves the tint alone. |
 | `**column_definition_kwargs` | `Any` | Passed to ``plottable.ColumnDefinition``. |
 
 ### Returns
@@ -47,7 +53,7 @@ A plottable column that shows each row's player as a headshot.
 
 ### Raises
 
-- `InputError`: (a ValueError) When the table is drawn, if ``league`` has no ESPN headshots or ``id_system`` is not valid for it.
+- `InputError`: (a ValueError) If ``ring_width`` is out of range, ``clip`` is not "none" or "circle", or ``ring`` is not a color or is given without ``clip="circle"``; when the table is drawn, if ``league`` has no ESPN headshots or ``id_system`` is not valid for it.
 - `OfflineError`: When the table is drawn, if a headshot, or with ``id_system="gsis"`` the nflverse player table, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
 - `UnsafeDownloadError`: (an OSError) When the table is drawn, if a download is refused: larger than the byte cap, past the deadline, or redirected away from https.
 
