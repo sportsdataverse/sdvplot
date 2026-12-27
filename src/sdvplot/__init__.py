@@ -29,6 +29,7 @@ from sdvplot._index import aliases, teams
 from sdvplot._marks import logo_url, marks
 from sdvplot._pitch import pitch_coords
 from sdvplot._resolve import clean_names, resolve, suggest, team_factor
+from sdvplot._scorecard import scorecard
 from sdvplot._surface import surface
 from sdvplot._table_themes import sdv_table_themes, table_theme_spec
 from sdvplot._versions import versions
@@ -76,6 +77,7 @@ __all__ = [
     "pitch_coords",
     "resolve",
     "save_figure",
+    "scorecard",
     "sdv_table_themes",
     "squarebin",
     "suggest",

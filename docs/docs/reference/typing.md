@@ -1,7 +1,7 @@
 ---
 title: sdvplot.typing
 sidebar_label: sdvplot.typing
-sidebar_position: 49
+sidebar_position: 50
 ---
 
 # sdvplot.typing

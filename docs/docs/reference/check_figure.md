@@ -1,7 +1,7 @@
 ---
 title: check_figure
 sidebar_label: check_figure
-sidebar_position: 45
+sidebar_position: 46
 ---
 
 # check_figure

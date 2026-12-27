@@ -56,6 +56,11 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
 
 ### Added
 
+- `scorecard()` draws one MLB game as a traditional scorecard on a single SVG page, from the MLB Stats API's live feed:
+  a card per team with a cell for every trip to the plate (the scoring code, the path round the bases, how each base was
+  taken, outs, runs batted in and pitches), the totals by inning and the line of every pitcher. A game in progress is
+  drawn as far as it has gone. `.save()` writes SVG, or PNG with the `svg` extra. The layout follows Benjamin Crom's
+  `baseball` (MIT).
 - The team index grows from 70 to 94 leagues with 1,059 teams, each with its logo and colors. Fourteen are ESPN's newer
   sports: `pll` and `nll` (lacrosse), `afl` (Australian football), `nrl` (rugby league), `rugby` (rugby union, clubs and
   countries in one league), `tgl` and `wtgl` (indoor golf) and seven college ones, `ncaa_mlacrosse`, `ncaa_wlacrosse`,

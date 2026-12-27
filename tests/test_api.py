@@ -43,6 +43,7 @@ PUBLIC = {
     "figure_record",
     "save_figure",
     "check_figure",
+    "scorecard",
     "SdvplotWarning",
     "SdvplotDeprecationWarning",
     "SdvplotError",

@@ -84,6 +84,13 @@
   },
   {
     "type": "category",
+    "label": "Scorecards",
+    "items": [
+      "reference/scorecard"
+    ]
+  },
+  {
+    "type": "category",
     "label": "Figure records",
     "items": [
       "reference/figure_record",
