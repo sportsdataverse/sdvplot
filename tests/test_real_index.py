@@ -827,10 +827,31 @@ def test_the_usual_ways_to_write_a_team_resolve():  # data-raw/curated/full_name
 
 
 @pytest.mark.parametrize(
+    ("league", "value", "name"),
+    [("nba", "LA Lakers", "Los Angeles Lakers"), ("nba", "N.Y. Knicks", "New York Knicks"),
+     ("nfl", "LA Rams", "Los Angeles Rams"), ("nfl", "NY Giants", "New York Giants"),
+     ("mlb", "L.A. Dodgers", "Los Angeles Dodgers"), ("nhl", "LA Kings", "Los Angeles Kings"),
+     ("wnba", "NY Liberty", "New York Liberty"), ("soccer", "Los Angeles FC", "LAFC"),
+     ("soccer", "New York Red Bulls", "Red Bull New York"), ("shl", "SAIK", "Skellefteå AIK"),
+     ("shl", "OHK", "Örebro Hockey"), ("ha", "MORA", "Mora IK"), ("ha", "NVIF", "Nybro Vikings"),
+     ("ha", "ÖIK", "Östersund IK"), ("lkl", "Jonavos Hipocredit", "Hipocredit"),
+     ("nfl", "Washington Redskins", "Washington Commanders"), ("nfl", "Houston Oilers", "Tennessee Titans"),
+     ("nfl", "St. Louis Cardinals", "Arizona Cardinals"), ("mlb", "St. Louis Cardinals", "St. Louis Cardinals"),
+     ("nfl", "New York Giants", "New York Giants"), ("mlb", "New York Giants", "San Francisco Giants"),
+     ("mlb", "Cleveland Indians", "Cleveland Guardians"), ("nba", "Buffalo Braves", "LA Clippers"),
+     ("wnba", "Orlando Miracle", "Connecticut Sun")],
+)  # fmt: skip
+def test_a_curated_name_goes_to_the_right_team(league, value, name):
+    team_id = sdvplot.resolve(value, league)
+    assert sdvplot.teams(league).filter(pl.col("team_id") == team_id)["name"].to_list() == [name]
+
+
+@pytest.mark.parametrize(
     ("league", "names"),
     # names other than today's, by ESPN team id, in the schedules sportsdataverse-data publishes (espn_nba_schedules
-    # 2001-2027, espn_wnba_schedules 2001-2026). Left out: all-star and folded teams, and the 2001 and 2002 Charlotte
-    # Hornets, whom ESPN files under New Orleans and the NBA under Charlotte
+    # 2001-2027, espn_wnba_schedules 2001-2026). Left out: all-star and folded teams, two whom ESPN gave another id then
+    # (the 2001-02 Charlotte Hornets, under New Orleans, and the 2001-02 Utah Starzz, 15), and the 2006 file's "NO/Oklahoma
+    # City Hornets", which has a line break in the middle and still does not resolve
     [("nba", {"12": ["Los Angeles Clippers"], "17": ["New Jersey Nets"], "25": ["Seattle SuperSonics"],
               "29": ["Vancouver Grizzlies"], "30": ["Charlotte Bobcats"],
               "3": ["New Orleans Hornets", "NO/Oklahoma City Hornets"]}),

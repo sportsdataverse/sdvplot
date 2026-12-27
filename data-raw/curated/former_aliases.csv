@@ -22,6 +22,7 @@ mlb,name,Boston Braves,15
 mlb,name,Milwaukee Braves,15
 mlb,name,Florida Marlins,28
 mlb,name,Seattle Pilots,8
+mlb,name,Oakland A's,11
 nba,name,Charlotte Bobcats,30
 nba,name,Kansas City Kings,23
 nba,name,New Jersey Nets,17
@@ -32,6 +33,21 @@ nba,name,San Diego Clippers,12
 nba,name,Seattle SuperSonics,25
 nba,name,Vancouver Grizzlies,29
 nba,name,Washington Bullets,27
+nba,name,Philadelphia Warriors,9
+nba,name,San Francisco Warriors,9
+nba,name,Minneapolis Lakers,13
+nba,name,New Orleans Jazz,26
+nba,name,Buffalo Braves,12
+nba,name,Rochester Royals,23
+nba,name,Cincinnati Royals,23
+nba,name,Kansas City-Omaha Kings,23
+nba,name,San Diego Rockets,10
+nba,name,New York Nets,17
+nba,name,Milwaukee Hawks,1
+nba,name,St. Louis Hawks,1
+nba,name,Fort Wayne Pistons,8
+nba,name,Syracuse Nationals,20
+nba,name,Capital Bullets,27
 ncaa_baseball,espn_abbr,BARR,825
 ncaa_baseball,espn_abbr,CMST,829
 ncaa_baseball,espn_abbr,CPPM,827
@@ -53,6 +69,14 @@ nfl,name,San Diego Chargers,24
 nfl,name,St. Louis Rams,14
 nfl,name,Washington Football Team,28
 nfl,name,Washington Redskins,28
+nfl,name,Houston Oilers,10
+nfl,name,Tennessee Oilers,10
+nfl,name,Los Angeles Raiders,13
+nfl,name,Baltimore Colts,11
+nfl,name,Chicago Cardinals,22
+nfl,name,Phoenix Cardinals,22
+nfl,name,St. Louis Cardinals,22
+nfl,name,Boston Patriots,17
 nhl,name,Atlanta Thrashers,28
 nhl,name,Arizona Coyotes,129764
 nhl,name,Phoenix Coyotes,129764
@@ -75,3 +99,4 @@ wnba,name,Tulsa Shock,3
 wnba,name,San Antonio Silver Stars,17
 wnba,name,San Antonio Stars,17
 wnba,name,Utah Starzz,17
+wnba,name,Orlando Miracle,18
