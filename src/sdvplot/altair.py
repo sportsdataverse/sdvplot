@@ -20,7 +20,7 @@ with requires_extra("altair"):
 
 from sdvplot._bins import _cells, _values
 from sdvplot._placement import Placement, check_alpha, check_height, place
-from sdvplot._types import AxisMarkType, BinShape, BinValue
+from sdvplot._types import AxisMarkType, BinShape, BinValue, Clip
 from sdvplot._web import aspect, axis_letter, image_sources, present
 
 _SUPPORTS_AXIS_LOGOS = True
@@ -258,12 +258,16 @@ def _add(
     variant: str,
     embed: bool,
     id_system: str,
+    clip: str = "none",
+    ring: Any = None,
+    ring_width: float = 0.03,
 ) -> alt.LayerChart:
     h, a = check_height(height), check_alpha(alpha)
     _check_chart(chart)
     spec = chart.to_dict()
     enc = _encodings(spec)
-    placements = place(x, y, teams, league=league, season=season, kind=kind, variant=variant, id_system=id_system)
+    placements = place(x, y, teams, league=league, season=season, kind=kind, variant=variant, id_system=id_system,
+                       clip=clip, ring=ring, ring_width=ring_width)  # fmt: skip
     layer = _layer(placements, kind=kind, height=h, chart_height=_chart_height(spec), alpha=a, x=enc["x"], y=enc["y"],
                    embed=embed)  # fmt: skip
     return chart + layer
@@ -416,6 +420,9 @@ def add_headshots(
     alpha: float = 1,
     embed: bool = False,
     id_system: str = "espn",
+    clip: Clip = "none",
+    ring: Any = None,
+    ring_width: float = 0.03,
 ) -> alt.LayerChart:
     """Layer each player's headshot, centred on its (x, y) point, onto an Altair chart.
 
@@ -430,17 +437,24 @@ def add_headshots(
         embed: Inline each image as a data URI instead of linking its URL.
         id_system: "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and
             WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``.
+        clip: "none" draws the photo as it is; "circle" clips it to a circle ``height`` tall that the head fills.
+            The round picture is made now and goes in as a data URI, so the photo downloads even without ``embed``.
+        ring: With ``clip="circle"``, a color, or one per player (None for no ring), for a ring at the circle's edge and
+            a light tint of it behind the photo: ``sdvplot.team_colors("nfl", teams)``, for example.
+        ring_width: The ring's width as a fraction of the circle's diameter, in [0, 0.5). 0 leaves the tint alone.
 
     Returns:
         altair.LayerChart: A new chart, ``chart`` plus the image layer.
 
     Raises:
-        InputError: (a ValueError) If ``height`` or ``alpha`` is out of range, ``league`` has no ESPN headshots, or
-            ``id_system`` is not valid for ``league``.
+        InputError: (a ValueError) If ``height``, ``alpha`` or ``ring_width`` is out of range, ``league`` has no ESPN
+            headshots, ``id_system`` is not valid for ``league``, ``clip`` is not "none" or "circle", or ``ring`` is not
+            a color or one per player, or is given without ``clip="circle"``.
         ValueError: If the inputs differ in length, or the chart cannot take a layer (see ``add_logos``).
         UnsupportedTargetError: (a TypeError) If ``chart`` is not an Altair ``Chart`` or ``LayerChart``.
-        OfflineError: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` a headshot, is neither
-            cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
+        OfflineError: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` or ``clip="circle"`` a
+            headshot, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status
+            other than 404: a player with no photo is skipped, with one SdvplotWarning).
         UnsafeDownloadError: (an OSError) If a download is refused: larger than the byte cap, past the deadline, or
             redirected away from https.
 
@@ -461,6 +475,7 @@ def add_headshots(
     return _add(
         chart, x, y, players, kind="headshot", league=league, season=None, height=height, alpha=alpha,
         variant="default", embed=embed, id_system=id_system,
+        clip=clip, ring=ring, ring_width=ring_width,
     )  # fmt: skip
 
 

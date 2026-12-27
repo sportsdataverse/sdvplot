@@ -103,6 +103,10 @@ and centred, with one `height` parameter (a fraction of the panel height; `width
 for the whole layer; they add `variant`, `id_system` and a `season=` parameter sdvplotR has not. The aesthetics are
 documented here and not ported: a tinted or rotated logo has not come up; port on demand.
 
+The next sdvplotR's `clip = "circle"`, `ring_width` and `fill` are ported: `clip`, `ring_width` and `fill` on
+`sdvplot.plotnine.geom_sdv_headshots`, and `clip`, `ring_width` and `ring` (colors as they are) on every adapter's
+`add_headshots()`.
+
 **X14 league-id headshots.** `id_system="league"` is sdvplotR's `id_type = "league"`: the player id the league's own
 API gives (an NBA or WNBA Stats `PERSON_ID`, as nba_api, hoopR and wehoop return it; an MLBAM id; an NHL API id; the
 NFL's gsis id, where it is the same as `id_system="gsis"`), drawn from the league's CDN with the URL templates of

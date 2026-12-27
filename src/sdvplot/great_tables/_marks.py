@@ -19,7 +19,7 @@ from sdvplot._errors import InputError, warn
 from sdvplot._placement import KINDS, _missing
 from sdvplot._resolve import one_team, resolve
 from sdvplot._tables import check_px, mark_html
-from sdvplot._types import HeadshotIdSystem, IdSystem
+from sdvplot._types import Clip, HeadshotIdSystem, IdSystem
 
 
 def _check_gt(gt: Any, arg: str = "gt") -> GT:
@@ -67,6 +67,7 @@ def _image_cells(
     include_name: bool = False,
     id_system: str = "auto",
     strict: bool = False,
+    clip: str = "none",
 ) -> GT:
     """Cells at ``locations`` (default: the body of ``columns``) whose text resolves become their mark's <img>.
 
@@ -94,7 +95,7 @@ def _image_cells(
             )
     texts = _cell_texts(gt, locs)
     imgs = mark_html([html.unescape(t) for t in texts], league=league, kind=kind, height=h, season=season,
-                     include_name=include_name, id_system=id_system, strict=strict)  # fmt: skip
+                     include_name=include_name, id_system=id_system, strict=strict, clip=clip)  # fmt: skip
     lookup = {t: img + (t if include_name else "") for t, img in zip(texts, imgs, strict=True) if img is not None}
     return gt.text_transform(locs, lambda text: lookup.get(text, text))
 
@@ -237,7 +238,14 @@ def gt_sdv_wordmarks(
 
 
 def gt_sdv_headshots(
-    gt: GT, columns: Any, *, league: str, height: Any = 30, locations: Any = None, id_system: str = "espn"
+    gt: GT,
+    columns: Any,
+    *,
+    league: str,
+    height: Any = 30,
+    locations: Any = None,
+    id_system: str = "espn",
+    clip: Clip = "none",
 ) -> GT:
     """Show each cell's player id as the player's headshot in a great_tables table.
 
@@ -251,6 +259,7 @@ def gt_sdv_headshots(
             use ``gt_sdv_cols_label``.
         id_system: "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and
             WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``.
+        clip: "none" shows the photo as it is; "circle" clips it to a circle ``height`` across, in CSS alone.
 
     Returns:
         GT: A new table; ids without a headshot keep their text, with one SdvplotWarning now.
@@ -258,7 +267,7 @@ def gt_sdv_headshots(
     Raises:
         TypeError: If ``gt`` is not a great_tables GT.
         InputError: (a ValueError) If ``height`` is not a number of pixels of at least 1, ``league`` has no ESPN
-            headshots, or ``id_system`` is not valid for ``league``.
+            headshots, ``id_system`` is not valid for ``league``, or ``clip`` is not "none" or "circle".
         ValueError: If ``columns`` names a column the table lacks, or ``locations`` holds another location.
         OfflineError: If ``id_system`` is "gsis" and the nflverse player table cannot be downloaded and no cached copy
             exists (a DownloadError, also an OSError, when GitHub answers with an error status).
@@ -285,7 +294,8 @@ def gt_sdv_headshots(
     See Also:
         Ported from sdvplotR ``gt_sdv_headshots()``: https://sdvplotR.sportsdataverse.org/reference/gt_sdv_headshots.html
     """
-    return _image_cells(gt, columns, locations, kind="headshot", league=league, height=height, id_system=id_system)
+    return _image_cells(gt, columns, locations, kind="headshot", league=league, height=height, id_system=id_system,
+                        clip=clip)  # fmt: skip
 
 
 def gt_sdv_cols_label(

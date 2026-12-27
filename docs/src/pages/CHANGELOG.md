@@ -77,6 +77,12 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   `teams(include_conferences=True)` lists them.
 - `surface("pll", team=...)`, `"nll"`, `"ncaa_mlacrosse"` and `"ncaa_wlacrosse"` take a team, whose logo
   `center_logo=True` draws at midfield. They drew only the plain field before.
+- Round headshots: `add_headshots(..., clip="circle")` clips each photo to a circle `height` tall that the head fills, on
+  matplotlib, seaborn, plotnine, Plotly, Altair, Bokeh, HoloViews, folium and pygal. `ring=` takes a color, or one per
+  player (`sdvplot.team_colors("nfl", teams)`), for a ring (`ring_width`) and a light tint behind the photo; in
+  plotnine's `geom_sdv_headshots()` map `ring`, or `fill` with `scale_fill_sdv()`. The web charts embed the round
+  picture. `gt_sdv_headshots()`, `reactable_sdv_headshots()` and plottable's `headshot_column()` take `clip` too. The
+  framing is the next sdvplotR's `clip = "circle"`.
 - Headshots for golf, tennis, MMA, racing and F1 by ESPN athlete id: `headshot_url(9478, "golf")`, and every headshot
   adapter with `league="golf"`, `"tennis"`, `"mma"`, `"racing"` or `"f1"`. The individual sports are headshot leagues
   only, each covering every tour, promotion or series ESPN has: they have no teams, so `teams()` does not list them (F1

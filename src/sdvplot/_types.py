@@ -47,6 +47,8 @@ Which = Literal["primary", "secondary"]
 MarkType = Literal["logo", "wordmark"]
 # axis_logos()'s mark_type: _placement.KINDS (a headshot axis holds player ids)
 AxisMarkType = Literal["logo", "wordmark", "headshot"]
+# add_headshots' clip: _circle.CLIPS
+Clip = Literal["none", "circle"]
 # hexbin/squarebin/binner's cell shape and add_bins' shape: _bins.SHAPES
 BinShape = Literal["hex", "square"]
 # add_bins' value, what the fill encodes: _bins.VALUES

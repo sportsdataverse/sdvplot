@@ -234,7 +234,8 @@ def add_headshots(target: Any, *args: Any, **kwargs: Any) -> Any:
         **kwargs: Passed to the adapter: ``league`` (the SDV league key) and ``id_system`` (``"espn"``, ``"gsis"`` or
             ``"league"``, as in ``headshot_url``). For a plot, also ``height`` (a fraction of the plot height, in
             (0, 1]) and ``alpha`` (opacity, 0 to 1); for a table, ``height`` is in pixels (default 30). Headshots take
-            no ``season`` or ``variant``.
+            no ``season`` or ``variant``. ``clip="circle"`` clips each photo to a circle; on a plot, ``ring`` (a color,
+            or one per player) and ``ring_width`` draw a ring around it.
 
     Returns:
         object: The drawn-on plot or table: ``target`` itself, or the new object the adapter built.
@@ -247,7 +248,8 @@ def add_headshots(target: Any, *args: Any, **kwargs: Any) -> Any:
         TypeError: If the adapter does not take an argument given (a table takes no ``x``, ``y``, ``alpha``).
         InputError: (a ValueError) If a value is out of range: a plot ``height`` outside (0, 1] or ``alpha`` outside [0,
             1], or a table ``height`` below 1 pixel (a fraction such as 0.1 is a plot's unit, not a table's); or
-            ``league`` has no ESPN headshots or ``id_system`` is not valid for it.
+            ``league`` has no ESPN headshots, ``id_system`` is not valid for it, or ``clip``, ``ring`` or ``ring_width``
+            is not one the adapter takes.
         ValueError: If the adapter's own checks fail (inputs of different lengths, an axis it cannot place on); its page
             lists them.
         OfflineError: If a download the adapter needs (the logo manifest, a mark's image, a headshot) fails and no
@@ -264,6 +266,12 @@ def add_headshots(target: Any, *args: Any, **kwargs: Any) -> Any:
 
             fig, ax = plt.subplots()
             sdvplot.add_headshots(ax, [0.5], [0.5], ["3139477"], league="nfl", height=0.2)
+
+            # round, ringed in the team's color
+            sdvplot.add_headshots(
+                ax, [0.2], [0.5], ["3918298"], league="nfl", height=0.2, clip="circle",
+                ring=sdvplot.team_colors("nfl", ["BUF"]),
+            )
 
     See Also:
         sdvplotR: https://sdvplotR.sportsdataverse.org/ ;

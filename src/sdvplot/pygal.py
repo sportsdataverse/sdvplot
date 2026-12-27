@@ -24,7 +24,7 @@ from sdvplot._bins import _cells, _values
 from sdvplot._colors import team_colors
 from sdvplot._placement import check_alpha, check_height, place
 from sdvplot._resolve import _unpack
-from sdvplot._types import BinShape, BinValue, IdSystem, Which
+from sdvplot._types import BinShape, BinValue, Clip, IdSystem, Which
 from sdvplot._web import aspect, image_src, present
 
 _SUPPORTS_AXIS_LOGOS = False
@@ -143,17 +143,21 @@ def _add(
     variant: str,
     embed: bool,
     id_system: str,
+    clip: str = "none",
+    ring: Any = None,
+    ring_width: float = 0.03,
 ) -> Any:
     _check_chart(chart)
     h, a = check_height(height), check_alpha(alpha)
-    placements = place(x, y, teams, league=league, season=season, kind=kind, variant=variant, id_system=id_system)
+    placements = place(x, y, teams, league=league, season=season, kind=kind, variant=variant, id_system=id_system,
+                       clip=clip, ring=ring, ring_width=ring_width)  # fmt: skip
     placements = present(placements, embed=embed)
-    sources: dict[str, str] = {}
+    sources: dict[Any, str] = {}
     marks = []
     for p in placements:
-        if p.url not in sources:
-            sources[p.url] = image_src(p, embed=embed)  # with embed=True this reads the cache now, not at render
-        marks.append((p.team_id, p.x, p.y, h, p.url, sources[p.url], aspect(p), a))
+        if p.key not in sources:
+            sources[p.key] = image_src(p, embed=embed)  # with embed=True this reads the cache now, not at render
+        marks.append((p.team_id, p.x, p.y, h, p.url, sources[p.key], aspect(p), a))
     state = vars(chart)
     state["_sdvplot_marks"] = [*state.get("_sdvplot_marks", ()), *marks]  # a new list, never one another chart holds
     if not any(isinstance(f, _MarksFilter) and f.chart is chart for f in chart.xml_filters):
@@ -310,6 +314,9 @@ def add_headshots(
     alpha: float = 1,
     embed: bool = False,
     id_system: str = "espn",
+    clip: Clip = "none",
+    ring: Any = None,
+    ring_width: float = 0.03,
 ) -> Any:
     """Draw each player's headshot centred on its (x, y) point of a pygal XY chart, in every render of the chart.
 
@@ -327,17 +334,24 @@ def add_headshots(
         embed: True puts the image bytes in the SVG as data URIs (no network when rendering).
         id_system: "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and
             WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``.
+        clip: "none" draws the photo as it is; "circle" clips it to a circle ``height`` tall that the head fills.
+            The round picture is made now and goes in as a data URI, so the photo downloads even without ``embed``.
+        ring: With ``clip="circle"``, a color, or one per player (None for no ring), for a ring at the circle's edge and
+            a light tint of it behind the photo: ``sdvplot.team_colors("nfl", teams)``, for example.
+        ring_width: The ring's width as a fraction of the circle's diameter, in [0, 0.5). 0 leaves the tint alone.
 
     Returns:
         object: ``chart`` itself, with a filter that draws the headshots whenever it renders.
 
     Raises:
-        InputError: (a ValueError) If ``height`` or ``alpha`` is out of range, ``league`` has no ESPN headshots, or
-            ``id_system`` is not valid for ``league``.
+        InputError: (a ValueError) If ``height``, ``alpha`` or ``ring_width`` is out of range, ``league`` has no ESPN
+            headshots, ``id_system`` is not valid for ``league``, ``clip`` is not "none" or "circle", or ``ring`` is not
+            a color or one per player, or is given without ``clip="circle"``.
         ValueError: If the inputs differ in length.
         UnsupportedTargetError: (a TypeError) If ``chart`` is not an XY-family chart.
-        OfflineError: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` a headshot, is neither
-            cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
+        OfflineError: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` or ``clip="circle"`` a
+            headshot, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status
+            other than 404: a player with no photo is skipped, with one SdvplotWarning).
         UnsafeDownloadError: (an OSError) If a download is refused: larger than the byte cap, past the deadline, or
             redirected away from https.
 
@@ -357,6 +371,7 @@ def add_headshots(
     return _add(
         chart, x, y, players, kind="headshot", league=league, season=None, height=height, alpha=alpha,
         variant="default", embed=embed, id_system=id_system,
+        clip=clip, ring=ring, ring_width=ring_width,
     )  # fmt: skip
 
 

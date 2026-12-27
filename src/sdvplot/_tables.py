@@ -13,6 +13,7 @@ from typing import Any
 import polars as pl
 
 from sdvplot import _index
+from sdvplot._circle import check_clip
 from sdvplot._errors import InputError
 from sdvplot._normalize import norm_season
 from sdvplot._placement import place
@@ -49,9 +50,15 @@ def check_px(height: Any) -> float:
     return float(height)
 
 
-def img_tag(src: str, height: float, alt: str, *, team: str | None = None, margin: bool = False) -> str:
-    """An ``<img>`` ``height`` pixels tall; ``team`` adds the ``data-sdvplot-team`` attribute the test hooks read."""
+def img_tag(src: str, height: float, alt: str, *, team: str | None = None, margin: bool = False,
+            clip: str = "none") -> str:  # fmt: skip
+    """An ``<img>`` ``height`` pixels tall; ``team`` adds the ``data-sdvplot-team`` attribute the test hooks read.
+
+    ``clip="circle"`` is a round box the photo covers from its top, sdvplotR's for tables: CSS alone, nothing downloads.
+    """
     style = f"height:{height:g}px;vertical-align:middle" + (";margin-right:0.35em" if margin else "")
+    if clip == "circle":
+        style += f";width:{height:g}px;border-radius:50%;object-fit:cover;object-position:top"
     data = f' data-sdvplot-team="{html.escape(team)}"' if team is not None else ""
     return f'<img src="{html.escape(src)}" style="{style}" alt="{html.escape(alt)}"{data}>'
 
@@ -67,12 +74,14 @@ def mark_html(
     id_system: str = "auto",
     strict: bool = False,
     include_name: bool = False,
+    clip: str = "none",
 ) -> list[str | None]:
     """The ``<img>`` of each value's mark, or None where there is none (one SdvplotWarning for those, from place()).
 
     ``season`` is one season for every value (sdvplotR's rule for tables); a list of seasons is a ValueError. The alt
     text is the team's name from the bundled index (the player id for headshots).
     """
+    check_clip(clip)
     s = norm_season(season)
     n = len(values)
     placed = place(list(range(n)), [0] * n, values, league=league, season=s, kind=kind, variant=variant,
@@ -83,5 +92,6 @@ def mark_html(
         names = {tid: name for tid, name in rows if name}
     out: list[str | None] = [None] * n
     for p in placed:
-        out[p.x] = img_tag(p.url, height, names.get(p.team_id, p.team_id), team=p.team_id, margin=include_name)
+        out[p.x] = img_tag(p.url, height, names.get(p.team_id, p.team_id), team=p.team_id, margin=include_name,
+                           clip=clip)  # fmt: skip
     return out

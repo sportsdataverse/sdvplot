@@ -124,6 +124,9 @@ add_headshots(
     height: float = 0.1,
     alpha: float = 1,
     id_system: str = 'espn',
+    clip: Literal['none', 'circle'] = 'none',
+    ring: Any = None,
+    ring_width: float = 0.03,
 ) -> plotnine.ggplot.ggplot
 ```
 
@@ -143,6 +146,9 @@ A copy of the plot with each player's headshot at its (x, y).
 | `height` | `float` | The headshot height as a fraction of the panel height, in (0, 1]. |
 | `alpha` | `float` | Opacity, 0 to 1. |
 | `id_system` | `str` | "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``. |
+| `clip` | `Literal['none', 'circle']` | "none" draws the photo as it is; "circle" clips it to a circle ``height`` tall that the head fills. |
+| `ring` | `Any` | With ``clip="circle"``, a color, or one per player (None for no ring), for a ring at the circle's edge and a light tint of it behind the photo: ``sdvplot.team_colors("nfl", teams)``, for example. |
+| `ring_width` | `float` | The ring's width as a fraction of the circle's diameter, in [0, 0.5). 0 leaves the tint alone. |
 
 ### Returns
 
@@ -152,7 +158,7 @@ A copy of the plot with each player's headshot at its (x, y).
 
 - `ValueError`: If the inputs differ in length.
 - `UnsupportedTargetError`: (a TypeError) If ``target`` is not a plotnine ggplot.
-- `InputError`: (a ValueError) If ``height`` or ``alpha`` is out of range; when the plot is drawn, if ``league`` has no ESPN headshots or ``id_system`` is not valid for it.
+- `InputError`: (a ValueError) If ``height``, ``alpha`` or ``ring_width`` is out of range, ``clip`` is not "none" or "circle", or ``ring`` is not a color or one per player, or is given without ``clip="circle"``; when the plot is drawn, if ``league`` has no ESPN headshots or ``id_system`` is not valid for it.
 - `OfflineError`: When the plot is drawn, if a headshot, or with ``id_system="gsis"`` the nflverse player table, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
 - `UnsafeDownloadError`: (an OSError) When the plot is drawn, if a download is refused: larger than the byte cap, past the deadline, or redirected away from https.
 
@@ -555,9 +561,9 @@ Player headshots at (x, y), as a plotnine layer.
 
 | Name | Description |
 |---|---|
-| `mapping` | ``aes(x=..., y=..., player_id=...)``. |
+| `mapping` | ``aes(x=..., y=..., player_id=...)``, plus optional ``ring`` or ``fill`` with ``clip="circle"``: a color per player for the ring and the tint behind the photo. ``ring`` is drawn as it is; ``fill`` goes through the plot's fill scale, so ``aes(fill="team") + scale_fill_sdv(...)`` rings each player in the team's color. |
 | `data` | The layer's data (pandas or polars), when not the plot's. |
-| `**kwargs` | ``league`` (required, e.g. "nfl"), ``height`` (a fraction of the panel height, in (0, 1], default 0.1), ``alpha`` (0 to 1), ``id_system`` ("espn", "gsis", "league" or a provider, as in ``headshot_url``) and plotnine's layer arguments (``inherit_aes``, ...). |
+| `**kwargs` | ``league`` (required, e.g. "nfl"), ``height`` (a fraction of the panel height, in (0, 1], default 0.1), ``alpha`` (0 to 1), ``id_system`` ("espn", "gsis", "league" or a provider, as in ``headshot_url``), ``clip`` ("none", or "circle" to clip the photo to a circle ``height`` tall that the head fills), ``ring`` (one color for every player), ``ring_width`` (a fraction of the circle's diameter, in [0, 0.5), default 0.03) and plotnine's layer arguments (``inherit_aes``, ...). |
 
 ### Returns
 
@@ -566,7 +572,7 @@ Player headshots at (x, y), as a plotnine layer.
 ### Raises
 
 - `TypeError`: If ``league`` is missing.
-- `InputError`: (a ValueError) If ``height`` or ``alpha`` is out of range (when the layer is built); when the plot is drawn, if ``league`` has no ESPN headshots or ``id_system`` is not valid for it.
+- `InputError`: (a ValueError) If ``height``, ``alpha`` or ``ring_width`` is out of range or ``clip`` is not "none" or "circle" (when the layer is built); when the plot is drawn, if ``league`` has no ESPN headshots, ``id_system`` is not valid for it, or a ring color is not a color or comes without ``clip="circle"``.
 - `OfflineError`: When the plot is drawn, if a headshot, or with ``id_system="gsis"`` the nflverse player table, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
 - `UnsafeDownloadError`: (an OSError) When the plot is drawn, if a download is refused: larger than the byte cap, past the deadline, or redirected away from https.
 

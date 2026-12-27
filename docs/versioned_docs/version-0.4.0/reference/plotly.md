@@ -129,6 +129,9 @@ add_headshots(
     layer: str = 'above',
     embed: bool = False,
     id_system: str = 'espn',
+    clip: Literal['none', 'circle'] = 'none',
+    ring: Any = None,
+    ring_width: float = 0.03,
 ) -> Any
 ```
 
@@ -152,6 +155,9 @@ Draw each player's headshot centred on its (x, y) point of a Plotly figure.
 | `layer` | `str` | "above" or "below" the traces. |
 | `embed` | `bool` | Inline each image as a data URI instead of linking its URL. |
 | `id_system` | `str` | "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``. |
+| `clip` | `Literal['none', 'circle']` | "none" draws the photo as it is; "circle" clips it to a circle ``height`` tall that the head fills. The round picture is made now and goes in as a data URI, so the photo downloads even without ``embed``. |
+| `ring` | `Any` | With ``clip="circle"``, a color, or one per player (None for no ring), for a ring at the circle's edge and a light tint of it behind the photo: ``sdvplot.team_colors("nfl", teams)``, for example. |
+| `ring_width` | `float` | The ring's width as a fraction of the circle's diameter, in [0, 0.5). 0 leaves the tint alone. |
 
 ### Returns
 
@@ -159,10 +165,10 @@ Draw each player's headshot centred on its (x, y) point of a Plotly figure.
 
 ### Raises
 
-- `InputError`: (a ValueError) If ``height`` or ``alpha`` is out of range, ``league`` has no ESPN headshots, or ``id_system`` is not valid for ``league``.
+- `InputError`: (a ValueError) If ``height``, ``alpha`` or ``ring_width`` is out of range, ``league`` has no ESPN headshots, ``id_system`` is not valid for ``league``, ``clip`` is not "none" or "circle", or ``ring`` is not a color or one per player, or is given without ``clip="circle"``.
 - `ValueError`: If the inputs differ in length, or an axis is not supported (see ``add_logos``).
 - `UnsupportedTargetError`: (a TypeError) If ``target`` is not a Plotly ``Figure``.
-- `OfflineError`: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` a headshot, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
+- `OfflineError`: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` or ``clip="circle"`` a headshot, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status other than 404: a player with no photo is skipped, with one SdvplotWarning).
 - `UnsafeDownloadError`: (an OSError) If a download is refused: larger than the byte cap, past the deadline, or redirected away from https.
 
 ### Example

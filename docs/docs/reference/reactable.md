@@ -715,6 +715,7 @@ reactable_sdv_headshots(
     height: Any = 40,
     default_img: str | None = None,
     id_system: str = 'espn',
+    clip: Literal['none', 'circle'] = 'none',
     **column_kwargs: Any,
 ) -> reactable.models.Column
 ```
@@ -731,6 +732,7 @@ A reactable column that shows each cell's player id as the player's headshot.
 | `height` | `Any` | The image height in pixels. |
 | `default_img` | `str \| None` | An image URL for ids without a headshot; None keeps their text. |
 | `id_system` | `str` | "espn" (ESPN athlete ids), "gsis" (NFL) or "league" (the league's own player id: nfl gsis, NBA and WNBA Stats ids, MLBAM, NHL), as in ``headshot_url``. |
+| `clip` | `Literal['none', 'circle']` | "none" shows the photo as it is; "circle" clips it to a circle ``height`` across, in CSS alone. |
 | `**column_kwargs` | `Any` | Passed to ``reactable.Column`` (``id`` is required by reactable). |
 
 ### Returns
@@ -739,7 +741,7 @@ A reactable column that shows each cell's player id as the player's headshot.
 
 ### Raises
 
-- `InputError`: (a ValueError) If ``height`` is not a number of pixels of at least 1; when the ``Reactable`` is built, if ``league`` has no ESPN headshots or ``id_system`` is not valid for ``league``.
+- `InputError`: (a ValueError) If ``height`` is not a number of pixels of at least 1 or ``clip`` is not "none" or "circle"; when the ``Reactable`` is built, if ``league`` has no ESPN headshots or ``id_system`` is not valid for ``league``.
 - `OfflineError`: When the ``Reactable`` is built, if ``id_system`` is "gsis" and the nflverse player table cannot be downloaded and no cached copy exists (a DownloadError, also an OSError, for an HTTP error status).
 - `UnsafeDownloadError`: (an OSError) When the ``Reactable`` is built, if ``id_system`` is "gsis" and the player table download is refused: larger than the byte cap, past the deadline, or redirected away from https.
 
