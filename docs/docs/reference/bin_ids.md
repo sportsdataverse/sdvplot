@@ -44,7 +44,7 @@ import polars as pl
 import sdvplot
 
 shots = pl.DataFrame({"x": [0, -1, -44], "y": [0, 7, 252]})
-bins = sdvplot.hexbin(shots["x"], shots["y"], radius=10)
+bins = sdvplot.squarebin(shots["x"], shots["y"], side=15)
 shots.with_columns(bin_id=pl.Series(sdvplot.bin_ids(bins, shots.height)))
 ```
 

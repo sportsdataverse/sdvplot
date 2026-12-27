@@ -305,9 +305,8 @@ sdvplot.add_bins(
     ax,
     half["x"],
     half["y"],
-    shape="square",  # squares with the area of 2 ft hexagons; drop shape and equal_area for hexagons
+    shape="square",  # sized by radius: the area of a 2 ft hexagon, which shape="hex" would draw
     radius=2,
-    equal_area=True,
     min_count=2,  # single attempts not drawn
     norm="log",
     cmap=cmap,

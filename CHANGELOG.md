@@ -100,6 +100,11 @@ All notable changes to sdvplot are documented here. The format follows [Keep a C
   id as an NCAA id, so a college opponent outside the index could draw another school: ESPN's 513, Dakota Wesleyan, drew
   Notre Dame. It now gives `None` with a warning. If you pass NCAA ids without an `id_system`, add it: the warning says
   so when a value could be one. See the [team identity page](https://sdvplot.sportsdataverse.org/docs/concepts/identity).
+- **`binner()` and `add_bins()` bin into squares by default**, as do the next sdvplotR and sdvplot-js. Size them with
+  `side`. `radius` with no `shape` used to draw hexagons; it now draws squares with the area of that hexagon, and warns
+  so. Pass `shape="hex"` for hexagons, which are unchanged, as is `hexbin()`. Squares take `radius` without
+  `equal_area=True` now. A hexagon's `Binner.lattice` record names its shape, `{"shape": "hex", "radius": r}`: add
+  `"shape": "hex"` to a record saved by 0.3.0.
 - The Connecticut Sun keep their identity, codes and colors although ESPN's WNBA list no longer has them. Its Houston
   Comets are not in the index yet: the archive has no logo for them.
 

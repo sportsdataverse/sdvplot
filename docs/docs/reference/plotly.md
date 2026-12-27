@@ -10,7 +10,7 @@ The Plotly adapter: logos, wordmarks, headshots and axis logos as layout images 
 
 | Name | What it is |
 |---|---|
-| [add_bins](#add_bins) | Draw hexagonal or square bins, colored by count or weight, on a Plotly Figure. |
+| [add_bins](#add_bins) | Draw square or hexagonal bins, colored by count or weight, on a Plotly Figure. |
 | [add_headshots](#add_headshots) | Draw each player's headshot centred on its (x, y) point of a Plotly figure. |
 | [add_logos](#add_logos) | Draw each team's logo centred on its (x, y) point of a Plotly figure, as layout images. |
 | [add_wordmarks](#add_wordmarks) | Draw each team's wordmark centred on its (x, y) point of a Plotly figure. |
@@ -27,7 +27,7 @@ add_bins(
     x: Any,
     y: Any,
     *,
-    shape: Literal['hex', 'square'] = 'hex',
+    shape: Literal['hex', 'square'] | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -46,7 +46,7 @@ add_bins(
 
 </div>
 
-Draw hexagonal or square bins, colored by count or weight, on a Plotly Figure.
+Draw square or hexagonal bins, colored by count or weight, on a Plotly Figure.
 
 The cells are ``sdvplot.binner``'s, in data units: one ``path`` layout shape per cell (``layer="below"``, so
 traces draw over it), filled from ``colorscale`` by ``value`` (count or weight). One scatter trace named
@@ -68,10 +68,10 @@ holds a selected point. ``sdvplot.bin_ids`` gives a table the same key.
 | `target` | `Any` | A ``plotly.graph_objects.Figure`` (or ``FigureWidget``). |
 | `x` | `Any` | The points' x values, in the axes' data units. |
 | `y` | `Any` | The points' y values. |
-| `shape` | `Literal['hex', 'square']` | ``"hex"`` (the default) or ``"square"``. |
-| `radius` | `float \| None` | The hexagon's circumradius, in data units; for squares, with ``equal_area=True``. |
-| `side` | `float \| None` | The square's side (``shape="square"``). |
-| `equal_area` | `bool` | Squares of a radius-``radius`` hexagon's area. |
+| `shape` | `Literal['hex', 'square'] \| None` | ``"square"`` (the default) or ``"hex"``. |
+| `radius` | `float \| None` | The hexagon's circumradius, in data units; for squares, in place of ``side``, the circumradius of the hexagon whose area each square has. |
+| `side` | `float \| None` | The square's side, in data units. |
+| `equal_area` | `bool` | Insists that squares are sized by ``radius``; giving ``radius`` is enough. |
 | `ids` | `Any` | Optional link ids, one per point (default the row number); see ``sdvplot.hexbin``. |
 | `weights` | `Any` | Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``. |
 | `origin` | `tuple[float, float]` | The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the basket's coordinates. |
@@ -102,7 +102,7 @@ from sdvplot.plotly import add_bins
 # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
 x, y = [0, -1, -44], [0, 7, 252]
 fig = go.Figure(go.Scatter(x=x, y=y, mode="markers", name="shots"))
-add_bins(fig, x, y, shape="square", side=15, colorscale="Blues")
+add_bins(fig, x, y, side=15, colorscale="Blues")
 ```
 
 ### See also
@@ -452,7 +452,7 @@ from sdvplot.plotly import add_bins, link_script
 # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
 x, y = [0, -1, -44], [0, 7, 252]
 fig = go.Figure(go.Scatter(x=x, y=y, mode="markers", name="shots"))
-add_bins(fig, x, y, radius=15)
+add_bins(fig, x, y, side=15)
 fig.update_layout(dragmode="select")
 html = fig.to_html(post_script=link_script(fig))  # or fig.write_html("shots.html", post_script=...)
 ```

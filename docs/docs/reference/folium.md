@@ -10,7 +10,7 @@ The Folium adapter: logos, wordmarks and headshots as map markers with image ico
 
 | Name | What it is |
 |---|---|
-| [add_bins](#add_bins) | Hexagonal or square bins, colored by count or weight, as one GeoJSON layer of polygons on a folium map. |
+| [add_bins](#add_bins) | Square or hexagonal bins, colored by count or weight, as one GeoJSON layer of polygons on a folium map. |
 | [add_headshots](#add_headshots) | Put each player's headshot on a Folium map at its (longitude, latitude). |
 | [add_logos](#add_logos) | Put each team's logo on a Folium map at its (longitude, latitude), with the team name as a tooltip. |
 | [add_wordmarks](#add_wordmarks) | Put each team's wordmark on a Folium map at its (longitude, latitude). |
@@ -26,7 +26,7 @@ add_bins(
     x: Any,
     y: Any,
     *,
-    shape: Literal['hex', 'square'] = 'hex',
+    shape: Literal['hex', 'square'] | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -42,7 +42,7 @@ add_bins(
 
 </div>
 
-Hexagonal or square bins, colored by count or weight, as one GeoJSON layer of polygons on a folium map.
+Square or hexagonal bins, colored by count or weight, as one GeoJSON layer of polygons on a folium map.
 
 On a map ``x`` is longitude and ``y`` latitude, so the lattice is in degrees: ``radius``, ``side`` and ``origin``
 are degrees of longitude and latitude, not metres. Leaflet's Web Mercator stretches a degree of longitude less than
@@ -59,10 +59,10 @@ layer is static.
 | `target` | `Any` | A ``folium.Map``. |
 | `x` | `Any` | The points' longitudes, in degrees. |
 | `y` | `Any` | The points' latitudes, in degrees. |
-| `shape` | `Literal['hex', 'square']` | ``"hex"`` (the default) or ``"square"``. |
-| `radius` | `float \| None` | The hexagon's circumradius, in degrees; for squares, with ``equal_area=True``. |
-| `side` | `float \| None` | The square's side, in degrees (``shape="square"``). |
-| `equal_area` | `bool` | Squares of a radius-``radius`` hexagon's area. |
+| `shape` | `Literal['hex', 'square'] \| None` | ``"square"`` (the default) or ``"hex"``. |
+| `radius` | `float \| None` | The hexagon's circumradius, in degrees; for squares, in place of ``side``, the circumradius of the hexagon whose area each square has. |
+| `side` | `float \| None` | The square's side, in degrees. |
+| `equal_area` | `bool` | Insists that squares are sized by ``radius``; giving ``radius`` is enough. |
 | `weights` | `Any` | Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``. |
 | `origin` | `tuple[float, float]` | The point a cell centre falls on, ``(longitude, latitude)`` (default ``(0.0, 0.0)``): as a hoop-centred lattice puts origin at the basket's coordinates. |
 | `value` | `Literal['count', 'weight']` | What the fill encodes: ``"count"`` (the default, the points in each cell) or ``"weight"`` (the sum of their ``weights``). |
@@ -87,10 +87,10 @@ layer is static.
 import folium
 from sdvplot.folium import add_bins
 
-# three stadiums' longitudes and latitudes: two in New Jersey share a half-degree hexagon
+# three stadiums' longitudes and latitudes: two in New Jersey share a half-degree square
 lon, lat = [-74.074, -74.07, -71.264], [40.813, 40.81, 42.091]
 m = folium.Map(location=[41.5, -72.5], zoom_start=6)
-add_bins(m, lon, lat, radius=0.5)
+add_bins(m, lon, lat, side=0.5)
 ```
 
 ### See also

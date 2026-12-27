@@ -972,7 +972,7 @@ def add_bins(
     x: Any,
     y: Any,
     *,
-    shape: BinShape = "hex",
+    shape: BinShape | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -984,7 +984,7 @@ def add_bins(
     min_count: int = 1,
     **kwargs: Any,
 ) -> Any:
-    """Draw hexagonal or square bins, colored by count or weight, as one ``PolyCollection`` (``ax.hexbin``).
+    """Draw square or hexagonal bins, colored by count or weight, as one ``PolyCollection`` (``ax.hexbin``).
 
     The cells are ``sdvplot.binner``'s, in data units, so a hex chart and a square chart of the same shots (and an
     sdvplot-js chart of them) bin every point alike. Only cells with points are drawn (``ax.hexbin``'s ``mincnt=1``).
@@ -999,10 +999,11 @@ def add_bins(
         target: A matplotlib Axes (or a one-Axes Figure or seaborn grid).
         x: The points' x values, in the Axes' data units (e.g. ``court_x`` from ``sdvplot.court_coords``).
         y: The points' y values.
-        shape: ``"hex"`` (the default) or ``"square"``.
-        radius: The hexagon's circumradius, in data units; for squares, with ``equal_area=True``.
-        side: The square's side (``shape="square"``).
-        equal_area: Squares of a radius-``radius`` hexagon's area.
+        shape: ``"square"`` (the default) or ``"hex"``.
+        radius: The hexagon's circumradius, in data units; for squares, in place of ``side``, the
+            circumradius of the hexagon whose area each square has.
+        side: The square's side, in data units.
+        equal_area: Insists that squares are sized by ``radius``; giving ``radius`` is enough.
         ids: Optional link ids, one per point (default the row number); see ``sdvplot.hexbin``.
         weights: Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``.
         origin: The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the
@@ -1034,7 +1035,7 @@ def add_bins(
 
             # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
             fig, ax = plt.subplots()
-            add_bins(ax, [0, -1, -44], [0, 7, 252], shape="square", radius=10, equal_area=True, cmap="Blues")
+            add_bins(ax, [0, -1, -44], [0, 7, 252], side=15, cmap="Blues")
             fig.colorbar(ax.collections[-1], ax=ax, label="Shots")
 
     See Also:

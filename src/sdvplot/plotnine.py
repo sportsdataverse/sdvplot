@@ -1116,7 +1116,7 @@ def add_bins(
     x: Any,
     y: Any,
     *,
-    shape: BinShape = "hex",
+    shape: BinShape | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -1129,7 +1129,7 @@ def add_bins(
     color: str = "white",
     size: float = 0.25,
 ) -> ggplot:
-    """A copy of the plot with hexagonal or square bins, filled by count or weight, as one ``geom_polygon`` layer.
+    """A copy of the plot with square or hexagonal bins, filled by count or weight, as one ``geom_polygon`` layer.
 
     The cells are ``sdvplot.binner``'s, in data units, so they match every other adapter's (and sdvplot-js's). The
     layer's data has one row per vertex: ``x``, ``y``, ``bin_id`` (``"x,y"``, its ``group``), ``bin_x``, ``bin_y`` (the
@@ -1140,10 +1140,11 @@ def add_bins(
         target: A plotnine ggplot.
         x: The points' x values, in data units.
         y: The points' y values.
-        shape: ``"hex"`` (the default) or ``"square"``.
-        radius: The hexagon's circumradius, in data units; for squares, with ``equal_area=True``.
-        side: The square's side (``shape="square"``).
-        equal_area: Squares of a radius-``radius`` hexagon's area.
+        shape: ``"square"`` (the default) or ``"hex"``.
+        radius: The hexagon's circumradius, in data units; for squares, in place of ``side``, the
+            circumradius of the hexagon whose area each square has.
+        side: The square's side, in data units.
+        equal_area: Insists that squares are sized by ``radius``; giving ``radius`` is enough.
         weights: Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``.
         origin: The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the
             basket's coordinates.
@@ -1177,7 +1178,7 @@ def add_bins(
             # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
             shots = pd.DataFrame({"x": [0, -1, -44], "y": [0, 7, 252]})
             p = ggplot(shots, aes("x", "y")) + geom_point()
-            p = add_bins(p, shots["x"], shots["y"], shape="square", side=15) + scale_fill_cmap("Blues")
+            p = add_bins(p, shots["x"], shots["y"], side=15) + scale_fill_cmap("Blues")
 
     See Also:
         sdvplot.binner: https://sdvplot.sportsdataverse.org/docs/reference/binner ;

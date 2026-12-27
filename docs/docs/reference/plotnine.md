@@ -10,7 +10,7 @@ The plotnine adapter: logo, wordmark, headshot and image geoms, axis logos, team
 
 | Name | What it is |
 |---|---|
-| [add_bins](#add_bins) | A copy of the plot with hexagonal or square bins, filled by count or weight, as one ``geom_polygon`` layer. |
+| [add_bins](#add_bins) | A copy of the plot with square or hexagonal bins, filled by count or weight, as one ``geom_polygon`` layer. |
 | [add_headshots](#add_headshots) | A copy of the plot with each player's headshot at its (x, y). |
 | [add_logos](#add_logos) | A copy of the plot with each team's logo at its (x, y); the front door's plotnine adapter. |
 | [add_wordmarks](#add_wordmarks) | A copy of the plot with each team's wordmark at its (x, y). |
@@ -37,7 +37,7 @@ add_bins(
     x: Any,
     y: Any,
     *,
-    shape: Literal['hex', 'square'] = 'hex',
+    shape: Literal['hex', 'square'] | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -54,7 +54,7 @@ add_bins(
 
 </div>
 
-A copy of the plot with hexagonal or square bins, filled by count or weight, as one ``geom_polygon`` layer.
+A copy of the plot with square or hexagonal bins, filled by count or weight, as one ``geom_polygon`` layer.
 
 The cells are ``sdvplot.binner``'s, in data units, so they match every other adapter's (and sdvplot-js's). The
 layer's data has one row per vertex: ``x``, ``y``, ``bin_id`` (``"x,y"``, its ``group``), ``bin_x``, ``bin_y`` (the
@@ -68,10 +68,10 @@ color it. Linking: plotnine draws static images, so there is none; ``sdvplot.bin
 | `target` | `plotnine.ggplot.ggplot` | A plotnine ggplot. |
 | `x` | `Any` | The points' x values, in data units. |
 | `y` | `Any` | The points' y values. |
-| `shape` | `Literal['hex', 'square']` | ``"hex"`` (the default) or ``"square"``. |
-| `radius` | `float \| None` | The hexagon's circumradius, in data units; for squares, with ``equal_area=True``. |
-| `side` | `float \| None` | The square's side (``shape="square"``). |
-| `equal_area` | `bool` | Squares of a radius-``radius`` hexagon's area. |
+| `shape` | `Literal['hex', 'square'] \| None` | ``"square"`` (the default) or ``"hex"``. |
+| `radius` | `float \| None` | The hexagon's circumradius, in data units; for squares, in place of ``side``, the circumradius of the hexagon whose area each square has. |
+| `side` | `float \| None` | The square's side, in data units. |
+| `equal_area` | `bool` | Insists that squares are sized by ``radius``; giving ``radius`` is enough. |
 | `weights` | `Any` | Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``. |
 | `origin` | `tuple[float, float]` | The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the basket's coordinates. |
 | `value` | `Literal['count', 'weight']` | What the fill encodes: ``"count"`` (the default, the points in each cell) or ``"weight"`` (the sum of their ``weights``). |
@@ -101,7 +101,7 @@ from sdvplot.plotnine import add_bins
 # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
 shots = pd.DataFrame({"x": [0, -1, -44], "y": [0, 7, 252]})
 p = ggplot(shots, aes("x", "y")) + geom_point()
-p = add_bins(p, shots["x"], shots["y"], shape="square", side=15) + scale_fill_cmap("Blues")
+p = add_bins(p, shots["x"], shots["y"], side=15) + scale_fill_cmap("Blues")
 ```
 
 ### See also

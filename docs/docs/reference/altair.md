@@ -10,7 +10,7 @@ The Altair adapter: logos, wordmarks and headshots as a native Vega-Lite image l
 
 | Name | What it is |
 |---|---|
-| [add_bins](#add_bins) | Layer hexagonal or square bins, colored by count or weight, onto an Altair chart. |
+| [add_bins](#add_bins) | Layer square or hexagonal bins, colored by count or weight, onto an Altair chart. |
 | [add_headshots](#add_headshots) | Layer each player's headshot, centred on its (x, y) point, onto an Altair chart. |
 | [add_logos](#add_logos) | Layer each team's logo, centred on its (x, y) point, onto an Altair chart. |
 | [add_wordmarks](#add_wordmarks) | Layer each team's wordmark, centred on its (x, y) point, onto an Altair chart. |
@@ -27,7 +27,7 @@ add_bins(
     x: Any,
     y: Any,
     *,
-    shape: Literal['hex', 'square'] = 'hex',
+    shape: Literal['hex', 'square'] | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -44,7 +44,7 @@ add_bins(
 
 </div>
 
-Layer hexagonal or square bins, colored by count or weight, onto an Altair chart.
+Layer square or hexagonal bins, colored by count or weight, onto an Altair chart.
 
 The cells are ``sdvplot.binner``'s, in data units, drawn as one ``area`` mark split by cell (``detail``): a
 pointy-top hexagon and a square are both x-monotone, so each is the band between its top and bottom edges, on the
@@ -66,10 +66,10 @@ cells hold no point ids, so a large chart stays small.
 | `target` | `Any` | An Altair ``Chart`` or ``LayerChart``. |
 | `x` | `Any` | The points' x values, in the chart's x units. |
 | `y` | `Any` | The points' y values. |
-| `shape` | `Literal['hex', 'square']` | ``"hex"`` (the default) or ``"square"``. |
-| `radius` | `float \| None` | The hexagon's circumradius, in data units; for squares, with ``equal_area=True``. |
-| `side` | `float \| None` | The square's side (``shape="square"``). |
-| `equal_area` | `bool` | Squares of a radius-``radius`` hexagon's area. |
+| `shape` | `Literal['hex', 'square'] \| None` | ``"square"`` (the default) or ``"hex"``. |
+| `radius` | `float \| None` | The hexagon's circumradius, in data units; for squares, in place of ``side``, the circumradius of the hexagon whose area each square has. |
+| `side` | `float \| None` | The square's side, in data units. |
+| `equal_area` | `bool` | Insists that squares are sized by ``radius``; giving ``radius`` is enough. |
 | `weights` | `Any` | Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``. |
 | `origin` | `tuple[float, float]` | The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the basket's coordinates. |
 | `value` | `Literal['count', 'weight']` | What the color encodes: ``"count"`` (the default) or ``"weight"`` (the sum of ``weights``). |
@@ -99,12 +99,12 @@ from sdvplot.altair import add_bins
 
 # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
 shots = pl.DataFrame({"x": [0, -1, -44], "y": [0, 7, 252]})
-bins = sdvplot.binner(shape="square", side=15).bins(shots["x"], shots["y"])
+bins = sdvplot.binner(side=15).bins(shots["x"], shots["y"])
 shots = shots.with_columns(bin_id=pl.Series(sdvplot.bin_ids(bins, shots.height)))
 points = alt.Chart(shots).mark_circle().encode(
     x="x:Q", y="y:Q", opacity=alt.condition(alt.param("sdvplot_bins"), alt.value(1), alt.value(0.2))
 )
-chart = add_bins(points, shots["x"], shots["y"], shape="square", side=15, opacity=0.6)
+chart = add_bins(points, shots["x"], shots["y"], side=15, opacity=0.6)
 ```
 
 ### See also
