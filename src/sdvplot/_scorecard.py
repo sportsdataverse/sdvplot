@@ -269,7 +269,7 @@ def _check(feed: Any) -> None:
     """Refuse what is not a game feed, or a game with nothing to score yet, before reading it."""
     if not isinstance(feed, Mapping):
         raise TypeError(
-            "feed must be the MLB Stats API game feed as a dict (sportsdataverse.mlb.mlb_pbp(game_pk, "
+            "feed must be the MLB Stats API game feed as a dict (sportsdataverse.mlb.mlb_api.mlb_pbp(game_pk, "
             f"return_parsed=False)), got {type(feed).__name__}"
         )
     live, game = feed.get("liveData") or {}, feed.get("gameData") or {}
@@ -347,7 +347,7 @@ def scorecard(feed: Mapping[str, Any], *, away_color: str | None = None, home_co
         ::
 
             import sdvplot
-            from sportsdataverse.mlb import mlb_pbp
+            from sportsdataverse.mlb.mlb_api import mlb_pbp
 
             card = sdvplot.scorecard(mlb_pbp(813024, return_parsed=False))   # Game 7 of the 2025 World Series
             card.title   # 'Los Angeles Dodgers 5, Toronto Blue Jays 4 (11 innings)'

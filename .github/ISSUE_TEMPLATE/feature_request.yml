@@ -63,6 +63,7 @@ body:
         - figure_record
         - save_figure
         - check_figure
+        - scorecard
         - add_logos
         - add_wordmarks
         - add_headshots

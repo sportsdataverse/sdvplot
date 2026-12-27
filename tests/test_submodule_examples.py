@@ -10,6 +10,7 @@ reason; an unlisted skip, or a tolerated example that raises AssertionError, Nam
 
 import ast
 import contextlib
+import gzip
 import hashlib
 import importlib.util
 import inspect
@@ -19,6 +20,7 @@ import signal
 import socket
 import sys
 import time
+import types
 from pathlib import Path
 
 import polars as pl
@@ -125,7 +127,19 @@ def seeded_cache(cache, monkeypatch):
         key = hashlib.sha256(url.encode()).hexdigest()
         path = seed_image(cache / "urlimages" / key[:2] / key, size=(150, 109))
         _cache._meta_path(path).write_text(json.dumps({"fetched_at": time.time()}))
+    names = ("sportsdataverse", "sportsdataverse.mlb", "sportsdataverse.mlb.mlb_api")
+    stubs = [types.ModuleType(name) for name in names]  # the scorecard examples fetch their game: its captured feed
+    stubs[-1].mlb_pbp = _captured_feed
+    for name, stub in zip(names, stubs, strict=True):
+        monkeypatch.setitem(sys.modules, name, stub)
     return cache
+
+
+def _captured_feed(game_pk: int, *, return_parsed: bool) -> dict:
+    """sportsdataverse's ``mlb_pbp(game_pk, return_parsed=False)`` for a game under tests/fixtures/mlb_feeds."""
+    assert return_parsed is False, "scorecard needs the raw feed"
+    with gzip.open(ROOT / "tests" / "fixtures" / "mlb_feeds" / f"{game_pk}.json.gz") as f:
+        return json.load(f)
 
 
 def run_example(code: str, root: Path, monkeypatch, *, timeout: float = EXAMPLE_TIMEOUT) -> BaseException | None:

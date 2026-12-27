@@ -11,7 +11,7 @@ Stats API's live feed as a dict, so get that first; sportsdataverse has a functi
 
 ```python
 import sdvplot
-from sportsdataverse.mlb import mlb_pbp
+from sportsdataverse.mlb.mlb_api import mlb_pbp
 
 feed = mlb_pbp(813024, return_parsed=False)  # Game 7 of the 2025 World Series
 card = sdvplot.scorecard(feed)

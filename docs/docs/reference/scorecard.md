@@ -52,7 +52,7 @@ not the kind of hit, so the card prints his number alone.
 
 ```python
 import sdvplot
-from sportsdataverse.mlb import mlb_pbp
+from sportsdataverse.mlb.mlb_api import mlb_pbp
 
 card = sdvplot.scorecard(mlb_pbp(813024, return_parsed=False))   # Game 7 of the 2025 World Series
 card.title   # 'Los Angeles Dodgers 5, Toronto Blue Jays 4 (11 innings)'
