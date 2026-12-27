@@ -763,10 +763,9 @@ def add_bins(
     # cell_points' vertex order, as pairs of vertices on one vertical, left to right: a pointy-top hexagon's left side
     # (5, 4), its top and bottom (0, 3) and right side (1, 2); a square's left (0, 3) and right (1, 2). Each pair is
     # the area's band at that x. By index, not by x value: a hexagon's two side vertices differ in the last bit.
-    bands = [(5, 4), (0, 3), (1, 2)] if len(polygons[0]) == 6 else [(0, 3), (1, 2)]
     rows = []
     for b, poly in zip(bins, polygons, strict=True):
-        for i, j in bands:
+        for i, j in [(5, 4), (0, 3), (1, 2)] if len(poly) == 6 else [(0, 3), (1, 2)]:
             y1, y2 = sorted((poly[i][1], poly[j][1]))
             rows.append({"sdvplot_x": poly[i][0], "sdvplot_y": y1, "sdvplot_y2": y2, "bin_id": b.id, "count": b.count,
                          "weight": b.weight})  # fmt: skip

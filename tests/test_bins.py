@@ -330,6 +330,14 @@ def test_an_equal_area_side_that_overflows_is_an_input_error():
         sdvplot.binner(shape="square", radius=1.5e308, equal_area=True)  # * 1.61 > 1.8e308
 
 
+@pytest.mark.parametrize("opts", SHAPES)
+def test_altair_draws_an_empty_layer_when_no_cell_is_drawn(opts):
+    alt = pytest.importorskip("altair")
+    for x, kw in (([], {}), ([None], {}), ([0], {"min_count": 2})):
+        chart = sdvplot.add_bins(alt.Chart().mark_point(), x, x, **opts, **kw)
+        assert chart.layer[-1].data.values == []
+
+
 @pytest.mark.parametrize("opts", [{"shape": "hex", "radius": 1e-12}, {"shape": "hex", "radius": 1e12}, {"side": 1e-12}])
 def test_altair_bands_hold_at_any_cell_size(opts):
     # by vertex index: rounding x to 9 places folded a 1e-12 hexagon's three bands into one

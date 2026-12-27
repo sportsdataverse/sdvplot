@@ -30,7 +30,7 @@ cells link to points and tables.
 |---|---|
 | `target` | The plot object. Its type picks the adapter. |
 | `*args` | Passed to the adapter: ``x`` and ``y``, the points' coordinates in the plot's data units. |
-| `**kwargs` | Passed to the adapter: ``shape`` (``"square"``, the default, or ``"hex"``), ``side``, ``radius``, ``equal_area``, ``origin`` (as ``sdvplot.binner``: ``origin`` is the point a cell centre falls on, a hoop-centred lattice with origin = the basket's coordinates), ``weights`` (one per point, each bin's ``weight``), ``value`` (``"count"`` or ``"weight"``, what the fill encodes), ``fill`` (the drawn cell's size as a fraction of the lattice cell: 0.88 for squares, 1.0 for hexagons by default), ``min_count`` (cells with fewer points are not drawn; ``min_count=2`` drops single attempts from a shot chart), and the adapter's own styling and linking options. |
+| `**kwargs` | Passed to the adapter: ``shape`` (``"square"``, the default, or ``"hex"``), ``side``, ``radius``, ``equal_area`` and ``origin`` (as ``sdvplot.binner``: ``origin`` is the point a cell centre falls on, a hoop-centred lattice with origin = the basket's coordinates), ``weights`` (one per point, each bin's ``weight``), ``value`` (``"count"`` or ``"weight"``, what the fill encodes), ``fill`` (the drawn cell's size as a fraction of the lattice cell: 0.88 for squares, 1.0 for hexagons by default), ``min_count`` (cells with fewer points are not drawn; ``min_count=2`` drops single attempts from a shot chart), and the adapter's own styling and linking options. |
 
 ## Returns
 
