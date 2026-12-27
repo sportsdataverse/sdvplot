@@ -22,7 +22,7 @@ const code = (path: string): string =>
     .join("\n");
 const dir = mkdtempSync(join(tmpdir(), "sdvplotjs-bins-"));
 const bins = join(dir, "bins.ts");
-writeFileSync(bins, ["class InputError extends Error {}", code("hexbin.ts"), code("squarebin.ts")].join("\n"));
+writeFileSync(bins, ["class InputError extends Error {}", "const warn = () => {};", code("hexbin.ts"), code("squarebin.ts")].join("\n"));
 const { binner, cellPath, cellPoints } = await import(pathToFileURL(bins).href);
 
 const SHOTS = "fixtures/shots/nba-2026-bkn-2000-columns.json";
@@ -42,8 +42,8 @@ const run = (o: object, pts: P[]) => {
 };
 const shots: P[] = src.x_legacy.map((x: number, i: number) => ({ i, x, y: src.y_legacy[i] }));
 const lattices = [
-  { radius: 10 },
-  { radius: 15 },
+  { shape: "hex", radius: 10 },
+  { shape: "hex", radius: 15 },
   { shape: "square", side: 10 },
   { shape: "square", side: 15 },
   { shape: "square", radius: 10, equalArea: true },
@@ -51,7 +51,7 @@ const lattices = [
 // -0 folding, NaN skipped, halves toward +infinity, a negative half, a point near an edge
 const edge = [[0, 0], [-0, -0], [NaN, 1], [5, 91], [-5, -5], [-15, 25], [2.5, NaN], [-25, -35], [14.999999, 7.5]];
 const edgePoints: P[] = edge.map(([x, y], i) => ({ i, x, y }));
-const results = [{ radius: 10 }, { shape: "square", side: 10 }].map((o) => {
+const results = [{ shape: "hex", radius: 10 }, { shape: "square", side: 10 }].map((o) => {
   const { options, ids, bins: b } = run(o, edgePoints);
   return { options, ids, bins: b };
 });

@@ -10,7 +10,7 @@ The Bokeh adapter: logos, wordmarks and headshots as one ``image_url`` glyph per
 
 | Name | What it is |
 |---|---|
-| [add_bins](#add_bins) | Draw hexagonal or square bins, colored by count or weight, as one ``patches`` glyph on a Bokeh figure. |
+| [add_bins](#add_bins) | Draw square or hexagonal bins, colored by count or weight, as one ``patches`` glyph on a Bokeh figure. |
 | [add_headshots](#add_headshots) | Draw each player's headshot centred on its (x, y) point of a Bokeh figure. |
 | [add_logos](#add_logos) | Draw each team's logo centred on its (x, y) point of a Bokeh figure. |
 | [add_wordmarks](#add_wordmarks) | Draw each team's wordmark centred on its (x, y) point of a Bokeh figure. |
@@ -26,7 +26,7 @@ add_bins(
     x: Any,
     y: Any,
     *,
-    shape: Literal['hex', 'square'] = 'hex',
+    shape: Literal['hex', 'square'] | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -44,7 +44,7 @@ add_bins(
 
 </div>
 
-Draw hexagonal or square bins, colored by count or weight, as one ``patches`` glyph on a Bokeh figure.
+Draw square or hexagonal bins, colored by count or weight, as one ``patches`` glyph on a Bokeh figure.
 
 The cells are ``sdvplot.binner``'s, in data units. The glyph (named ``"sdvplot_bins"``) has its own
 ``ColumnDataSource``, one row per cell: ``xs``/``ys`` (the polygon), ``x``/``y`` (the centre), ``count``,
@@ -63,10 +63,10 @@ that source) selects the cells holding them. A selection already consistent both
 | `target` | `Any` | A ``bokeh.plotting`` figure. |
 | `x` | `Any` | The points' x values, in data units. |
 | `y` | `Any` | The points' y values. |
-| `shape` | `Literal['hex', 'square']` | ``"hex"`` (the default) or ``"square"``. |
-| `radius` | `float \| None` | The hexagon's circumradius, in data units; for squares, with ``equal_area=True``. |
-| `side` | `float \| None` | The square's side (``shape="square"``). |
-| `equal_area` | `bool` | Squares of a radius-``radius`` hexagon's area. |
+| `shape` | `Literal['hex', 'square'] \| None` | ``"square"`` (the default) or ``"hex"``. |
+| `radius` | `float \| None` | The hexagon's circumradius, in data units; for squares, in place of ``side``, the circumradius of the hexagon whose area each square has. |
+| `side` | `float \| None` | The square's side, in data units. |
+| `equal_area` | `bool` | Insists that squares are sized by ``radius``; giving ``radius`` is enough. |
 | `ids` | `Any` | Optional link ids, one per point (default the row number); see ``sdvplot.hexbin``. |
 | `weights` | `Any` | Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``. |
 | `origin` | `tuple[float, float]` | The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the basket's coordinates. |
@@ -99,7 +99,7 @@ from sdvplot.bokeh import add_bins
 shots = ColumnDataSource({"x": [0, -1, -44], "y": [0, 7, 252]})
 p = figure(tools="tap,box_select,reset", frame_height=300)
 p.scatter("x", "y", source=shots)
-add_bins(p, shots.data["x"], shots.data["y"], shape="square", side=15, alpha=0.6, link=shots)
+add_bins(p, shots.data["x"], shots.data["y"], side=15, alpha=0.6, link=shots)
 ```
 
 ### See also

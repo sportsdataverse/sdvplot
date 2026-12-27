@@ -13,7 +13,7 @@
     },
     {
       "title": "A shot-density map shaded in the Thunder's colors with PyPalettes",
-      "alt": "Hexbin density of Shai Gilgeous-Alexander's shots on a half court, shaded pale blue to Thunder blue to orange",
+      "alt": "Square-binned density of Shai Gilgeous-Alexander's shots on a half court, shaded pale blue to Thunder blue to orange",
       "image": "/img/gallery/cookbooks/colors-and-themes_15.png",
       "anchor": "7-a-colormap-from-a-teams-colors-with-pypalettes"
     }

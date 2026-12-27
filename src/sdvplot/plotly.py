@@ -620,7 +620,7 @@ def add_bins(
     x: Any,
     y: Any,
     *,
-    shape: BinShape = "hex",
+    shape: BinShape | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -635,7 +635,7 @@ def add_bins(
     xref: str = "x",
     yref: str = "y",
 ) -> Any:
-    """Draw hexagonal or square bins, colored by count or weight, on a Plotly Figure.
+    """Draw square or hexagonal bins, colored by count or weight, on a Plotly Figure.
 
     The cells are ``sdvplot.binner``'s, in data units: one ``path`` layout shape per cell (``layer="below"``, so
     traces draw over it), filled from ``colorscale`` by ``value`` (count or weight). One scatter trace named
@@ -654,10 +654,11 @@ def add_bins(
         target: A ``plotly.graph_objects.Figure`` (or ``FigureWidget``).
         x: The points' x values, in the axes' data units.
         y: The points' y values.
-        shape: ``"hex"`` (the default) or ``"square"``.
-        radius: The hexagon's circumradius, in data units; for squares, with ``equal_area=True``.
-        side: The square's side (``shape="square"``).
-        equal_area: Squares of a radius-``radius`` hexagon's area.
+        shape: ``"square"`` (the default) or ``"hex"``.
+        radius: The hexagon's circumradius, in data units; for squares, in place of ``side``, the
+            circumradius of the hexagon whose area each square has.
+        side: The square's side, in data units.
+        equal_area: Insists that squares are sized by ``radius``; giving ``radius`` is enough.
         ids: Optional link ids, one per point (default the row number); see ``sdvplot.hexbin``.
         weights: Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``.
         origin: The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the
@@ -692,7 +693,7 @@ def add_bins(
             # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
             x, y = [0, -1, -44], [0, 7, 252]
             fig = go.Figure(go.Scatter(x=x, y=y, mode="markers", name="shots"))
-            add_bins(fig, x, y, shape="square", side=15, colorscale="Blues")
+            add_bins(fig, x, y, side=15, colorscale="Blues")
 
     See Also:
         sdvplot.binner: https://sdvplot.sportsdataverse.org/docs/reference/binner ;
@@ -825,7 +826,7 @@ def link_script(target: Any, *, points: int = 0, bins: int | None = None) -> str
             # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
             x, y = [0, -1, -44], [0, 7, 252]
             fig = go.Figure(go.Scatter(x=x, y=y, mode="markers", name="shots"))
-            add_bins(fig, x, y, radius=15)
+            add_bins(fig, x, y, side=15)
             fig.update_layout(dragmode="select")
             html = fig.to_html(post_script=link_script(fig))  # or fig.write_html("shots.html", post_script=...)
 

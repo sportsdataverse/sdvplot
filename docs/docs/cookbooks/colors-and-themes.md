@@ -285,8 +285,8 @@ plt.show()
 PyPalettes' `create_cmap` turns a list of colors into a matplotlib colormap; built from a pale tint and a
 team's two colors, it shades a density chart in that team. Shai Gilgeous-Alexander's shots, from the stats-API
 shot file the SportsDataverse publishes as a GitHub release (no stats.nba.com call), moved onto sportypy's
-court with `court_coords`, then binned into 1.8 ft hexagons with `add_bins` (`shape="square", equal_area=True`
-draws squares of the same area). Only the shots on the drawn half court are binned, so a heave from beyond it
+court with `court_coords`, then binned into 3 ft squares with `add_bins` (`shape="hex"` with a `radius` draws
+hexagons instead). Only the shots on the drawn half court are binned, so a heave from beyond it
 cannot set the top of the color scale:
 
 ```python
@@ -300,7 +300,7 @@ cmap = create_cmap(["#d6e8f5", okc_primary, okc_secondary], cmap_type="continuou
 fig, ax = plt.subplots(figsize=(7.5, 6.5))
 sdvplot.surface("nba", ax=ax, display_range="defense")
 half = sga.filter(pl.col("court_x").is_between(-47, 0) & pl.col("court_y").is_between(-25, 25))  # the drawn half
-sdvplot.add_bins(ax, half["court_x"], half["court_y"], radius=1.8, norm="log", cmap=cmap, linewidths=0.3,
+sdvplot.add_bins(ax, half["court_x"], half["court_y"], side=3, norm="log", cmap=cmap, linewidths=0.3,
                  edgecolors="white", zorder=20)  # fmt: skip
 fig.colorbar(ax.collections[-1], ax=ax, shrink=0.6, label="Shots (log scale)")
 ax.set_title(f"Shai Gilgeous-Alexander's {sga.height:,} shots, 2025-26 regular season", loc="left", fontweight="bold")
@@ -385,8 +385,8 @@ print(sdvplot.palette("soccer", teams=["382"]) | {"382": "#6CABDD"})  # your own
 <div class="sdv-output">
 
 ```text
-7 leagues have a published color for every team
-61 leagues have none
+11 leagues have a published color for every team
+62 leagues have none
 ```
 
 ![png](colors-and-themes_files/colors-and-themes_19_1.png)

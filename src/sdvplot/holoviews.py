@@ -307,7 +307,7 @@ def add_bins(
     x: Any,
     y: Any,
     *,
-    shape: BinShape = "hex",
+    shape: BinShape | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -321,7 +321,7 @@ def add_bins(
     alpha: float = 1.0,
     link: Any = None,
 ) -> Any:
-    """Hexagonal or square bins, colored by count or weight, on a HoloViews element: the Bokeh adapter's ``add_bins``.
+    """Square or hexagonal bins, colored by count or weight, on a HoloViews element: the Bokeh adapter's ``add_bins``.
 
     A Bokeh plot hook draws the cells with ``sdvplot.bokeh.add_bins`` when the element renders (one ``patches`` glyph
     named ``"sdvplot_bins"``, with its ``ColumnDataSource`` of ``bin_id``, ``count``, ``weight``, ``point_ids`` and
@@ -336,10 +336,11 @@ def add_bins(
         target: A HoloViews element or overlay.
         x: The points' x values, in data units.
         y: The points' y values.
-        shape: ``"hex"`` (the default) or ``"square"``.
-        radius: The hexagon's circumradius, in data units; for squares, with ``equal_area=True``.
-        side: The square's side (``shape="square"``).
-        equal_area: Squares of a radius-``radius`` hexagon's area.
+        shape: ``"square"`` (the default) or ``"hex"``.
+        radius: The hexagon's circumradius, in data units; for squares, in place of ``side``, the
+            circumradius of the hexagon whose area each square has.
+        side: The square's side, in data units.
+        equal_area: Insists that squares are sized by ``radius``; giving ``radius`` is enough.
         ids: Optional link ids, one per point (default the row number); see ``sdvplot.hexbin``.
         weights: Optional non-negative weights, one per point (see ``sdvplot.hexbin``): each bin's ``weight``.
         origin: The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the
@@ -376,7 +377,7 @@ def add_bins(
             # three Brooklyn shots of 2025-26, legacy tenths of a foot (sportsdataverse-data nba_stats_shots)
             x, y = [0, -1, -44], [0, 7, 252]
             shots = hv.Points({"x": x, "y": y}, ["x", "y"]).opts(tools=["tap", "box_select"])
-            plot = add_bins(shots, x, y, shape="square", side=15, alpha=0.6, link=shots)
+            plot = add_bins(shots, x, y, side=15, alpha=0.6, link=shots)
 
     See Also:
         sdvplot.bokeh.add_bins: https://sdvplot.sportsdataverse.org/docs/reference/bokeh ;
@@ -397,7 +398,7 @@ def add_bins(
         getattr(e, "data", None) is data for e in target.traverse(lambda e: e)
     ):  # a clone keeps its data object, so the rendered element of the plot is found by it
         raise ValueError("link must be an element of target (its points), e.g. the hv.Points it overlays")
-    options = {"shape": shape, "radius": radius, "side": side, "equal_area": equal_area, "ids": ids,
+    options = {"shape": shape or "square", "radius": radius, "side": side, "equal_area": equal_area, "ids": ids,
                "weights": weights, "origin": origin, "value": value, "fill": fill, "min_count": min_count,
                "palette": palette, "alpha": alpha}  # fmt: skip
 

@@ -204,7 +204,7 @@ Figures from the tutorials, cookbooks, recipes and leaderboards. Each card links
 
 [<img src="/img/gallery/cookbooks/colors-and-themes_3.png" alt="Swatches of each NFL team&#x27;s primary and secondary colors beside its logo, in eight division columns" loading="lazy"/><br/>Every NFL team's primary and secondary color by division<br/><small>Colors and themes</small>](cookbooks/colors-and-themes.md#1-see-a-leagues-palette)
 
-[<img src="/img/gallery/cookbooks/colors-and-themes_15.png" alt="Hexbin density of Shai Gilgeous-Alexander&#x27;s shots on a half court, shaded pale blue to Thunder blue to orange" loading="lazy"/><br/>A shot-density map shaded in the Thunder's colors with PyPalettes<br/><small>Colors and themes</small>](cookbooks/colors-and-themes.md#7-a-colormap-from-a-teams-colors-with-pypalettes)
+[<img src="/img/gallery/cookbooks/colors-and-themes_15.png" alt="Square-binned density of Shai Gilgeous-Alexander&#x27;s shots on a half court, shaded pale blue to Thunder blue to orange" loading="lazy"/><br/>A shot-density map shaded in the Thunder's colors with PyPalettes<br/><small>Colors and themes</small>](cookbooks/colors-and-themes.md#7-a-colormap-from-a-teams-colors-with-pypalettes)
 
 [<img src="/img/gallery/cookbooks/surfaces-and-shot-charts_3.png" alt="Twelve playing surfaces drawn by sdvplot.surface(): NFL, NBA, NHL and PWHL in team colors, a baseball and a softball field, a soccer pitch, PLL and NLL lacrosse, an ATP tennis court, a FIVB volleyball court and a WCF curling sheet" loading="lazy"/><br/>Every sport's surface in one grid<br/><small>Surfaces and shot charts</small>](cookbooks/surfaces-and-shot-charts.md#1-every-sport-sdvplot-can-draw)
 

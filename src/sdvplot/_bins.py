@@ -1,4 +1,4 @@
-"""Hexagonal and square binning of x/y points: the port of sdvplot-js ``@sportsdataverse/sdvplot/bins``.
+"""Square and hexagonal binning of x/y points: the port of sdvplot-js ``@sportsdataverse/sdvplot/bins``.
 
 ``hexbin`` is d3-hexbin 0.2.2's lattice (as sdvplot-js ports it), ``squarebin`` its square twin; ``binner`` picks
 either from one set of options. Every bin is a ``Bin``: its centre, the input rows it holds (first-seen order) and their
@@ -15,7 +15,7 @@ from dataclasses import dataclass, field
 from decimal import Decimal
 from typing import Any
 
-from sdvplot._errors import InputError
+from sdvplot._errors import InputError, warn
 from sdvplot._types import BinShape
 
 SHAPES: tuple[str, ...] = ("hex", "square")
@@ -138,8 +138,9 @@ class Binner:
     Attributes:
         shape: ``"hex"`` or ``"square"``.
         size: The cell size in the points' units: the hexagon's circumradius, or the square's side.
-        lattice: The resolved options, ``{"radius": r}`` or ``{"shape": "square", "side": s}``: ``equal_area`` resolved
-            to the side, so storing it reproduces the same cells; plus ``"origin": (ox, oy)`` when it is not (0, 0).
+        lattice: The resolved options, ``{"shape": "hex", "radius": r}`` or ``{"shape": "square", "side": s}`` (a square
+            sized by ``radius`` keeps its side), so ``binner(**lattice)`` gives the same cells; plus
+            ``"origin": (ox, oy)`` when it is not (0, 0).
         origin: The point a cell centre falls on, ``(0.0, 0.0)`` by default.
     """
 
@@ -344,7 +345,7 @@ def squarebin(
 
 def binner(
     *,
-    shape: BinShape = "hex",
+    shape: BinShape | None = None,
     radius: float | None = None,
     side: float | None = None,
     equal_area: bool = False,
@@ -352,34 +353,39 @@ def binner(
 ) -> Binner:
     """One binning API for both lattices, the port of sdvplot-js ``binner``.
 
-    ``binner(radius=15)`` is d3-hexbin's lattice, ``binner(shape="square", side=15)`` squares, and
-    ``binner(shape="square", radius=15, equal_area=True)`` squares of side ``15 * sqrt(3 * sqrt(3) / 2)`` (about 24.18),
-    each the area of a radius-15 hexagon, so a hex and a square chart of the same data compare cell for cell.
+    ``binner(side=15)`` is squares, ``binner(shape="hex", radius=15)`` d3-hexbin's lattice, and
+    ``binner(shape="square", radius=15)`` squares of side ``15 * sqrt(3 * sqrt(3) / 2)`` (about 24.18), each the area
+    of a radius-15 hexagon, so a hex and a square chart of the same data compare cell for cell.
+
+    Up to sdvplot 0.3.0 the default was hexagons. ``radius`` without a ``shape`` now draws the equal-area squares, with
+    a warning that says so.
 
     Args:
-        shape: ``"hex"`` (the default) or ``"square"``.
-        radius: The hexagon's circumradius; with ``shape="square"`` only together with ``equal_area=True``.
-        side: The square's side (``shape="square"`` only).
-        equal_area: With ``shape="square"`` and ``radius``: squares of the area of that hexagon.
+        shape: ``"square"`` (the default) or ``"hex"``.
+        radius: The hexagon's circumradius; for squares, in place of ``side``, the circumradius of the hexagon whose
+            area each square has.
+        side: The square's side.
+        equal_area: Insists that squares are sized by ``radius``. Giving ``radius`` is enough, so it is rarely needed.
         origin: The point a cell centre falls on (default ``(0.0, 0.0)``): a hoop-centred lattice, origin = the
             basket's coordinates; as in ``hexbin``.
 
     Returns:
         Binner: ``shape``, ``size`` (the circumradius, or the side), ``origin``, ``lattice`` (the resolved options:
-        ``{"radius": r}`` or ``{"shape": "square", "side": s}``, plus ``"origin"`` when it is not (0, 0)),
-        ``bins(x, y, *, ids=None, weights=None)`` (as ``hexbin`` / ``squarebin``) and ``cell_points(size=None)``.
+        ``{"shape": "hex", "radius": r}`` or ``{"shape": "square", "side": s}``, plus ``"origin"`` when it is not
+        (0, 0)), ``bins(x, y, *, ids=None, weights=None)`` (as ``hexbin`` / ``squarebin``) and
+        ``cell_points(size=None)``.
 
     Raises:
         InputError: If ``shape`` is not ``"hex"`` or ``"square"``, the size is missing or not a finite number > 0,
             ``origin`` is not two finite numbers, or the options do not name one lattice (a hexagon with ``side``,
-            a square with both ``side`` and ``radius``, or ``radius`` without ``equal_area=True``).
+            a square with both ``side`` and ``radius``, or ``equal_area=True`` with no ``radius``).
 
     Example:
         ::
 
             import sdvplot
 
-            b = sdvplot.binner(shape="square", radius=10, equal_area=True)
+            b = sdvplot.binner(shape="square", radius=10)
             b.size   # 16.11854897735313: the side of a square with a radius-10 hexagon's area
             [(c.id, c.count) for c in b.bins([0, -1, -44], [0, 7, 252])]
 
@@ -387,6 +393,13 @@ def binner(
         hexbin: https://sdvplot.sportsdataverse.org/docs/reference/hexbin ;
         squarebin: https://sdvplot.sportsdataverse.org/docs/reference/squarebin
     """
+    if shape is None:
+        if radius is not None and side is None and not equal_area:  # drew hexagons up to 0.3.0
+            warn(
+                "sdvplot now bins into squares by default: radius alone draws squares with the area of that hexagon. "
+                'Pass shape="hex" for hexagons, or shape="square" (or side=) to keep squares without this warning.'
+            )
+        shape = "square"
     if shape not in SHAPES:
         raise InputError(f'binner shape must be "hex" or "square", got {shape!r}')
     o = _origin(origin)
@@ -395,11 +408,13 @@ def binner(
         if side is not None or equal_area:
             raise InputError("binner hex takes radius only (side and equal_area are for shape='square')")
         r = _positive("binner radius", radius)
-        return Binner("hex", r, {"radius": r, **at}, o)
+        return Binner("hex", r, {"shape": "hex", "radius": r, **at}, o)
     if side is not None and radius is not None:
-        raise InputError("binner square takes side, or radius with equal_area=True, not both")
-    if side is None and not (radius is not None and equal_area):
-        raise InputError("binner square needs side, or radius with equal_area=True")
+        raise InputError("binner square takes side or radius, not both")
+    if side is None and radius is None:
+        raise InputError("binner square needs side, or radius for a square of that hexagon's area")
+    if equal_area and radius is None:
+        raise InputError("binner square with equal_area=True takes radius, not side")
     s = _positive("binner side", side) if side is not None else _positive("binner radius", radius) * _EQUAL_AREA
     if not math.isfinite(s):  # a huge radius times sqrt(3 * sqrt(3) / 2) overflows to infinity
         raise InputError(f"binner radius {radius!r} gives an equal-area side that is not finite")
@@ -467,7 +482,7 @@ def bin_ids(bins: Sequence[Bin], n: int) -> list[str]:
             import sdvplot
 
             shots = pl.DataFrame({"x": [0, -1, -44], "y": [0, 7, 252]})
-            bins = sdvplot.hexbin(shots["x"], shots["y"], radius=10)
+            bins = sdvplot.squarebin(shots["x"], shots["y"], side=15)
             shots.with_columns(bin_id=pl.Series(sdvplot.bin_ids(bins, shots.height)))
 
     See Also:
@@ -486,7 +501,7 @@ def _cells(
     x: Sequence[Any],
     y: Sequence[Any],
     *,
-    shape: BinShape,
+    shape: BinShape | None,
     radius: float | None,
     side: float | None,
     equal_area: bool,
