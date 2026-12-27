@@ -61,6 +61,11 @@ def test_the_ring_is_its_color_and_its_width():
     )  # no ring: the tint reaches the edge
 
 
+def test_a_ring_nearly_as_wide_as_the_circle_still_draws():
+    out = round_image(Image.new("RGBA", (600, 436), (10, 20, 30, 255)), Circle("#ff0000", 0.4999))
+    assert out.getpixel((10, out.height // 2)) == (255, 0, 0, 255)
+
+
 @pytest.mark.parametrize(("size", "px"), [((600, 436), 379), ((240, 240), 240), ((3000, 2180), MAX_PX)])
 def test_the_picture_keeps_the_photos_detail_within_bounds(size, px):
     assert round_image(_photo(*size), Circle(None, 0)).size == (px, px)

@@ -82,7 +82,8 @@ def _disc(px: int, radius: float) -> Image.Image:
     s = _SUPERSAMPLE
     mask = Image.new("L", (px * s, px * s), 0)
     lo, hi = (px / 2 - radius) * s, (px / 2 + radius) * s - 1
-    ImageDraw.Draw(mask).ellipse((lo, lo, hi, hi), fill=255)
+    if hi >= lo:  # a radius under half a supersampled pixel covers nothing
+        ImageDraw.Draw(mask).ellipse((lo, lo, hi, hi), fill=255)
     return mask.resize((px, px), Image.Resampling.BOX)
 
 

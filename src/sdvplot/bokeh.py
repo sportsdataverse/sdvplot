@@ -272,7 +272,8 @@ def add_headshots(
             ``height`` is set).
         UnsupportedTargetError: (a TypeError) If ``target`` is not a Bokeh figure.
         OfflineError: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` or ``clip="circle"`` a
-            headshot, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
+            headshot, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status
+            other than 404: a player with no photo is skipped, with one SdvplotWarning).
         UnsafeDownloadError: (an OSError) If a download is refused: larger than the byte cap, past the deadline, or
             redirected away from https.
 

@@ -158,7 +158,7 @@ Draw each player's headshot centred on its (x, y) point of a HoloViews element (
 - `ValueError`: If the inputs differ in length; when the plot renders, if its figure has no pixel height (no ``frame_height`` or ``height`` option).
 - `TypeError`: If the current HoloViews backend is not Bokeh.
 - `UnsupportedTargetError`: (a TypeError) If ``element`` is not a HoloViews element or overlay.
-- `OfflineError`: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` or ``clip="circle"`` a headshot, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
+- `OfflineError`: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` or ``clip="circle"`` a headshot, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status other than 404: a player with no photo is skipped, with one SdvplotWarning).
 - `UnsafeDownloadError`: (an OSError) If a download is refused: larger than the byte cap, past the deadline, or redirected away from https.
 
 ### Example

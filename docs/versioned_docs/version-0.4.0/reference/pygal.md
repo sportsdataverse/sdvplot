@@ -156,7 +156,7 @@ filters.
 - `InputError`: (a ValueError) If ``height``, ``alpha`` or ``ring_width`` is out of range, ``league`` has no ESPN headshots, ``id_system`` is not valid for ``league``, ``clip`` is not "none" or "circle", or ``ring`` is not a color or one per player, or is given without ``clip="circle"``.
 - `ValueError`: If the inputs differ in length.
 - `UnsupportedTargetError`: (a TypeError) If ``chart`` is not an XY-family chart.
-- `OfflineError`: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` or ``clip="circle"`` a headshot, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status).
+- `OfflineError`: If the nflverse player table (``id_system="gsis"``), or with ``embed=True`` or ``clip="circle"`` a headshot, is neither cached nor downloadable (a DownloadError, also an OSError, for an HTTP error status other than 404: a player with no photo is skipped, with one SdvplotWarning).
 - `UnsafeDownloadError`: (an OSError) If a download is refused: larger than the byte cap, past the deadline, or redirected away from https.
 
 ### Example
