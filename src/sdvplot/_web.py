@@ -69,8 +69,11 @@ def present(placements: list[Placement], *, embed: bool = False) -> list[Placeme
     has no photo for), skipped with one SdvplotWarning as matplotlib skips an unreadable image. Any other download
     error still raises. Without ``embed`` the browser loads the URL, and shows a missing one as a broken image, except
     that a round headshot is always embedded and so always checked."""
+    checked = dict.fromkeys(p.url for p in placements if p.mark is None and (embed or p.circle is not None))
+    if not checked:
+        return placements
     missing = set()
-    for url in dict.fromkeys(p.url for p in placements if p.mark is None and (embed or p.circle is not None)):
+    for url in checked:
         try:
             url_file(url)  # cached now, so image_sources reads it from disk
         except DownloadError as e:
