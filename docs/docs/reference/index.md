@@ -83,6 +83,12 @@ Every public function, grouped by what it works with. Each top-level function ha
 | [table_theme_spec](table_theme_spec.md) | Resolve a surveyed table theme (e.g. ``datagolf``, ``wikipedia``, ``nejm``) by its source name. |
 | [sdv_table_themes](sdv_table_themes.md) | List the surveyed table themes, optionally only those usable in a mode or in one category. |
 
+## Scorecards
+
+| Function | What it does |
+|---|---|
+| [scorecard](scorecard.md) | A traditional baseball scorecard of one MLB game, drawn from its play-by-play as a single SVG page. |
+
 ## Figure records
 
 | Function | What it does |

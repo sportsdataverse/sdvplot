@@ -38,6 +38,7 @@ guide differs from `CONTRIBUTING.md` or the tests under `tests/`, those win.
 | `_images.py` | `logo_image` (PIL; SVG needs `[svg]`) and the decoded-image cache |
 | `_headshots.py` | `headshot_url` (ESPN athlete ids, NFL gsis through nflverse, league ids on the leagues' CDNs incl. HockeyTech); `add_athlete_id` (cfbfastR-data rosters) |
 | `_figures.py` | `figure_record`, `save_figure`, `check_figure`: the `sdvplot-figure/1` record saved beside a chart (source, scope, row count, fingerprint of the rows). Adding a field keeps the format; changing what `rows_sha256` covers needs a new one |
+| `_scorecard.py`, `_scorecard_feed.py` | `scorecard`: the feed reader (cells, and the batting and pitching lines they add up to) and the SVG page. `tests/test_scorecard.py` holds the cells to the feed's own box score; its feeds come from `tools/mlb_feed_fixtures.py`, and the docs image is the drawing of one of them, rewritten when the drawing changes |
 | `_cache.py` | the download cache, `clear_cache`, `key_lock`, and `MEMORY_CACHES`: every in-memory cache of what the cache holds (parsed manifest, decoded images) registers its clear there, so `clear_cache()` frees it |
 | `_dispatch.py` | `add_logos`, `add_wordmarks`, `add_headshots`, `axis_logos` and the adapter registry (`register_adapter`) |
 | `testing.py` | `check_adapter_contract` and `check_table_adapter_contract`, the shared adapter harnesses |

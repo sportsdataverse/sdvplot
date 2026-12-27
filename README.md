@@ -128,6 +128,9 @@ ESPN athlete ids to a frame of college football player names, from cfbfastR-data
 `figure_record()` writes a chart's caption from its source, scope and row count, `save_figure()` saves the chart with
 that record beside it, and `check_figure()` says whether the two still match.
 
+`scorecard()` draws a baseball game as a traditional scorecard on one SVG page, from the MLB Stats API's play-by-play
+feed ([an example](https://sdvplot.sportsdataverse.org/docs/concepts/scorecards)).
+
 From the [gallery](https://sdvplot.sportsdataverse.org/docs/gallery), each drawn by sdvplot from the logo archive:
 
 | | |

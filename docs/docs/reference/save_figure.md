@@ -1,7 +1,7 @@
 ---
 title: save_figure
 sidebar_label: save_figure
-sidebar_position: 44
+sidebar_position: 45
 ---
 
 # save_figure
