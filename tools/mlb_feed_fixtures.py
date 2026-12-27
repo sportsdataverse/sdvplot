@@ -20,7 +20,7 @@ OUT = Path(__file__).resolve().parents[1] / "tests" / "fixtures" / "mlb_feeds"
 URL = "https://statsapi.mlb.com/api/v1.1/game/{}/feed/live"
 GAMES: list[tuple[int, str | None]] = [  # gamePk, timecode
     (813024, None), (194676, None), (776222, None), (196147, None), (210199, None), (663001, None), (630895, None),
-    (663157, None), (778566, None), (633171, None), (194809, None), (194819, None),
+    (663157, None), (778566, None), (633171, None), (194809, None), (194819, None), (209682, None),
     (776800, "20250810_152055"), (776800, "20250810_205842"), (777000, "20250727_004440"),
 ]  # fmt: skip
 PERSON = {"id": True, "fullName": True}

@@ -117,8 +117,12 @@ def trip(name, side, inning, slot):
     return next(c for c in _scorecard_feed.read(load(name))[side].inning(inning) if c.slot == slot)
 
 
+def _took(cell):
+    return [(s.base, s.why) for s in cell.steps]
+
+
 def took(name, side, inning, slot):
-    return [(s.base, s.why) for s in trip(name, side, inning, slot).steps]
+    return _took(trip(name, side, inning, slot))
 
 
 def test_a_base_is_labeled_by_what_gave_it_to_him():
@@ -126,23 +130,57 @@ def test_a_base_is_labeled_by_what_gave_it_to_him():
     # Palmeiro is out stealing home while the two behind him move up: only he was caught
     assert took("196147", "home", 6, 6)[-1] == (3, "") and took("196147", "home", 6, 8)[-1] == (2, "")
     assert trip("196147", "home", 6, 5).out_code == "CS 2U"
+    assert (2, "E2") in [step for c in _scorecard_feed.read(load("209682"))["home"].inning(4) for step in _took(c)]
+    assert trip("210199", "home", 5, 4).code == "SF E9"  # he reached on the error
+
+
+def test_a_row_the_feed_repeats_scores_once():
+    feed = load("194819")
+    play = next(p for p in feed["liveData"]["plays"]["allPlays"] if p["result"]["eventType"] == "home_run")
+    play["runners"] += copy.deepcopy(play["runners"])
+    assert differences(feed)[1] == []
+
+
+def test_an_out_with_no_fielder_named_is_an_out():
+    feed = load(WORLD_SERIES)
+    play = next(p for p in feed["liveData"]["plays"]["allPlays"] if p["result"]["eventType"] == "field_out")
+    for r in play["runners"]:
+        r["credits"] = []
+    play["playEvents"] = [{k: v for k, v in e.items() if k != "hitData"} for e in play["playEvents"]]
+    assert "out" in [c.code for h in _scorecard_feed.read(feed).values() for c in h.cells]
+
+
+def _drawn(**kw):
+    """The texts of a made-up cell: (text, x, size)."""
+    cell = _scorecard_feed.Cell(slot=1, inning=1, batter=1, pitcher=2, event="", mound=2, runners=[1], **kw)
+    root = ET.fromstring(f"<g>{_scorecard._cell(cell, 0, 0, 74, '#000000')}</g>")
+    return {t.text: (float(t.get("x")), int(t.get("font-size"))) for t in root.iter("text")}
+
+
+def test_long_codes_and_labels_stay_clear_of_the_circle_and_the_pitch_count():
+    first, wild = _scorecard_feed.Step(1), _scorecard_feed.Step(1, "WP")
+    out = {"out": 3, "out_at": 2}
+    assert _drawn(code="1B 7", steps=[first], out_code="CS 2-4", **out)["CS 2-4"][1] == 10
+    assert _drawn(code="1B 7", steps=[first], out_code="CS 1-3-4-2-6", **out)["CS 1-3-4-2-6"][1] == 8
+    assert _drawn(code="K", steps=[wild])["WP"][0] == 67 and _drawn(code="K", steps=[wild], **out)["WP"][0] == 54
+    assert _drawn(code="1B 7", steps=[first])["1B 7"][1] == 12
+    assert _drawn(code="DP 4-2-3-4", steps=[first])["DP 4-2-3-4"][1] == 10
 
 
 @pytest.mark.parametrize(
-    ("name", "side", "inning", "code", "bar"),
+    ("name", "side", "inning", "code", "bar", "legs"),
     [
-        ("194809", "home", 1, "PO 1-3", (74, 36)),  # Young, picked off first: the bar is on the bag
-        ("194819", "home", 4, "7-2", (44, 46)),  # Samuel, from second to an out at home: past third, halfway home
-        (WORLD_SERIES, "away", 7, "3-6", (64, 26)),  # Ohtani, forced at second
+        ("194809", "home", 1, "PO 1-3", (74, 36), 0),  # Young, picked off first: the bar is on the bag
+        ("194819", "home", 4, "7-2", (44, 46), 2),  # Samuel, from second to an out at home: past third, halfway home
+        (WORLD_SERIES, "away", 7, "3-6", (64, 26), 1),  # Ohtani, forced at second
     ],
 )
-def test_the_bar_is_where_he_was_put_out(name, side, inning, code, bar):
+def test_the_bar_is_where_he_was_put_out(name, side, inning, code, bar, legs):
     cell = next(c for c in _scorecard_feed.read(load(name))[side].inning(inning) if c.out_code == code)
     root = ET.fromstring(f"<g>{''.join(_scorecard._diamond(cell, 0, 0, 74, '#000000'))}</g>")
     *path, cross = [[float(e.get(k)) for k in ("x1", "y1", "x2", "y2")] for e in root.iter("line")]
     assert ((cross[0] + cross[2]) / 2, (cross[1] + cross[3]) / 2) == bar
-    if path:  # the extra path runs on from his last base to the bar
-        assert tuple(path[-1][2:]) == bar
+    assert len(path) == legs and all(tuple(p[2:]) == bar for p in path[-1:])  # it runs on from his last base to the bar
 
 
 def test_before_the_first_pitch_the_card_is_the_two_lineups():

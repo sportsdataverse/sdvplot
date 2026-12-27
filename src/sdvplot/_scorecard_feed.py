@@ -241,12 +241,9 @@ def _move(half: Half, own: Cell, r: dict[str, Any], moves: list[dict[str, Any]],
         if m["start"] or m["originBase"]:
             own.out_at = BASES.get(m["outBase"] or "", own.base + 1)
             own.out_code = " ".join(x for x in (_why(event), _putout(credits)) if x)
-    elif m["end"]:
-        base = BASES[m["end"]]
-        if base <= own.base:  # a row the feed repeats: he is there already
-            return
-        own.steps.append(Step(base, _how(r, moves)))
-        if base == 4:
+    elif m["end"] and BASES[m["end"]] > own.base:  # a row the feed repeats moves him nowhere
+        own.steps.append(Step(BASES[m["end"]], _how(r, moves)))
+        if own.base == 4:
             half.runs[who] += 1
             owner = (d.get("responsiblePitcher") or {}).get("id") or mound
             half.charged[owner] += 1

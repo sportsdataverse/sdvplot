@@ -61,7 +61,7 @@ An inning in which the order comes round again takes a second column, headed `1 
 
 The cells are read from the plays alone and then added back up. In the tests, every batter's and pitcher's line, each
 inning's runs, hits and runners left on base, and who stands on each base after each play equal the feed's own totals.
-In about a thousand games from 1950 to 2026 tried while writing it, two numbers differed: a double play the feed labels
+In about 900 games from 1950 to 2026 tried while writing it, two numbers differed: a double play the feed labels
 two ways, and the runners on base when rain ended an inning. They are not checked against a card scored by a person: the codes follow the feed's event names and fielding credits.
 
 ## Credit

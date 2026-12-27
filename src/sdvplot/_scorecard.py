@@ -126,7 +126,9 @@ def _diamond(c: Cell, x: float, y: float, h: float, color: str) -> list[str]:
         out.append(f'<circle cx="{corner[2][0]:g}" cy="{corner[2][1]:g}" r="3.5" fill="{color}"/>')
     path = " ".join(f"{a:g},{b:g}" for a, b in corner[start : reached + 1])
     out.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round"/>')
-    first = (cx + 13, cy + 21, "start") if c.out is None else (cx, cy + 3, "middle")  # clear of the out's circle
+    first = (
+        (cx + 13, cy + 21, "start") if c.out is None or len(c.runners) > 1 else (cx, cy + 3, "middle")
+    )  # clear of the out's circle
     spot = {1: first, 2: (cx + 14, cy - 11, "start"), 3: (cx - 12, cy - 11, "end"), 4: (cx - 13, cy + 21, "end")}
     for s in c.steps:
         if s.why and s.why != "auto":
@@ -144,7 +146,8 @@ def _diamond(c: Cell, x: float, y: float, h: float, color: str) -> list[str]:
         out.append(_line(mx - dx, my - dy, mx + dx, my + dy, INK, 2))
         size = 10 if _width(c.out_code, 10) <= COLUMN - 28 else 8  # a long rundown stays clear of the circle
         out.append(_text(x + 5, y + h - 7, c.out_code, size, INK, weight=600))
-    out.append(_text(x + 5, y + 15, c.code, 12, INK, weight=700))
+    size = 12 if _width(c.code, 12) <= COLUMN - 24 else 10  # clear of the pitch count
+    out.append(_text(x + 5, y + 15, c.code, size, INK, weight=700))
     if len(c.runners) > 1:
         out.append(_text(cx, cy + 3, "PR", 9, SOFT, "middle", 600))
     return out
