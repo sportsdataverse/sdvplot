@@ -817,6 +817,48 @@ def test_names_espn_misspells_are_corrected_and_still_resolve():  # data-raw/cur
     assert sdvplot.resolve(["Massachusetts Minutewomen", "Massachusetts Minutemen"], "soccer") == ["20411", "5687"]
 
 
+def test_the_usual_ways_to_write_a_team_resolve():  # data-raw/curated/full_names.csv
+    names = pl.read_csv(RAW / "curated" / "full_names.csv", infer_schema_length=0)
+    for league, system, value, team in names.iter_rows():
+        assert sdvplot.resolve(value, league, id_system=system) == team, (league, value)
+        assert sdvplot.resolve(value, league) == team, (league, value)
+    # ESPN's list says "LA Clippers"; its 2001 schedule and most prose write the city out
+    assert sdvplot.logo_url("Los Angeles Clippers", "nba") == sdvplot.logo_url("LA Clippers", "nba") is not None
+
+
+@pytest.mark.parametrize(
+    ("league", "names"),
+    # names other than today's, by ESPN team id, in the schedules sportsdataverse-data publishes (espn_nba_schedules
+    # 2001-2027, espn_wnba_schedules 2001-2026). Left out: all-star and folded teams, and the 2001 and 2002 Charlotte
+    # Hornets, whom ESPN files under New Orleans and the NBA under Charlotte
+    [("nba", {"12": ["Los Angeles Clippers"], "17": ["New Jersey Nets"], "25": ["Seattle SuperSonics"],
+              "29": ["Vancouver Grizzlies"], "30": ["Charlotte Bobcats"],
+              "3": ["New Orleans Hornets", "NO/Oklahoma City Hornets"]}),
+     ("wnba", {"3": ["Detroit Shock", "Tulsa Shock"], "17": ["San Antonio Silver Stars", "San Antonio Stars"]})],
+)  # fmt: skip
+def test_the_names_in_past_schedules_draw_the_franchises_logo(league, names):
+    for team, old in names.items():
+        assert sdvplot.resolve(old, league) == [team] * len(old), (league, old)
+
+
+@pytest.mark.parametrize(
+    ("league", "name", "code"),
+    [("mlb", "Oakland Athletics", "OAK"), ("mlb", "Montreal Expos", "MON"), ("mlb", "Florida Marlins", "FLA"),
+     ("nba", "Seattle SuperSonics", "SEA"), ("nba", "Vancouver Grizzlies", "VAN"), ("nba", "Washington Bullets", "WSB"),
+     ("nfl", "Oakland Raiders", "OAK"), ("nfl", "San Diego Chargers", "SD"), ("nfl", "St. Louis Rams", "STL"),
+     ("nhl", "Arizona Coyotes", "ARI"), ("nhl", "Atlanta Thrashers", "ATL"), ("nhl", "Hartford Whalers", "HFD"),
+     ("wnba", "Tulsa Shock", "TUL"), ("wnba", "San Antonio Stars", "SAS"), ("wnba", "Utah Starzz", "UTA")],
+)  # fmt: skip
+def test_a_former_name_and_its_old_code_are_one_team(league, name, code):
+    assert sdvplot.resolve(name, league) == sdvplot.resolve(code, league) is not None
+
+
+def test_a_former_name_two_franchises_had_resolves_to_neither():  # the 1901-60 Twins and the 1961-71 Rangers
+    with pytest.warns(sdvplot.SdvplotWarning, match="did not resolve"):
+        assert sdvplot.resolve("Washington Senators", "mlb") is None
+    assert sdvplot.resolve("Milwaukee Brewers", "mlb") == sdvplot.resolve("MIL", "mlb")  # not the 1901 Orioles
+
+
 def test_replaced_names_and_codes_still_resolve():  # data-raw/curated/former_aliases.csv
     for league, old, new, team in [
         ("ncaa_baseball", "EMPO", "EMP", "830"),

@@ -1,4 +1,36 @@
 league,id_system,value,team_id
+ha,name,MORA,MIK
+ha,name,NVIF,NYB
+ha,name,ÖIK,OSIK
+lkl,name,Jonavos Hipocredit,41
+mlb,name,LA Angels,3
+mlb,name,L.A. Angels,3
+mlb,name,LA Dodgers,19
+mlb,name,L.A. Dodgers,19
+mlb,name,NY Mets,21
+mlb,name,N.Y. Mets,21
+mlb,name,NY Yankees,10
+mlb,name,N.Y. Yankees,10
+nba,name,L.A. Clippers,12
+nba,name,Los Angeles Clippers,12
+nba,name,LA Lakers,13
+nba,name,L.A. Lakers,13
+nba,name,NY Knicks,18
+nba,name,N.Y. Knicks,18
+nfl,name,LA Chargers,24
+nfl,name,L.A. Chargers,24
+nfl,name,LA Rams,14
+nfl,name,L.A. Rams,14
+nfl,name,NY Giants,19
+nfl,name,N.Y. Giants,19
+nfl,name,NY Jets,20
+nfl,name,N.Y. Jets,20
+nhl,name,LA Kings,8
+nhl,name,L.A. Kings,8
+nhl,name,NY Islanders,12
+nhl,name,N.Y. Islanders,12
+nhl,name,NY Rangers,13
+nhl,name,N.Y. Rangers,13
 nrl,name,Parramatta Eels,289194
 nrl,name,Brisbane Broncos,289195
 nrl,name,Manly Sea Eagles,289196
@@ -23,3 +55,14 @@ nrl,name,NSW,289317
 nrl,name,New South Wales Blues,289317
 nrl,name,Queensland Maroons,289318
 nrl,name,Redcliffe Dolphins,289346
+shl,name,SAIK,SKE
+shl,name,OHK,ÖRE
+soccer,name,Los Angeles Galaxy,187
+soccer,name,Los Angeles FC,18966
+soccer,name,Los Angeles Football Club,18966
+soccer,name,New York Red Bulls,190
+soccer,name,NY Red Bulls,190
+wnba,name,LA Sparks,6
+wnba,name,L.A. Sparks,6
+wnba,name,NY Liberty,9
+wnba,name,N.Y. Liberty,9

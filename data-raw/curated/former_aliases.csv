@@ -4,6 +4,34 @@ cfb,name,North Central College,3071
 cfb,name,North Central College Cardinals,3071
 cfb,name,West Texas,2704
 cfb,name,West Texas Buffaloes,2704
+mlb,name,Anaheim Angels,3
+mlb,name,California Angels,3
+mlb,name,Los Angeles Angels of Anaheim,3
+mlb,name,St. Louis Browns,1
+mlb,name,Cleveland Indians,5
+mlb,name,Houston Colt .45s,18
+mlb,name,Houston Colt 45's,18
+mlb,name,Brooklyn Dodgers,19
+mlb,name,Montreal Expos,20
+mlb,name,Kansas City Athletics,11
+mlb,name,Oakland Athletics,11
+mlb,name,Philadelphia Athletics,11
+mlb,name,New York Giants,26
+mlb,name,Tampa Bay Devil Rays,30
+mlb,name,Boston Braves,15
+mlb,name,Milwaukee Braves,15
+mlb,name,Florida Marlins,28
+mlb,name,Seattle Pilots,8
+nba,name,Charlotte Bobcats,30
+nba,name,Kansas City Kings,23
+nba,name,New Jersey Nets,17
+nba,name,New Orleans Hornets,3
+nba,name,New Orleans/Oklahoma City Hornets,3
+nba,name,NO/Oklahoma City Hornets,3
+nba,name,San Diego Clippers,12
+nba,name,Seattle SuperSonics,25
+nba,name,Vancouver Grizzlies,29
+nba,name,Washington Bullets,27
 ncaa_baseball,espn_abbr,BARR,825
 ncaa_baseball,espn_abbr,CMST,829
 ncaa_baseball,espn_abbr,CPPM,827
@@ -20,9 +48,30 @@ ncaa_baseball,espn_abbr,SCUP,453
 ncaa_baseball,espn_abbr,STMT,844
 ncaa_baseball,espn_abbr,VALD,851
 ncaa_baseball,espn_abbr,WNST,852
+nfl,name,Oakland Raiders,13
+nfl,name,San Diego Chargers,24
+nfl,name,St. Louis Rams,14
+nfl,name,Washington Football Team,28
+nfl,name,Washington Redskins,28
+nhl,name,Atlanta Thrashers,28
+nhl,name,Arizona Coyotes,129764
+nhl,name,Phoenix Coyotes,129764
+nhl,name,Utah Hockey Club,129764
+nhl,name,Minnesota North Stars,9
+nhl,name,Quebec Nordiques,17
+nhl,name,Hartford Whalers,7
+nhl,name,Colorado Rockies,11
+nhl,name,Kansas City Scouts,11
+nhl,name,Atlanta Flames,3
+nhl,name,Mighty Ducks of Anaheim,25
 pwhl,name,PWHL Detroit,10
 pwhl,name,PWHL Hamilton,11
 pwhl,name,PWHL Las Vegas,12
 pwhl,name,PWHL San Jose,13
 soccer,name,CD Tenerife,131393
 soccer,name,CSU Craiova,8089
+wnba,name,Detroit Shock,3
+wnba,name,Tulsa Shock,3
+wnba,name,San Antonio Silver Stars,17
+wnba,name,San Antonio Stars,17
+wnba,name,Utah Starzz,17
