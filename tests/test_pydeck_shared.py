@@ -17,7 +17,7 @@ from tests.conftest import FakeResponse, FakeSession
 PATH = Path(__file__).parent / "fixtures" / "deckgl_shared.json"
 BYTES = PATH.read_bytes()
 SHA256 = (
-    "67719b374c76e3dd1e28fa87e41a0c53be0cedb26f0acd4fef96f7870a9f2944"  # pinned in sdvplot-js's deckgl-shared.test.ts
+    "6391caf8c47fc10768a89e22545deb3909b933502bba6a6b6b98bfd2e76168ff"  # pinned in sdvplot-js's deckgl-shared.test.ts
 )
 FIXTURE = json.loads(BYTES)
 
