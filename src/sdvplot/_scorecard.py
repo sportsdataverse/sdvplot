@@ -10,6 +10,7 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from datetime import date
 from html import escape
+from itertools import pairwise
 from pathlib import Path
 from typing import Any
 
@@ -125,22 +126,24 @@ def _diamond(c: Cell, x: float, y: float, h: float, color: str) -> list[str]:
         out.append(f'<circle cx="{corner[2][0]:g}" cy="{corner[2][1]:g}" r="3.5" fill="{color}"/>')
     path = " ".join(f"{a:g},{b:g}" for a, b in corner[start : reached + 1])
     out.append(f'<polyline points="{path}" fill="none" stroke="{color}" stroke-width="3" stroke-linejoin="round"/>')
-    spot = {
-        1: (cx + 13, cy + 21, "start"),
-        2: (cx + 14, cy - 11, "start"),
-        3: (cx - 12, cy - 11, "end"),
-        4: (cx - 13, cy + 21, "end"),
-    }
+    first = (cx + 13, cy + 21, "start") if c.out is None else (cx, cy + 3, "middle")  # clear of the out's circle
+    spot = {1: first, 2: (cx + 14, cy - 11, "start"), 3: (cx - 12, cy - 11, "end"), 4: (cx - 13, cy + 21, "end")}
     for s in c.steps:
         if s.why and s.why != "auto":
             a, b, anchor = spot[s.base]
             out.append(_text(a, b, s.why, 9, SOFT, anchor, 600))
     if c.out_at and c.out is not None:
-        (ax, ay), (bx, by) = corner[reached], corner[min(reached + 1, 4)]
-        mx, my, dx, dy = (ax + bx) / 2, (ay + by) / 2, (by - ay) / 4, (ax - bx) / 4
-        out.append(_line(ax, ay, mx, my, color, 3))
+        at = max(
+            c.out_at, reached
+        )  # put out at the base he held: the bar is on it, else halfway to the one he was out at
+        (ax, ay), (bx, by) = corner[at - 1], corner[at]
+        mx, my = (bx, by) if at == reached else ((ax + bx) / 2, (ay + by) / 2)
+        for (px, py), (qx, qy) in pairwise([*corner[reached:at], (mx, my)]):
+            out.append(_line(px, py, qx, qy, color, 3))
+        dx, dy = (by - ay) / 4, (ax - bx) / 4
         out.append(_line(mx - dx, my - dy, mx + dx, my + dy, INK, 2))
-        out.append(_text(x + 5, y + h - 7, c.out_code, 10, INK, weight=600))
+        size = 10 if _width(c.out_code, 10) <= COLUMN - 28 else 8  # a long rundown stays clear of the circle
+        out.append(_text(x + 5, y + h - 7, c.out_code, size, INK, weight=600))
     out.append(_text(x + 5, y + 15, c.code, 12, INK, weight=700))
     if len(c.runners) > 1:
         out.append(_text(cx, cy + 3, "PR", 9, SOFT, "middle", 600))
@@ -279,7 +282,9 @@ def _check(feed: Any) -> None:
             "(the /api/v1.1/game/{gamePk}/feed/live answer, not the box score or the play-by-play alone)"
         )
     if not live["plays"].get("allPlays"):
-        raise InputError("the feed has no plays yet: the game has not started, or was called off before it did")
+        raise InputError(
+            "the feed has no plays: the game has not started, was called off, or its plays were never recorded"
+        )
 
 
 def _state(feed: Mapping[str, Any]) -> str:

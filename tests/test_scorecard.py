@@ -113,6 +113,38 @@ def test_a_game_in_progress_is_drawn_as_far_as_it_has_gone():
     assert left[1][1:8] == ["1", "0", "1", "0", "0", "2", None]  # Cincinnati: the 7th still going
 
 
+def trip(name, side, inning, slot):
+    return next(c for c in _scorecard_feed.read(load(name))[side].inning(inning) if c.slot == slot)
+
+
+def took(name, side, inning, slot):
+    return [(s.base, s.why) for s in trip(name, side, inning, slot).steps]
+
+
+def test_a_base_is_labeled_by_what_gave_it_to_him():
+    assert took("633171", "home", 6, 7) == [(1, ""), (2, "SB"), (3, "E2"), (4, "")]  # one steal, then the bad throw
+    # Palmeiro is out stealing home while the two behind him move up: only he was caught
+    assert took("196147", "home", 6, 6)[-1] == (3, "") and took("196147", "home", 6, 8)[-1] == (2, "")
+    assert trip("196147", "home", 6, 5).out_code == "CS 2U"
+
+
+@pytest.mark.parametrize(
+    ("name", "side", "inning", "code", "bar"),
+    [
+        ("194809", "home", 1, "PO 1-3", (74, 36)),  # Young, picked off first: the bar is on the bag
+        ("194819", "home", 4, "7-2", (44, 46)),  # Samuel, from second to an out at home: past third, halfway home
+        (WORLD_SERIES, "away", 7, "3-6", (64, 26)),  # Ohtani, forced at second
+    ],
+)
+def test_the_bar_is_where_he_was_put_out(name, side, inning, code, bar):
+    cell = next(c for c in _scorecard_feed.read(load(name))[side].inning(inning) if c.out_code == code)
+    root = ET.fromstring(f"<g>{''.join(_scorecard._diamond(cell, 0, 0, 74, '#000000'))}</g>")
+    *path, cross = [[float(e.get(k)) for k in ("x1", "y1", "x2", "y2")] for e in root.iter("line")]
+    assert ((cross[0] + cross[2]) / 2, (cross[1] + cross[3]) / 2) == bar
+    if path:  # the extra path runs on from his last base to the bar
+        assert tuple(path[-1][2:]) == bar
+
+
 def test_before_the_first_pitch_the_card_is_the_two_lineups():
     card = sdvplot.scorecard(load(NOT_STARTED))
     assert card.title == "Philadelphia Phillies at Texas Rangers"
@@ -184,7 +216,7 @@ def test_what_is_not_a_game_feed_is_refused():
             sdvplot.scorecard(wrong)
     unplayed = copy.deepcopy(feed)
     unplayed["liveData"]["plays"]["allPlays"] = []
-    with pytest.raises(sdvplot.InputError, match="no plays yet"):
+    with pytest.raises(sdvplot.InputError, match="has no plays"):
         sdvplot.scorecard(unplayed)
     with pytest.raises(sdvplot.InputError, match="home_color must be a hex color"):
         sdvplot.scorecard(feed, home_color="red")

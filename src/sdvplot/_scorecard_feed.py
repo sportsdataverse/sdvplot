@@ -119,6 +119,26 @@ def _error(credits: list[dict[str, Any]]) -> str:
     return next((f"E{c['position']['code']}" for c in credits if "error" in c["credit"]), "")
 
 
+def _how(r: dict[str, Any], moves: list[dict[str, Any]]) -> str:
+    """How a runner who was safe took his base, or "" when the batter's own play moved him."""
+    event, credits = r["details"].get("eventType") or "", r.get("credits", [])
+    if event.startswith("stolen_base") and not _stole(r):  # a base more on the throw: the error is on another row
+        at = r["details"].get("playIndex")
+        credits = [c for x in moves if x["details"].get("playIndex") == at for c in x.get("credits", [])]
+        return _error(credits)
+    if event.startswith("pickoff_error"):
+        return _error(credits) or "E"
+    if event.startswith(("caught_stealing", "pickoff")):  # someone else was out, or an error kept him safe
+        return _error(credits)
+    return _why(event) or (_error(credits) if r["movement"]["start"] else "")
+
+
+def _stole(r: dict[str, Any]) -> bool:
+    d = r["details"]
+    safe = not r["movement"]["isOut"]
+    return safe and (d.get("eventType") or "").startswith("stolen_base") and d.get("movementReason") != "r_adv_play"
+
+
 def _code(play: dict[str, Any], batter: int) -> str:
     """The shorthand for how a plate appearance ended."""
     event = play["result"].get("eventType", "")
@@ -147,6 +167,8 @@ def _code(play: dict[str, Any], batter: int) -> str:
     if event in ("force_out", "fielders_choice", "fielders_choice_out"):
         return "FC"
     mine = _positions(own)
+    if event in SAC_FLIES | SAC_BUNTS and not mine and _error(own):  # he reached on the error
+        return f"{'SF' if event in SAC_FLIES else 'SH'} {_error(own)}"
     if event in SAC_FLIES:
         return "SF" + "-".join(mine or chain[:1])
     if event in SAC_BUNTS:
@@ -156,7 +178,7 @@ def _code(play: dict[str, Any], batter: int) -> str:
         if hit in FLIGHT:
             return FLIGHT[hit] + mine[0]
         return mine[0] + "U" if hit else mine[0]  # older games: the feed names the fielder, not the kind of hit
-    return "-".join(mine) or event.replace("_", " ")
+    return "-".join(mine) or ("out" if event == "field_out" else event.replace("_", " "))  # no fielder is named
 
 
 def _charged(play: dict[str, Any], before: int | None) -> tuple[int, int]:
@@ -209,7 +231,7 @@ def _slot(slots: dict[int, int], who: int) -> int:
     return slots[who]
 
 
-def _move(half: Half, own: Cell, r: dict[str, Any], mound: int) -> None:
+def _move(half: Half, own: Cell, r: dict[str, Any], moves: list[dict[str, Any]], mound: int) -> None:
     """Put one runner's movement on his cell and in the half's counts."""
     who, m, d, credits = r["details"]["runner"]["id"], r["movement"], r["details"], r.get("credits", [])
     event = d.get("eventType") or ""
@@ -221,15 +243,15 @@ def _move(half: Half, own: Cell, r: dict[str, Any], mound: int) -> None:
             own.out_code = " ".join(x for x in (_why(event), _putout(credits)) if x)
     elif m["end"]:
         base = BASES[m["end"]]
-        if base > own.base:
-            own.steps.append(Step(base, _why(event) or (_error(credits) if m["start"] else "")))
+        if base <= own.base:  # a row the feed repeats: he is there already
+            return
+        own.steps.append(Step(base, _how(r, moves)))
         if base == 4:
             half.runs[who] += 1
             owner = (d.get("responsiblePitcher") or {}).get("id") or mound
             half.charged[owner] += 1
             half.earned[owner] += bool(d.get("earned"))
-    if event.startswith("stolen_base") and not m["isOut"]:
-        half.stolen[who] += 1
+    half.stolen[who] += _stole(r)
     if "caught_stealing" in event and (m["isOut"] or _error(credits)):  # also when an error kept him safe
         half.caught[who] += 1
 
@@ -286,9 +308,10 @@ def read(feed: Mapping[str, Any]) -> dict[str, Half]:
         if cell.pa:
             cell.code = _code(play, batter)
             cell.called = event in STRIKEOUTS and "called out on strikes" in play["result"].get("description", "")
-        for r in sorted(play["runners"], key=lambda r: r["details"].get("playIndex") or 0):
+        moves = sorted(play["runners"], key=lambda r: r["details"].get("playIndex") or 0)
+        for r in moves:
             who = r["details"]["runner"]["id"]
-            _move(half, cell if who == batter else trip[who], r, mound)
+            _move(half, cell if who == batter else trip[who], r, moves, mound)
         if cell.pa or batter not in trip:
             trip[batter] = cell
         place(half, cell)

@@ -30,10 +30,10 @@ In a notebook, `card` as the last line of a cell shows the page.
 | `K`, and `K` backward | Struck out swinging, called out looking |
 | `1B 8`, `2B 7`, `HR` | A hit, and the fielder who picked it up |
 | `BB`, `IBB`, `HBP`, `FC`, `E6`, `CI` | Walk, intentional walk, hit by pitch, fielder's choice, error by the shortstop, catcher's interference |
-| `SF8`, `SH 1-3`, `DP 6-4-3` | Sacrifice fly, sacrifice bunt, double play |
+| `SF8`, `SH 1-3`, `SH E1`, `DP 6-4-3` | Sacrifice fly, sacrifice bunt, one he reached on by an error, double play |
 | The colored path | The bases the batter reached. A shaded diamond is a run |
-| `SB`, `WP`, `PB`, `BK`, `DI`, `E5` beside a corner | How he took that base when the batter behind him did not move him: steal, wild pitch, passed ball, balk, defensive indifference, error |
-| A short bar across the path | Where he was put out, with the fielders below it (`CS 2-4`: caught stealing) |
+| `SB`, `WP`, `PB`, `BK`, `DI`, `E5` beside a corner | How he took that base when the batter behind him did not move him: steal, wild pitch, passed ball, balk, defensive indifference, error. A teammate's caught stealing moves him with no label |
+| A short bar across the path | Where he was put out: on a base he held, or halfway to the one he was going to, with the fielders below it (`CS 2-4`: caught stealing) |
 | The circled number | Which out of the inning |
 | Dots | Runs batted in |
 | The small number | Pitches |
@@ -48,7 +48,7 @@ An inning in which the order comes round again takes a second column, headed `1 
 - Any game whose feed has its plays: MLB, the minor leagues, spring training, the World Baseball Classic.
 - A game in progress is drawn as far as it has gone; ask for the feed again and draw it again.
 - Older seasons often record an out as "out to left fielder" with no kind of hit. The card prints the fielder's number
-  alone there.
+  alone there, and `out` where the feed names no fielder either.
 - Teams wear their colors from the [index](colors.md), a past season's team its franchise's color today. Pass
   `away_color=` or `home_color=` for another.
 
@@ -61,7 +61,8 @@ An inning in which the order comes round again takes a second column, headed `1 
 
 The cells are read from the plays alone and then added back up. In the tests, every batter's and pitcher's line, each
 inning's runs, hits and runners left on base, and who stands on each base after each play equal the feed's own totals.
-They are not checked against a card scored by a person: the codes follow the feed's event names and fielding credits.
+In about a thousand games from 1950 to 2026 tried while writing it, two numbers differed: a double play the feed labels
+two ways, and the runners on base when rain ended an inning. They are not checked against a card scored by a person: the codes follow the feed's event names and fielding credits.
 
 ## Credit
 
