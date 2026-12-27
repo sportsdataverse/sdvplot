@@ -85,7 +85,7 @@ The index holds aliases from these id systems. With the default `id_system="auto
 | 17 | `kenpom` | KenPom team names (men's college basketball) |
 | 18 | `torvik` | Torvik (Barttorvik) team names (men's and women's college basketball) |
 | 19 | `sdvplotr` | sdvplotR's `clean_team_abbrs` keys |
-| 20 | `name` | team names, short names and locations, and cfbplotR's `team_name_mapping` spellings |
+| 20 | `name` | team names, short names and locations, a franchise's former names (`"Seattle SuperSonics"`), other common spellings (`"LA Lakers"`), and cfbplotR's `team_name_mapping` spellings |
 
 `sdvplotr` sits after every id system, so it only fills gaps. `name` comes last. A name that `name` or `cfbd` gives
 several teams, none of them for a season range, goes to the one team whose own name (`name` or `short_name`) it is, so

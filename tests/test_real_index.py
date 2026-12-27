@@ -817,6 +817,69 @@ def test_names_espn_misspells_are_corrected_and_still_resolve():  # data-raw/cur
     assert sdvplot.resolve(["Massachusetts Minutewomen", "Massachusetts Minutemen"], "soccer") == ["20411", "5687"]
 
 
+def test_the_usual_ways_to_write_a_team_resolve():  # data-raw/curated/full_names.csv
+    names = pl.read_csv(RAW / "curated" / "full_names.csv", infer_schema_length=0)
+    for league, system, value, team in names.iter_rows():
+        assert sdvplot.resolve(value, league, id_system=system) == team, (league, value)
+        assert sdvplot.resolve(value, league) == team, (league, value)
+    # ESPN's list says "LA Clippers"; its 2001 schedule and most prose write the city out
+    assert sdvplot.logo_url("Los Angeles Clippers", "nba") == sdvplot.logo_url("LA Clippers", "nba") is not None
+
+
+@pytest.mark.parametrize(
+    ("league", "value", "name"),
+    [("nba", "LA Lakers", "Los Angeles Lakers"), ("nba", "N.Y. Knicks", "New York Knicks"),
+     ("nfl", "LA Rams", "Los Angeles Rams"), ("nfl", "NY Giants", "New York Giants"),
+     ("mlb", "L.A. Dodgers", "Los Angeles Dodgers"), ("nhl", "LA Kings", "Los Angeles Kings"),
+     ("wnba", "NY Liberty", "New York Liberty"), ("soccer", "Los Angeles FC", "LAFC"),
+     ("soccer", "New York Red Bulls", "Red Bull New York"), ("shl", "SAIK", "Skellefteå AIK"),
+     ("shl", "OHK", "Örebro Hockey"), ("ha", "MORA", "Mora IK"), ("ha", "NVIF", "Nybro Vikings"),
+     ("ha", "ÖIK", "Östersund IK"), ("lkl", "Jonavos Hipocredit", "Hipocredit"),
+     ("nfl", "Washington Redskins", "Washington Commanders"), ("nfl", "Houston Oilers", "Tennessee Titans"),
+     ("nfl", "St. Louis Cardinals", "Arizona Cardinals"), ("mlb", "St. Louis Cardinals", "St. Louis Cardinals"),
+     ("nfl", "New York Giants", "New York Giants"), ("mlb", "New York Giants", "San Francisco Giants"),
+     ("mlb", "Cleveland Indians", "Cleveland Guardians"), ("nba", "Buffalo Braves", "LA Clippers"),
+     ("wnba", "Orlando Miracle", "Connecticut Sun")],
+)  # fmt: skip
+def test_a_curated_name_goes_to_the_right_team(league, value, name):
+    team_id = sdvplot.resolve(value, league)
+    assert sdvplot.teams(league).filter(pl.col("team_id") == team_id)["name"].to_list() == [name]
+
+
+@pytest.mark.parametrize(
+    ("league", "names"),
+    # names other than today's, by ESPN team id, in the schedules sportsdataverse-data publishes (espn_nba_schedules
+    # 2001-2027, espn_wnba_schedules 2001-2026). Left out: all-star and folded teams, two whom ESPN gave another id then
+    # (the 2001-02 Charlotte Hornets, under New Orleans, and the 2001-02 Utah Starzz, 15), and the 2006 file's "NO/Oklahoma
+    # City Hornets", which has a line break in the middle and still does not resolve
+    [("nba", {"12": ["Los Angeles Clippers"], "17": ["New Jersey Nets"], "25": ["Seattle SuperSonics"],
+              "29": ["Vancouver Grizzlies"], "30": ["Charlotte Bobcats"],
+              "3": ["New Orleans Hornets", "NO/Oklahoma City Hornets"]}),
+     ("wnba", {"3": ["Detroit Shock", "Tulsa Shock"], "17": ["San Antonio Silver Stars", "San Antonio Stars"]})],
+)  # fmt: skip
+def test_the_names_in_past_schedules_draw_the_franchises_logo(league, names):
+    for team, old in names.items():
+        assert sdvplot.resolve(old, league) == [team] * len(old), (league, old)
+
+
+@pytest.mark.parametrize(
+    ("league", "name", "code"),
+    [("mlb", "Oakland Athletics", "OAK"), ("mlb", "Montreal Expos", "MON"), ("mlb", "Florida Marlins", "FLA"),
+     ("nba", "Seattle SuperSonics", "SEA"), ("nba", "Vancouver Grizzlies", "VAN"), ("nba", "Washington Bullets", "WSB"),
+     ("nfl", "Oakland Raiders", "OAK"), ("nfl", "San Diego Chargers", "SD"), ("nfl", "St. Louis Rams", "STL"),
+     ("nhl", "Arizona Coyotes", "ARI"), ("nhl", "Atlanta Thrashers", "ATL"), ("nhl", "Hartford Whalers", "HFD"),
+     ("wnba", "Tulsa Shock", "TUL"), ("wnba", "San Antonio Stars", "SAS"), ("wnba", "Utah Starzz", "UTA")],
+)  # fmt: skip
+def test_a_former_name_and_its_old_code_are_one_team(league, name, code):
+    assert sdvplot.resolve(name, league) == sdvplot.resolve(code, league) is not None
+
+
+def test_a_former_name_two_franchises_had_resolves_to_neither():  # the 1901-60 Twins and the 1961-71 Rangers
+    with pytest.warns(sdvplot.SdvplotWarning, match="did not resolve"):
+        assert sdvplot.resolve("Washington Senators", "mlb") is None
+    assert sdvplot.resolve("Milwaukee Brewers", "mlb") == sdvplot.resolve("MIL", "mlb")  # not the 1901 Orioles
+
+
 def test_replaced_names_and_codes_still_resolve():  # data-raw/curated/former_aliases.csv
     for league, old, new, team in [
         ("ncaa_baseball", "EMPO", "EMP", "830"),
