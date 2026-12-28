@@ -279,7 +279,7 @@ plt.show()
 <div class="sdv-output">
 
 ```text
-7,885 goals on 8,035 expected: the model runs 2% high
+8,086 goals on 8,159 expected: the model runs 1% high
 ```
 
 ![png](nhl_files/nhl_14_1.png)
