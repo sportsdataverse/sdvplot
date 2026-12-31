@@ -34,7 +34,7 @@ summaries.height, schedule.height
 <div class="sdv-output">
 
 ```text
-(136, 3831)
+(136, 3830)
 ```
 
 </div>

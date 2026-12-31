@@ -87,8 +87,14 @@ fig, ax = plt.subplots(figsize=(8, 2.4))
 ax.set_xlim(0, 4)
 ax.axis("off")
 sdvplot.add_headshots(
-    ax, [0.5, 1.5, 2.5, 3.5], [0.5] * 4, players, league="wnba",
-    height=0.8, clip="circle", ring=sdvplot.team_colors("wnba", teams),
+    ax,
+    [0.5, 1.5, 2.5, 3.5],
+    [0.5] * 4,
+    players,
+    league="wnba",
+    height=0.8,
+    clip="circle",
+    ring=sdvplot.team_colors("wnba", teams),
 )
 plt.show()
 ```

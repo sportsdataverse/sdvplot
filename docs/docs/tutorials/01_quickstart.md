@@ -138,9 +138,9 @@ sdvplot.versions()
 <div class="sdv-output">
 
 ```text
-{'sdvplot': '0.3.0',
- 'index': 'c2040e5f2334',
- 'manifest_last_modified': 'Wed, 16 Dec 2026 00:04:32 GMT'}
+{'sdvplot': '0.4.0',
+ 'index': '0d431e68f6f8',
+ 'manifest_last_modified': 'Wed, 23 Dec 2026 06:44:18 GMT'}
 ```
 
 </div>

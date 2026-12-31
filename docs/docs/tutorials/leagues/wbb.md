@@ -66,8 +66,8 @@ plt.show()
 Names resolve through the index, nicknames do not: "Lady Vols" gives `None` and one `SdvplotWarning`. The box scores
 also hold games against 300 non-Division I opponents, which come back `None` with one warning for the whole column.
 Name the id system for a column like this one: some of those opponents' ESPN ids are also a Division I school's NCAA
-number, and the default (`"auto"`) would return that school. The ratings get the same treatment, and each team's
-2025-26 conference comes from that season's standings.
+number, and up to sdvplot 0.3.0 the default (`"auto"`) returns that school. The ratings get the same
+treatment, and each team's 2025-26 conference comes from that season's standings.
 
 ```python
 with warnings.catch_warnings(record=True) as caught:
