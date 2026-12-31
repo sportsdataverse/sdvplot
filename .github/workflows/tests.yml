@@ -50,7 +50,7 @@ jobs:
         # fail_ci_if_error stops the uploader on a failed signature or checksum check (it would otherwise run the
         # downloaded binary); continue-on-error keeps a Codecov outage from failing the tests
         continue-on-error: true
-        uses: codecov/codecov-action@303a32d7a59b442fa8d48b6a1cc6825c09c847a5  # v7.1.1
+        uses: codecov/codecov-action@84b928902c8a96b3233d9019a0c1384c2a593d32  # v7.2.0
         with:
           # the org CODECOV_TOKEN; a fork's pull request gets an empty one, which Codecov accepts for forks
           token: ${{ secrets.CODECOV_TOKEN }}
